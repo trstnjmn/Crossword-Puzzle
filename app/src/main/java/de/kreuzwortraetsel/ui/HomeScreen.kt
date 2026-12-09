@@ -45,12 +45,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.kreuzwortraetsel.R
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Spielmodus
+import de.kreuzwortraetsel.domain.model.empfohleneSalatGroesse
+import de.kreuzwortraetsel.domain.model.passendeSalatGroessen
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -74,8 +77,18 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     var zuLoeschendesRaetsel by remember { mutableStateOf<CrosswordPuzzle?>(null) }
     var groessenDialog by remember { mutableStateOf(false) }
     var groessenWahl by remember { mutableStateOf(0) }
+    var salatGroessenWahl by remember { mutableStateOf(0) }
     var modusWahl by remember { mutableStateOf(Spielmodus.KLASSISCH) }
     var erfolgeDialog by remember { mutableStateOf(false) }
+    val konfiguration = LocalConfiguration.current
+    val salatOptionen = passendeSalatGroessen(
+        konfiguration.screenWidthDp,
+        konfiguration.screenHeightDp,
+    )
+    val salatEmpfehlung = empfohleneSalatGroesse(
+        konfiguration.screenWidthDp,
+        konfiguration.screenHeightDp,
+    )
 
     Scaffold(
         topBar = {
@@ -124,6 +137,7 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             Button(
                 onClick = {
                     groessenWahl = 0
+                    salatGroessenWahl = 0
                     modusWahl = Spielmodus.KLASSISCH
                     groessenDialog = true
                 },
@@ -268,32 +282,37 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                         }
                     }
                     Spacer(Modifier.height(8.dp))
+                    Text("Rastergröße", fontWeight = FontWeight.Bold)
                     if (modusWahl == Spielmodus.BUCHSTABENSALAT) {
-                        Text("Rastergröße", fontWeight = FontWeight.Bold)
-                        Text("Buchstabensalat nutzt immer ein 10x10-Raster.")
+                        Text(
+                            "Passend zu deinem Bildschirm – alle Größen sind ohne Zoomen bedienbar.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        GroessenZeile(
+                            beschriftung = "Automatisch (${salatEmpfehlung}x$salatEmpfehlung empfohlen)",
+                            gewaehlt = salatGroessenWahl == 0,
+                            onClick = { salatGroessenWahl = 0 },
+                        )
+                        salatOptionen.forEach { groesse ->
+                            GroessenZeile(
+                                beschriftung = "${groesse}x$groesse",
+                                gewaehlt = salatGroessenWahl == groesse,
+                                onClick = { salatGroessenWahl = groesse },
+                            )
+                        }
                     } else {
-                        Text("Rastergröße", fontWeight = FontWeight.Bold)
                         RASTER_AUSWAHL
                             .filter { (wert, _) -> modusWahl != Spielmodus.ZAHLENRAETSEL || wert <= 16 }
                             .forEach { (wert, beschriftung) ->
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { groessenWahl = wert },
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    RadioButton(
-                                        selected = groessenWahl == wert,
-                                        onClick = { groessenWahl = wert },
-                                    )
-                                    Text(
-                                        if (wert == 0 && modusWahl == Spielmodus.ZAHLENRAETSEL) {
-                                            "Zufällig (10x10 bis 16x16)"
-                                        } else {
-                                            beschriftung
-                                        },
-                                    )
-                                }
+                                GroessenZeile(
+                                    beschriftung = if (wert == 0 && modusWahl == Spielmodus.ZAHLENRAETSEL) {
+                                        "Zufällig (10x10 bis 16x16)"
+                                    } else {
+                                        beschriftung
+                                    },
+                                    gewaehlt = groessenWahl == wert,
+                                    onClick = { groessenWahl = wert },
+                                )
                             }
                     }
                 }
@@ -301,7 +320,12 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             confirmButton = {
                 TextButton(onClick = {
                     groessenDialog = false
-                    viewModel.generateNewPuzzle(groessenWahl, modusWahl)
+                    val gewaehlteGroesse = if (modusWahl == Spielmodus.BUCHSTABENSALAT) {
+                        if (salatGroessenWahl == 0) salatEmpfehlung else salatGroessenWahl
+                    } else {
+                        groessenWahl
+                    }
+                    viewModel.generateNewPuzzle(gewaehlteGroesse, modusWahl)
                 }) { Text("Rätsel erstellen") }
             },
             dismissButton = {
@@ -348,6 +372,19 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                 TextButton(onClick = { erfolgeDialog = false }) { Text("Schließen") }
             },
         )
+    }
+}
+
+@Composable
+private fun GroessenZeile(beschriftung: String, gewaehlt: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = gewaehlt, onClick = onClick)
+        Text(beschriftung)
     }
 }
 

@@ -13,6 +13,8 @@ import de.kreuzwortraetsel.domain.model.ClueItem
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Direction
+import de.kreuzwortraetsel.domain.model.SALAT_GROESSEN
+import de.kreuzwortraetsel.domain.model.SALAT_STANDARD_GROESSE
 import de.kreuzwortraetsel.domain.model.Spielmodus
 import de.kreuzwortraetsel.domain.model.UpdateInfo
 import de.kreuzwortraetsel.domain.model.WordEntry
@@ -167,7 +169,14 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
                     // Große Zahlenraster wären auf dem Handy unlesbar.
                     Spielmodus.ZAHLENRAETSEL -> codewortGenerator.generate(pool, size = groesse.coerceAtMost(16))
                     Spielmodus.BUCHSTABENSALAT -> withContext(Dispatchers.Default) {
-                        salatGenerator.generate(pool)
+                        salatGenerator.generate(
+                            pool,
+                            size = if (groessenWunsch != null && groessenWunsch in SALAT_GROESSEN) {
+                                groessenWunsch
+                            } else {
+                                SALAT_STANDARD_GROESSE
+                            },
+                        )
                     }
                 }
             }
@@ -371,7 +380,12 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         val ohneHilfe = puzzle.hintsUsed == 0
         val neu = statistik.copy(
             geloesteRaetsel = statistik.geloesteRaetsel + 1,
-            groesstesRaster = maxOf(statistik.groesstesRaster, puzzle.size),
+            // Nur klassische Rätsel zählen für "Großes Raster": große
+            // Buchstabensalat-Raster sollen den Erfolg nicht auslösen.
+            groesstesRaster = maxOf(
+                statistik.groesstesRaster,
+                if (puzzle.mode == Spielmodus.BUCHSTABENSALAT) 0 else puzzle.size,
+            ),
             raetselOhneHinweise = statistik.raetselOhneHinweise + if (ohneHilfe) 1 else 0,
             geloesteZahlenraetsel = statistik.geloesteZahlenraetsel +
                 if (puzzle.mode == Spielmodus.ZAHLENRAETSEL) 1 else 0,

@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.11-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.11-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.12-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.12-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.11-release.apk
+adb install apk/Kreuzwortraetsel-1.12-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -40,14 +40,19 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 - **Drei Spielmodi**: klassisches Kreuzworträtsel, **Zahlenkreuzworträtsel
   (Codeword)** und **Buchstabensalat**. Der Button `"Neues Rätsel generieren"`
   öffnet den Dialog `"Neues Rätsel"` mit Modus- und Rastergrößenwahl
-  (Zufällig bis 32x32, Zahlenrätsel bis 16x16, Buchstabensalat fest 10x10).
+  (Zufällig bis 32x32, Zahlenrätsel bis 16x16, Buchstabensalat passend zum Bildschirm).
   Die Wahl gilt für dieses eine Rätsel; gespeicherte Rätsel zeigen ihren Modus an.
 - **Zahlenkreuzworträtsel**: Jede Zahl steht für genau einen Buchstaben. Drei
   Zahlen sind als Starthilfe orange vorgegeben. Ein Tipp auf eine Zelle oder die
   Zahlenleiste wählt die Zahl, ein Buchstabe (Tastatur oder A–Z-Leiste) füllt alle
   ihre Zellen; `"Hinweis: Zahl auflösen"` deckt eine weitere Zuordnung auf.
 - **Buchstabensalat**: Wörter aus dem Wortpool liegen waagerecht, senkrecht oder
-  diagonal in einem 10x10-Raster. Mit dem Finger werden die Buchstaben vom ersten
+  diagonal im Raster. **Die angebotenen Größen (8x8 bis 20x20) hängen von der
+  Bildschirmgröße ab**: Der Dialog nennt eine automatische Empfehlung und bietet
+  alle Größen an, bei denen mindestens 32 dp pro Kachel bleiben – auf Tablets
+  entsprechend größere Raster, immer ohne Zoomen oder Verschieben. Die
+  Rasterseite wird zusätzlich auf den verfügbaren Platz (auch die Höhe im
+  Querformat) begrenzt. Mit dem Finger werden die Buchstaben vom ersten
   bis zum letzten in einer geraden Linie verbunden (auch rückwärts); gefundene
   Wörter werden farbig markiert und in der Liste abgehakt. Die Fragen dienen als
   Suchhilfe, `"Hinweis: Wort verraten"` zeigt ein gesuchtes Wort dauerhaft an.
@@ -136,7 +141,8 @@ Ein neues Update veröffentlichen:
 Voraussetzungen: JDK 17+, Android SDK 36 (Pfad in `local.properties`) und Gradle
 8.11.1 (Wrapper liegt bei). Die Unit-Tests prüfen alle 2000 Worteinträge, 15
 aufeinanderfolgende Rätsel auf sämtliche Layoutregeln, die Code-Verschlüsselung,
-alle Wörter im Buchstabensalat, die Serialisierung und `update.json`.
+alle Rastergrößen und bildschirmabhängigen Empfehlungen des Buchstabensalats,
+die Serialisierung und `update.json`.
 
 Die APK liegt nach dem Bauen unter `app/build/outputs/apk/release/`; die im
 Download-Link verlinkte Kopie unter `apk/` wird bei Bedarf von dort erneuert.

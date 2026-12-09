@@ -2,6 +2,8 @@ package de.kreuzwortraetsel.domain.generator
 
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
+import de.kreuzwortraetsel.domain.model.SALAT_GROESSEN
+import de.kreuzwortraetsel.domain.model.SALAT_STANDARD_GROESSE
 import de.kreuzwortraetsel.domain.model.Spielmodus
 import de.kreuzwortraetsel.domain.model.Suchrichtung
 import de.kreuzwortraetsel.domain.model.Suchwort
@@ -17,8 +19,8 @@ import kotlin.random.Random
  */
 class BuchstabensalatGenerator(private val random: Random = Random.Default) {
 
-    fun generate(wordPool: List<WordEntry>, size: Int = STANDARD_GROESSE): CrosswordPuzzle {
-        require(size in erlaubteGroessen) { "Ungültige Rastergröße für den Buchstabensalat." }
+    fun generate(wordPool: List<WordEntry>, size: Int = SALAT_STANDARD_GROESSE): CrosswordPuzzle {
+        require(size in SALAT_GROESSEN) { "Ungültige Rastergröße für den Buchstabensalat." }
         val eintraege = wordPool
             .asSequence()
             .map { WordEntry(it.word.trim().uppercase(), it.clue.trim()) }
@@ -94,11 +96,9 @@ class BuchstabensalatGenerator(private val random: Random = Random.Default) {
     }
 
     private companion object {
-        const val STANDARD_GROESSE = 10
         const val MIN_WORTLAENGE = 3
         const val MAX_WORTLAENGE = 8
         const val SUBSET_GROESSE = 600
-        const val MAX_SCHRITTE = 4000
-        val erlaubteGroessen = 8..14
+        const val MAX_SCHRITTE = 8000
     }
 }

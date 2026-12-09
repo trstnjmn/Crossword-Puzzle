@@ -5,13 +5,18 @@ import de.kreuzwortraetsel.domain.generator.CodewortGenerator
 import de.kreuzwortraetsel.domain.generator.CrosswordGenerator
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
+import de.kreuzwortraetsel.domain.model.SALAT_GROESSEN
+import de.kreuzwortraetsel.domain.model.SALAT_MIN_GROESSE
 import de.kreuzwortraetsel.domain.model.Spielmodus
 import de.kreuzwortraetsel.domain.model.Suchrichtung
 import de.kreuzwortraetsel.domain.model.Suchwort
 import de.kreuzwortraetsel.domain.model.WordEntry
 import de.kreuzwortraetsel.domain.model.codeBelegung
 import de.kreuzwortraetsel.domain.model.codeZahlen
+import de.kreuzwortraetsel.domain.model.empfohleneSalatGroesse
 import de.kreuzwortraetsel.domain.model.gegebeneCodes
+import de.kreuzwortraetsel.domain.model.passendeSalatGroessen
+import de.kreuzwortraetsel.domain.model.verfuegbareSalatSeiteDp
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -81,16 +86,21 @@ class SpielmodusTest {
     }
 
     @Test
-    fun `buchstabensalat versteckt auffindbare Woerter in alle Richtungen`() {
+    fun `buchstabensalat versteckt auffindbare Woerter in allen Groessen`() {
         val pool = ladeWortpool()
         val woerterImPool = pool.associateBy { it.word.uppercase() }
-        repeat(10) { durchlauf ->
-            val raetsel = BuchstabensalatGenerator(Random(100 + durchlauf)).generate(pool)
+        SALAT_GROESSEN.forEachIndexed { index, groesse ->
+            val raetsel = BuchstabensalatGenerator(Random(100 + index))
+                .generate(pool, size = groesse)
             assertEquals(Spielmodus.BUCHSTABENSALAT, raetsel.mode)
-            assertEquals(10, raetsel.size)
-            assertEquals(100, raetsel.cells.size)
+            assertEquals(groesse, raetsel.size)
+            assertEquals(groesse * groesse, raetsel.cells.size)
             assertTrue(raetsel.clues.isEmpty())
-            assertTrue("Mindestens sechs Wörter", raetsel.suchwoerter.size >= 6)
+            assertEquals(
+                "Wortzahl bei ${groesse}x${groesse}",
+                maxOf(6, groesse - 2),
+                raetsel.suchwoerter.size,
+            )
             assertEquals(
                 raetsel.suchwoerter.size,
                 raetsel.suchwoerter.map { it.wort }.toSet().size,
@@ -106,9 +116,9 @@ class SpielmodusTest {
                 assertEquals(woerterImPool[wort.wort]?.clue, wort.hinweis)
                 val zellen = wort.zellen()
                 assertEquals(wort.wort.length, zellen.size)
-                zellen.forEachIndexed { index, (row, col) ->
+                zellen.forEachIndexed { buchstabe, (row, col) ->
                     assertTrue(row in 0 until raetsel.size && col in 0 until raetsel.size)
-                    assertEquals(wort.wort[index], raetsel.cell(row, col)!!.solutionChar)
+                    assertEquals(wort.wort[buchstabe], raetsel.cell(row, col)!!.solutionChar)
                 }
             }
             assertTrue(raetsel.gefundeneWoerter.isEmpty())
@@ -119,6 +129,26 @@ class SpielmodusTest {
             )
             assertTrue(geloest.isSolved())
             assertEquals(100, geloest.fortschrittProzent())
+        }
+    }
+
+    @Test
+    fun `salatgroessen passen sich an den Bildschirm an`() {
+        assertEquals(344, verfuegbareSalatSeiteDp(360, 800))
+        assertEquals(listOf(8, 10), passendeSalatGroessen(360, 800))
+        assertEquals(10, empfohleneSalatGroesse(360, 800))
+        assertEquals(SALAT_GROESSEN, passendeSalatGroessen(800, 1280))
+        assertEquals(20, empfohleneSalatGroesse(800, 1280))
+        // Im Querformat begrenzt die Höhe, nicht die Breite.
+        assertEquals(listOf(8, 10, 12), passendeSalatGroessen(1200, 700))
+        assertEquals(12, empfohleneSalatGroesse(1200, 700))
+        // Auf sehr kleinen Displays bleibt wenigstens die kleinste Größe.
+        assertEquals(listOf(SALAT_MIN_GROESSE), passendeSalatGroessen(320, 480))
+        // Alle angebotenen Größen bleiben ohne Zoomen bedienbar.
+        val seite = verfuegbareSalatSeiteDp(360, 800)
+        assertTrue(passendeSalatGroessen(360, 800).size >= 2)
+        for (groesse in passendeSalatGroessen(360, 800)) {
+            assertTrue("$groesse muss mindestens 32 dp pro Zelle bieten", seite / groesse >= 32)
         }
     }
 

@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "1.11",
-  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.11-release.apk",
-  "changes": "Zwei neue Spielmodi: Zahlenkreuzworträtsel (Codeword) und Buchstabensalat mit Wisch-Verbindung; Modus- und Größenwahl beim Erstellen; Einstellungsabschnitt 'Neue Rätsel' entfernt."
+  "versionCode": 13,
+  "versionName": "1.12",
+  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.12-release.apk",
+  "changes": "Buchstabensalat: mehrere Rastergrößen von 8x8 bis 20x20 je nach Bildschirmgröße, automatische Empfehlung und Rasterbegrenzung ohne Zoomen."
 }

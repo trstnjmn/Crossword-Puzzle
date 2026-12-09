@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Suchwort
+import de.kreuzwortraetsel.domain.model.verfuegbareSalatSeiteDp
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.max
@@ -83,7 +86,8 @@ internal fun BuchstabensalatScreen(state: CrosswordUiState, viewModel: Crossword
                 SalatKopf(puzzle)
                 // Das Raster liegt außerhalb der Scrollansicht, damit senkrechte
                 // Wischbewegungen nicht vom Scrollen der Seite verschluckt werden.
-                SalatRaster(puzzle, viewModel)
+                // Es wird auf den verfügbaren Platz begrenzt: kein Zoomen nötig.
+                SalatRaster(puzzle, viewModel, Modifier.align(Alignment.CenterHorizontally))
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -138,7 +142,16 @@ private fun SalatKopf(puzzle: CrosswordPuzzle) {
 }
 
 @Composable
-private fun SalatRaster(puzzle: CrosswordPuzzle, viewModel: CrosswordViewModel) {
+private fun SalatRaster(
+    puzzle: CrosswordPuzzle,
+    viewModel: CrosswordViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val konfiguration = LocalConfiguration.current
+    val maximaleSeiteDp = verfuegbareSalatSeiteDp(
+        konfiguration.screenWidthDp,
+        konfiguration.screenHeightDp,
+    ).coerceAtLeast(240)
     var pfad by remember { mutableStateOf<List<Pair<Int, Int>>>(emptyList()) }
     val buchstaben = remember(puzzle.id) { puzzle.cells.map { it.solutionChar } }
     val gefundeneFarben = remember(puzzle.gefundeneWoerter) {
@@ -150,8 +163,9 @@ private fun SalatRaster(puzzle: CrosswordPuzzle, viewModel: CrosswordViewModel) 
         zuordnung
     }
     BoxWithConstraints(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
+            .widthIn(max = maximaleSeiteDp.dp)
             .padding(horizontal = 8.dp, vertical = 4.dp)
             .aspectRatio(1f)
             .background(Gitterfarbe),
