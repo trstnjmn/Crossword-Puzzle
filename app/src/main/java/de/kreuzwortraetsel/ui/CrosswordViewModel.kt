@@ -1,0 +1,401 @@
+package de.kreuzwortraetsel.ui
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import de.kreuzwortraetsel.data.repository.PuzzleRepository
+import de.kreuzwortraetsel.domain.generator.CrosswordGenerator
+import de.kreuzwortraetsel.domain.model.ClueItem
+import de.kreuzwortraetsel.domain.model.CrosswordCell
+import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
+import de.kreuzwortraetsel.domain.model.Direction
+import de.kreuzwortraetsel.domain.model.WordEntry
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+
+/** Unveränderlicher UI-Zustand, der als [StateFlow] an Compose geliefert wird. */
+data class CrosswordUiState(
+    val screen: Screen = Screen.HOME,
+    val savedPuzzles: List<CrosswordPuzzle> = emptyList(),
+    val puzzle: CrosswordPuzzle? = null,
+    val isGenerating: Boolean = false,
+    val isLoading: Boolean = false,
+    val isSaving: Boolean = false,
+    val errorMessage: String? = null,
+    val direction: Direction = Direction.ACROSS,
+    val selectedRow: Int = 0,
+    val selectedCol: Int = 0,
+    val activeNumber: Int? = null,
+    val clueTab: Direction = Direction.ACROSS,
+    val showCompletionDialog: Boolean = false,
+) {
+    enum class Screen { HOME, GAME }
+}
+
+class CrosswordViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val repository = PuzzleRepository(application)
+    private val generator = CrosswordGenerator()
+    private val poolJson = Json { ignoreUnknownKeys = true }
+    private val wordPool: List<WordEntry> by lazy { loadWordPool() }
+
+    private val _state = MutableStateFlow(CrosswordUiState())
+    val state: StateFlow<CrosswordUiState> = _state.asStateFlow()
+
+    /** Serieller Speicherauftrag: verhindert, dass sich Schreibvorgänge überholen. */
+    private val saveChannel = Channel<CrosswordPuzzle>(Channel.UNLIMITED)
+
+    init {
+        refreshSavedPuzzles()
+        viewModelScope.launch(Dispatchers.IO) {
+            for (puzzle in saveChannel) {
+                _state.update { it.copy(isSaving = true) }
+                runCatching { repository.savePuzzle(puzzle) }
+                    .onFailure { _state.update { it.copy(errorMessage = "Rätsel konnte nicht gespeichert werden.") } }
+                _state.update {
+                    it.copy(isSaving = false, savedPuzzles = repository.listPuzzles())
+                }
+            }
+        }
+    }
+
+    private fun loadWordPool(): List<WordEntry> = runCatching {
+        val text = getApplication<Application>().assets.open(WORDS_FILE).bufferedReader().use { it.readText() }
+        poolJson.decodeFromString<List<WordEntry>>(text)
+    }.getOrDefault(emptyList())
+
+    fun refreshSavedPuzzles() {
+        viewModelScope.launch {
+            runCatching { repository.listPuzzles() }
+                .onSuccess { list -> _state.update { it.copy(savedPuzzles = list) } }
+                .onFailure { _state.update { it.copy(errorMessage = "Gespeicherte Rätsel konnten nicht geladen werden.") } }
+        }
+    }
+
+    fun generateNewPuzzle() {
+        if (_state.value.isGenerating) return
+        viewModelScope.launch {
+            _state.update { it.copy(isGenerating = true, errorMessage = null) }
+            val result = runCatching {
+                val pool = withContext(Dispatchers.IO) { wordPool }
+                generator.generate(pool)
+            }
+            result.fold(
+                onSuccess = { puzzle ->
+                    repository.savePuzzle(puzzle)
+                    enterPuzzle(puzzle)
+                    _state.update { it.copy(isGenerating = false, savedPuzzles = repository.listPuzzles()) }
+                },
+                onFailure = { error ->
+                    _state.update {
+                        it.copy(
+                            isGenerating = false,
+                            errorMessage = "Rätsel konnte nicht erzeugt werden: ${error.message ?: "Unbekannter Fehler"}",
+                        )
+                    }
+                },
+            )
+        }
+    }
+
+    fun openPuzzle(id: String) {
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, errorMessage = null) }
+            val puzzle = runCatching { repository.loadPuzzle(id) }.getOrNull()
+            if (puzzle == null) {
+                _state.update { it.copy(isLoading = false, errorMessage = "Rätsel konnte nicht geladen werden.") }
+            } else {
+                enterPuzzle(puzzle)
+                _state.update { it.copy(isLoading = false) }
+            }
+        }
+    }
+
+    fun deletePuzzle(id: String) {
+        viewModelScope.launch {
+            repository.deletePuzzle(id)
+            _state.update { it.copy(savedPuzzles = repository.listPuzzles()) }
+        }
+    }
+
+    fun goHome() {
+        refreshSavedPuzzles()
+        _state.update { it.copy(screen = CrosswordUiState.Screen.HOME, showCompletionDialog = false) }
+    }
+
+    fun clearError() {
+        _state.update { it.copy(errorMessage = null) }
+    }
+
+    fun dismissCompletionDialog() {
+        _state.update { it.copy(showCompletionDialog = false) }
+    }
+
+    private fun enterPuzzle(puzzle: CrosswordPuzzle) {
+        val first = puzzle.cluesFor(Direction.ACROSS).firstOrNull() ?: puzzle.clues.firstOrNull()
+        _state.update {
+            it.copy(
+                screen = CrosswordUiState.Screen.GAME,
+                puzzle = puzzle,
+                direction = first?.direction ?: Direction.ACROSS,
+                clueTab = first?.direction ?: Direction.ACROSS,
+                activeNumber = first?.number,
+                selectedRow = first?.startRow ?: 0,
+                selectedCol = first?.startCol ?: 0,
+                showCompletionDialog = false,
+                errorMessage = null,
+            )
+        }
+    }
+
+    fun setClueTab(direction: Direction) {
+        _state.update { it.copy(clueTab = direction) }
+    }
+
+    /** Auswahl einer Zelle; ein erneuter Tipps auf dieselbe Zelle wechselt die Richtung. */
+    fun selectCell(row: Int, col: Int) {
+        val puzzle = _state.value.puzzle ?: return
+        val cell = puzzle.cell(row, col) ?: return
+        if (cell.isBlocked) return
+        val current = _state.value
+        val across = clueContaining(puzzle, row, col, Direction.ACROSS)
+        val down = clueContaining(puzzle, row, col, Direction.DOWN)
+        val sameCell = current.selectedRow == row && current.selectedCol == col
+        val direction = when {
+            sameCell && across != null && down != null ->
+                if (current.direction == Direction.ACROSS) Direction.DOWN else Direction.ACROSS
+            current.direction == Direction.ACROSS && across != null -> Direction.ACROSS
+            current.direction == Direction.DOWN && down != null -> Direction.DOWN
+            across != null -> Direction.ACROSS
+            down != null -> Direction.DOWN
+            else -> current.direction
+        }
+        val clue = if (direction == Direction.ACROSS) across else down
+        _state.update {
+            it.copy(
+                selectedRow = row,
+                selectedCol = col,
+                direction = direction,
+                clueTab = direction,
+                activeNumber = clue?.number ?: it.activeNumber,
+            )
+        }
+    }
+
+    fun toggleDirection() {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        val other = if (current.direction == Direction.ACROSS) Direction.DOWN else Direction.ACROSS
+        val clue = clueContaining(puzzle, current.selectedRow, current.selectedCol, other) ?: return
+        _state.update {
+            it.copy(direction = other, clueTab = other, activeNumber = clue.number)
+        }
+    }
+
+    fun selectClue(clue: ClueItem) {
+        _state.update {
+            it.copy(
+                selectedRow = clue.startRow,
+                selectedCol = clue.startCol,
+                direction = clue.direction,
+                clueTab = clue.direction,
+                activeNumber = clue.number,
+            )
+        }
+    }
+
+    fun nextClue() = stepClue(1)
+
+    fun previousClue() = stepClue(-1)
+
+    private fun stepClue(step: Int) {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        val clues = puzzle.cluesFor(current.direction)
+        if (clues.isEmpty()) return
+        val index = clues.indexOfFirst { it.number == current.activeNumber }
+        val target = clues[(index + step + clues.size) % clues.size]
+        selectClue(target)
+    }
+
+    fun onLetter(letter: Char) {
+        val ch = letter.uppercaseChar()
+        if (ch !in 'A'..'Z') return
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        val clue = activeClue(puzzle, current) ?: return
+        val positions = clue.cells()
+        val index = positions.indexOf(current.selectedRow to current.selectedCol)
+        if (index < 0) return
+        val cell = puzzle.cell(current.selectedRow, current.selectedCol) ?: return
+        if (cell.isHintRevealed) {
+            advanceInWord(positions, index)
+            return
+        }
+        val updated = puzzle.withCell(current.selectedRow, current.selectedCol) {
+            it.copy(userChar = ch)
+        }
+        commit(updated, positions, index + 1)
+    }
+
+    fun onBackspace() {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        val clue = activeClue(puzzle, current) ?: return
+        val positions = clue.cells()
+        val index = positions.indexOf(current.selectedRow to current.selectedCol)
+        if (index < 0) return
+        val cell = puzzle.cell(current.selectedRow, current.selectedCol)
+        if (cell != null && !cell.isHintRevealed && cell.userChar != null) {
+            commit(puzzle.withCell(current.selectedRow, current.selectedCol) {
+                it.copy(userChar = null)
+            }, positions, null)
+            return
+        }
+        for (i in index - 1 downTo 0) {
+            val (r, c) = positions[i]
+            val previous = puzzle.cell(r, c)
+            if (previous != null && !previous.isHintRevealed && previous.userChar != null) {
+                commit(puzzle.withCell(r, c) { it.copy(userChar = null) }, positions, i)
+                return
+            }
+        }
+        // Leeres Wort: Auswahl eine Zelle zurückbewegen.
+        if (index > 0) {
+            val (r, c) = positions[index - 1]
+            _state.update { it.copy(selectedRow = r, selectedCol = c) }
+        }
+    }
+
+    /**
+     * Deckt den Lösungsbuchstaben der ausgewählten Zelle auf. Ist diese bereits gelöst,
+     * wird der nächste ungelöste Buchstabe des aktiven Wortes gewählt.
+     */
+    fun revealLetterHint() {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        val clue = activeClue(puzzle, current)
+        val positions = clue?.cells() ?: emptyList()
+        val index = positions.indexOf(current.selectedRow to current.selectedCol)
+        var target: Pair<Int, Int>? = null
+        var targetClue = clue
+        var targetIndex = index
+
+        val selectedCell = puzzle.cell(current.selectedRow, current.selectedCol)
+        if (selectedCell != null && !selectedCell.isBlocked && !isSolvedCell(selectedCell)) {
+            target = current.selectedRow to current.selectedCol
+        } else {
+            for (offset in 1..positions.size) {
+                val i = ((index.coerceAtLeast(0)) + offset) % positions.size
+                val (r, c) = positions[i]
+                val cell = puzzle.cell(r, c)
+                if (cell != null && !cell.isBlocked && !isSolvedCell(cell)) {
+                    target = r to c
+                    targetIndex = i
+                    break
+                }
+            }
+        }
+        if (target == null) {
+            // Aktives Wort ist fertig: nächsten ungelösten Buchstaben im ganzen Raster finden.
+            val next = puzzle.cells.firstOrNull { !it.isBlocked && !isSolvedCell(it) }
+            if (next != null) {
+                target = next.row to next.col
+                targetClue = clueContaining(puzzle, next.row, next.col, current.direction)
+                    ?: clueContaining(puzzle, next.row, next.col, opposite(current.direction))
+                targetIndex = targetClue?.cells()?.indexOf(target) ?: -1
+            }
+        }
+        val (row, col) = target ?: return
+        val cell = puzzle.cell(row, col) ?: return
+        if (cell.isBlocked || isSolvedCell(cell)) return
+        val revealed = puzzle.withCell(row, col) {
+            it.copy(userChar = it.solutionChar, isHintRevealed = true)
+        }.copy(hintsUsed = puzzle.hintsUsed + 1)
+        val positionsForAdvance = targetClue?.cells() ?: emptyList()
+        commit(
+            updated = revealed,
+            positions = positionsForAdvance,
+            advanceTo = targetIndex + 1,
+            forceSelection = row to col,
+            activeClue = targetClue,
+        )
+    }
+
+    private fun commit(
+        updated: CrosswordPuzzle,
+        positions: List<Pair<Int, Int>>,
+        advanceTo: Int?,
+        forceSelection: Pair<Int, Int>? = null,
+        activeClue: ClueItem? = null,
+    ) {
+        val current = _state.value
+        val wasCompleted = current.puzzle?.isCompleted == true
+        val solved = updated.isSolved()
+        val result = updated.copy(isCompleted = solved)
+        val selection = if (forceSelection != null) {
+            forceSelection
+        } else if (advanceTo != null && advanceTo in positions.indices) {
+            positions[advanceTo]
+        } else if (advanceTo != null && advanceTo >= positions.size) {
+            positions.withIndex().firstOrNull { (i, p) ->
+                val cell = result.cell(p.first, p.second)
+                cell != null && !isSolvedCell(cell) && i >= 0
+            }?.value ?: positions.lastOrNull()
+        } else {
+            current.selectedRow to current.selectedCol
+        }
+        _state.update {
+            it.copy(
+                puzzle = result,
+                selectedRow = selection?.first ?: it.selectedRow,
+                selectedCol = selection?.second ?: it.selectedCol,
+                showCompletionDialog = solved && !wasCompleted,
+                direction = activeClue?.direction ?: it.direction,
+                clueTab = activeClue?.direction ?: it.clueTab,
+                activeNumber = activeClue?.number ?: it.activeNumber,
+            )
+        }
+        saveChannel.trySend(result)
+    }
+
+    private fun advanceInWord(positions: List<Pair<Int, Int>>, index: Int) {
+        val next = positions.getOrNull(index + 1) ?: positions.firstOrNull() ?: return
+        _state.update { it.copy(selectedRow = next.first, selectedCol = next.second) }
+    }
+
+    private fun isSolvedCell(cell: CrosswordCell): Boolean =
+        !cell.isBlocked && cell.userChar == cell.solutionChar
+
+    private fun activeClue(puzzle: CrosswordPuzzle, state: CrosswordUiState): ClueItem? =
+        state.activeNumber?.let { puzzle.clue(it, state.direction) }
+            ?: clueContaining(puzzle, state.selectedRow, state.selectedCol, state.direction)
+
+    private fun clueContaining(
+        puzzle: CrosswordPuzzle,
+        row: Int,
+        col: Int,
+        direction: Direction,
+    ): ClueItem? = puzzle.clues.firstOrNull { clue ->
+        clue.direction == direction && when (direction) {
+            Direction.ACROSS -> clue.startRow == row && col in clue.startCol until (clue.startCol + clue.length)
+            Direction.DOWN -> clue.startCol == col && row in clue.startRow until (clue.startRow + clue.length)
+        }
+    }
+
+    private fun opposite(direction: Direction): Direction = when (direction) {
+        Direction.ACROSS -> Direction.DOWN
+        Direction.DOWN -> Direction.ACROSS
+    }
+
+    private companion object {
+        const val WORDS_FILE = "words.json"
+    }
+}

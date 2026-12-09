@@ -1,0 +1,802 @@
+[
+  {
+    "word": "AAL",
+    "clue": "Schlangenförmiger Fisch"
+  },
+  {
+    "word": "ALT",
+    "clue": "Schon lange vorhanden"
+  },
+  {
+    "word": "ARM",
+    "clue": "Gliedmaße zwischen Schulter und Hand"
+  },
+  {
+    "word": "AST",
+    "clue": "Holziger Teil eines Baumes"
+  },
+  {
+    "word": "BAD",
+    "clue": "Raum zum Waschen"
+  },
+  {
+    "word": "BUS",
+    "clue": "Öffentliches Verkehrsmittel mit Sitzen"
+  },
+  {
+    "word": "EIS",
+    "clue": "Gefrorenes Wasser"
+  },
+  {
+    "word": "HAI",
+    "clue": "Raubfisch mit spitzen Zähnen"
+  },
+  {
+    "word": "HEU",
+    "clue": "Getrocknetes Gras als Futter"
+  },
+  {
+    "word": "HUT",
+    "clue": "Kopfbedeckung mit Krempe"
+  },
+  {
+    "word": "KUH",
+    "clue": "Tier, das Milch gibt"
+  },
+  {
+    "word": "MUS",
+    "clue": "Weicher Brei aus gekochten Früchten"
+  },
+  {
+    "word": "MUT",
+    "clue": "Bereitschaft, eine Gefahr zu bestehen"
+  },
+  {
+    "word": "NEU",
+    "clue": "Noch nicht gebraucht"
+  },
+  {
+    "word": "OHR",
+    "clue": "Sinnesorgan zum Hören"
+  },
+  {
+    "word": "OMA",
+    "clue": "Lieber Name für die Großmutter"
+  },
+  {
+    "word": "OPA",
+    "clue": "Lieber Name für den Großvater"
+  },
+  {
+    "word": "RAD",
+    "clue": "Rundes Teil am Fahrzeug"
+  },
+  {
+    "word": "RAT",
+    "clue": "Empfehlung in einer schwierigen Lage"
+  },
+  {
+    "word": "REH",
+    "clue": "Scheues Tier im Wald"
+  },
+  {
+    "word": "ROT",
+    "clue": "Farbe der reifen Tomate"
+  },
+  {
+    "word": "SEE",
+    "clue": "Von Land umgebenes Gewässer"
+  },
+  {
+    "word": "TAG",
+    "clue": "Zeit von Sonnenaufgang bis Sonnenuntergang"
+  },
+  {
+    "word": "TAL",
+    "clue": "Senke zwischen Bergen"
+  },
+  {
+    "word": "TAU",
+    "clue": "Morgendlicher Tropfen auf dem Gras"
+  },
+  {
+    "word": "TEE",
+    "clue": "Heißes Getränk aus Blättern"
+  },
+  {
+    "word": "TON",
+    "clue": "Hörbarer Klang"
+  },
+  {
+    "word": "TOR",
+    "clue": "Öffnung in einer Mauer"
+  },
+  {
+    "word": "UHR",
+    "clue": "Gerät zum Messen der Zeit"
+  },
+  {
+    "word": "WAL",
+    "clue": "Großes Säugetier im Meer"
+  },
+  {
+    "word": "WEG",
+    "clue": "Strecke zum Gehen"
+  },
+  {
+    "word": "ZOO",
+    "clue": "Anlage mit vielen Tieren"
+  },
+  {
+    "word": "ZUG",
+    "clue": "Reihe von Eisenbahnwaggons"
+  },
+  {
+    "word": "ARZT",
+    "clue": "Beruf: er behandelt Kranke"
+  },
+  {
+    "word": "AUGE",
+    "clue": "Organ des Sehens"
+  },
+  {
+    "word": "AUTO",
+    "clue": "Kraftfahrzeug mit vier Rädern"
+  },
+  {
+    "word": "BAER",
+    "clue": "Großes braunes Raubtier im Wald"
+  },
+  {
+    "word": "BAHN",
+    "clue": "Strecke, auf der Züge fahren"
+  },
+  {
+    "word": "BALL",
+    "clue": "Rundes Spielgerät"
+  },
+  {
+    "word": "BEIN",
+    "clue": "Gliedmaße zum Gehen"
+  },
+  {
+    "word": "BETT",
+    "clue": "Möbel zum Schlafen"
+  },
+  {
+    "word": "BIER",
+    "clue": "Getränk aus Hopfen und Malz"
+  },
+  {
+    "word": "BILD",
+    "clue": "Gemälde oder fotografische Darstellung"
+  },
+  {
+    "word": "BLAU",
+    "clue": "Farbe des klaren Himmels"
+  },
+  {
+    "word": "BLUT",
+    "clue": "Rote Flüssigkeit in den Adern"
+  },
+  {
+    "word": "DACH",
+    "clue": "Obere Abdeckung eines Hauses"
+  },
+  {
+    "word": "DUFT",
+    "clue": "Angenehmer Geruch"
+  },
+  {
+    "word": "EIER",
+    "clue": "Produkt des Huhns mit Schale"
+  },
+  {
+    "word": "ENDE",
+    "clue": "Letzter Teil einer Strecke oder Geschichte"
+  },
+  {
+    "word": "ENTE",
+    "clue": "Schwimmender Vogel mit breitem Schnabel"
+  },
+  {
+    "word": "ERDE",
+    "clue": "Planet, auf dem wir leben"
+  },
+  {
+    "word": "EULE",
+    "clue": "Nachtaktiver Vogel mit großen Augen"
+  },
+  {
+    "word": "FELD",
+    "clue": "Landfläche für den Anbau"
+  },
+  {
+    "word": "FELS",
+    "clue": "Großer harter Stein"
+  },
+  {
+    "word": "FUSS",
+    "clue": "Körperteil, auf dem man steht"
+  },
+  {
+    "word": "GANS",
+    "clue": "Großer weißer Schwimmvogel"
+  },
+  {
+    "word": "GAST",
+    "clue": "Besucher in einem Haus oder Lokal"
+  },
+  {
+    "word": "GELD",
+    "clue": "Mittel zum Bezahlen"
+  },
+  {
+    "word": "GLAS",
+    "clue": "Durchsichtiges Trinkgefäß"
+  },
+  {
+    "word": "GRAS",
+    "clue": "Grüne Halme auf der Wiese"
+  },
+  {
+    "word": "HAND",
+    "clue": "Greiforgan am Ende des Arms"
+  },
+  {
+    "word": "HAUS",
+    "clue": "Gebäude zum Wohnen"
+  },
+  {
+    "word": "HAUT",
+    "clue": "Äußere Hülle des Körpers"
+  },
+  {
+    "word": "HEFT",
+    "clue": "Kleines Buch zum Schreiben"
+  },
+  {
+    "word": "HERD",
+    "clue": "Küchengerät zum Kochen"
+  },
+  {
+    "word": "HUND",
+    "clue": "Bellendes Haustier"
+  },
+  {
+    "word": "LAND",
+    "clue": "Festland im Gegensatz zum Meer"
+  },
+  {
+    "word": "LAUT",
+    "clue": "Mit großer Lautstärke"
+  },
+  {
+    "word": "LIED",
+    "clue": "Gesungenes Musikstück"
+  },
+  {
+    "word": "NASE",
+    "clue": "Organ zum Riechen"
+  },
+  {
+    "word": "NEST",
+    "clue": "Vogelbau aus Zweigen"
+  },
+  {
+    "word": "NUSS",
+    "clue": "Frucht mit harter Schale"
+  },
+  {
+    "word": "REIS",
+    "clue": "Weißes Korn als Beilage"
+  },
+  {
+    "word": "RUHE",
+    "clue": "Zustand ohne Lärm und Bewegung"
+  },
+  {
+    "word": "SAND",
+    "clue": "Feines Gestein am Strand"
+  },
+  {
+    "word": "SEIL",
+    "clue": "Lange dicke Schnur"
+  },
+  {
+    "word": "TIER",
+    "clue": "Lebewesen, das nicht Pflanze ist"
+  },
+  {
+    "word": "TUER",
+    "clue": "Bewegliche Öffnung in der Wand"
+  },
+  {
+    "word": "ABEND",
+    "clue": "Tageszeit vor der Nacht"
+  },
+  {
+    "word": "ADLER",
+    "clue": "Großer Greifvogel mit breiten Schwingen"
+  },
+  {
+    "word": "ANGEL",
+    "clue": "Gerät mit Haken zum Fischen"
+  },
+  {
+    "word": "ANGST",
+    "clue": "Gefühl vor einer drohenden Gefahr"
+  },
+  {
+    "word": "ANKER",
+    "clue": "Schweres Gerät, das ein Schiff hält"
+  },
+  {
+    "word": "ANRUF",
+    "clue": "Gesprächsbeginn am Telefon"
+  },
+  {
+    "word": "AUTOR",
+    "clue": "Verfasser eines Buches"
+  },
+  {
+    "word": "BAUER",
+    "clue": "Mann, der ein landwirtschaftliches Gut bewirtschaftet"
+  },
+  {
+    "word": "BEUTE",
+    "clue": "Was ein Jäger oder Räuber erbeutet hat"
+  },
+  {
+    "word": "BIENE",
+    "clue": "Insekt, das Honig sammelt"
+  },
+  {
+    "word": "BIRNE",
+    "clue": "Saftige Kernfrucht am Baum"
+  },
+  {
+    "word": "BLATT",
+    "clue": "Grüner Teil einer Pflanze"
+  },
+  {
+    "word": "DATEI",
+    "clue": "Gespeicherte Datenmenge am Computer"
+  },
+  {
+    "word": "DATUM",
+    "clue": "Angabe von Tag, Monat und Jahr"
+  },
+  {
+    "word": "DURST",
+    "clue": "Verlangen nach einem Getränk"
+  },
+  {
+    "word": "EISEN",
+    "clue": "Graues Metall, aus dem Stahl entsteht"
+  },
+  {
+    "word": "ERNTE",
+    "clue": "Einbringen der reifen Feldfrüchte"
+  },
+  {
+    "word": "ESSEN",
+    "clue": "Nahrung aufnehmen oder die Mahlzeit selbst"
+  },
+  {
+    "word": "FADEN",
+    "clue": "Dünner langer Strang zum Nähen"
+  },
+  {
+    "word": "FEIND",
+    "clue": "Mensch, der einem schaden will"
+  },
+  {
+    "word": "FEUER",
+    "clue": "Flammen mit Hitze und Rauch"
+  },
+  {
+    "word": "FLUSS",
+    "clue": "Größeres fließendes Gewässer"
+  },
+  {
+    "word": "GASSE",
+    "clue": "Schmale Straße zwischen Häusern"
+  },
+  {
+    "word": "HEUTE",
+    "clue": "Der gegenwärtige Tag"
+  },
+  {
+    "word": "INSEL",
+    "clue": "Von Wasser umgebenes Stück Land"
+  },
+  {
+    "word": "LADEN",
+    "clue": "Kleines Geschäft zum Einkaufen"
+  },
+  {
+    "word": "LEDER",
+    "clue": "Gegerbte Tierhaut für Schuhe und Taschen"
+  },
+  {
+    "word": "LEISE",
+    "clue": "Mit geringer Lautstärke"
+  },
+  {
+    "word": "LESEN",
+    "clue": "Geschriebene Zeichen aufnehmen und verstehen"
+  },
+  {
+    "word": "LILIE",
+    "clue": "Hohe Zierblume mit großen Blüten"
+  },
+  {
+    "word": "LINIE",
+    "clue": "Lange dünne gerade Markierung"
+  },
+  {
+    "word": "NADEL",
+    "clue": "Dünnes spitzes Werkzeug zum Nähen"
+  },
+  {
+    "word": "REISE",
+    "clue": "Fahrt in ein fernes Land"
+  },
+  {
+    "word": "RINDE",
+    "clue": "Äußere Schicht am Baumstamm"
+  },
+  {
+    "word": "SALAT",
+    "clue": "Gericht aus rohen Blättern"
+  },
+  {
+    "word": "SAUER",
+    "clue": "Geschmack der Zitrone"
+  },
+  {
+    "word": "SEHEN",
+    "clue": "Mit den Augen wahrnehmen"
+  },
+  {
+    "word": "SEIDE",
+    "clue": "Feiner glänzender Faden des Seidenspinners"
+  },
+  {
+    "word": "SEITE",
+    "clue": "Einzelnes Blatt eines Buches"
+  },
+  {
+    "word": "STADT",
+    "clue": "Größere Siedlung mit vielen Häusern"
+  },
+  {
+    "word": "STAHL",
+    "clue": "Besonders hartes Metall aus Eisen"
+  },
+  {
+    "word": "STEIN",
+    "clue": "Hartes Stück Gestein"
+  },
+  {
+    "word": "STERN",
+    "clue": "Leuchtender Himmelskörper bei Nacht"
+  },
+  {
+    "word": "STIRN",
+    "clue": "Oberer Teil des Gesichts"
+  },
+  {
+    "word": "STUHL",
+    "clue": "Sitzgelegenheit mit Lehne"
+  },
+  {
+    "word": "SUESS",
+    "clue": "Geschmack von Zucker und Honig"
+  },
+  {
+    "word": "TANTE",
+    "clue": "Schwester der Mutter oder des Vaters"
+  },
+  {
+    "word": "TASSE",
+    "clue": "Gefäß für Kaffee oder Tee"
+  },
+  {
+    "word": "AERGER",
+    "clue": "Unmut über eine lästige Sache"
+  },
+  {
+    "word": "AMEISE",
+    "clue": "Kleines Insekt, das in Staaten lebt"
+  },
+  {
+    "word": "ARBEIT",
+    "clue": "Tätigkeit, mit der man Geld verdient"
+  },
+  {
+    "word": "BITTER",
+    "clue": "Geschmack von schwarzem Kaffee"
+  },
+  {
+    "word": "BRUDER",
+    "clue": "Männliches Geschwisterkind"
+  },
+  {
+    "word": "BUEHNE",
+    "clue": "Erhöhte Spielfläche im Theater"
+  },
+  {
+    "word": "BUTTER",
+    "clue": "Streichfett aus Sahne"
+  },
+  {
+    "word": "DELFIN",
+    "clue": "Kluges Meeressäugetier mit Schnabel"
+  },
+  {
+    "word": "FAHRER",
+    "clue": "Person, die ein Fahrzeug lenkt"
+  },
+  {
+    "word": "FEHLER",
+    "clue": "Falsche Stelle oder falsche Lösung"
+  },
+  {
+    "word": "FREUDE",
+    "clue": "Gefühl des Glücks und der Zufriedenheit"
+  },
+  {
+    "word": "FREUND",
+    "clue": "Mensch, mit dem man eng verbunden ist"
+  },
+  {
+    "word": "GARTEN",
+    "clue": "Stück Land mit Blumen und Gemüse"
+  },
+  {
+    "word": "GEDULD",
+    "clue": "Fähigkeit, ohne Klagen zu warten"
+  },
+  {
+    "word": "GEHALT",
+    "clue": "Monatliches Einkommen eines Angestellten"
+  },
+  {
+    "word": "GEHIRN",
+    "clue": "Organ im Kopf, das Denken steuert"
+  },
+  {
+    "word": "GERSTE",
+    "clue": "Getreide, aus dem Malz entsteht"
+  },
+  {
+    "word": "GESUND",
+    "clue": "Ohne Krankheit und Beschwerden"
+  },
+  {
+    "word": "HERBST",
+    "clue": "Jahreszeit mit fallenden Blättern"
+  },
+  {
+    "word": "HIRSCH",
+    "clue": "Großes Wildtier mit Geweih"
+  },
+  {
+    "word": "HOEREN",
+    "clue": "Mit den Ohren wahrnehmen"
+  },
+  {
+    "word": "HUNGER",
+    "clue": "Verlangen nach Essen"
+  },
+  {
+    "word": "HUSTEN",
+    "clue": "Stoßweises Ausstoßen von Luft aus den Atemwegen"
+  },
+  {
+    "word": "KAELTE",
+    "clue": "Zustand sehr niedriger Temperaturen"
+  },
+  {
+    "word": "KAISER",
+    "clue": "Herrscher über ein großes Reich"
+  },
+  {
+    "word": "KISSEN",
+    "clue": "Weiches Polster für den Kopf"
+  },
+  {
+    "word": "KREIDE",
+    "clue": "Weißer Stoff zum Schreiben an der Tafel"
+  },
+  {
+    "word": "KUESTE",
+    "clue": "Grenze zwischen Land und Meer"
+  },
+  {
+    "word": "LEHRER",
+    "clue": "Person, die in der Schule unterrichtet"
+  },
+  {
+    "word": "RENNEN",
+    "clue": "Wettlauf um die schnellste Zeit"
+  },
+  {
+    "word": "RITTER",
+    "clue": "Gepanzerter Reiter im Mittelalter"
+  },
+  {
+    "word": "STILLE",
+    "clue": "Völliges Fehlen von Geräuschen"
+  },
+  {
+    "word": "STRAND",
+    "clue": "Uferstreifen aus Sand am Meer"
+  },
+  {
+    "word": "STUNDE",
+    "clue": "Zeitraum von sechzig Minuten"
+  },
+  {
+    "word": "SUEDEN",
+    "clue": "Himmelsrichtung zur wärmeren Seite"
+  },
+  {
+    "word": "TELLER",
+    "clue": "Flaches Geschirr für das Essen"
+  },
+  {
+    "word": "TENNIS",
+    "clue": "Ballspiel mit Schläger über ein Netz"
+  },
+  {
+    "word": "URTEIL",
+    "clue": "Entscheidung eines Gerichts"
+  },
+  {
+    "word": "ARTIKEL",
+    "clue": "Einzelner Beitrag in einer Zeitung"
+  },
+  {
+    "word": "BRUNNEN",
+    "clue": "Anlage, aus der Wasser sprudelt"
+  },
+  {
+    "word": "DEUTSCH",
+    "clue": "Sprache, die in Deutschland gesprochen wird"
+  },
+  {
+    "word": "ENERGIE",
+    "clue": "Kraft, die Arbeit und Bewegung ermöglicht"
+  },
+  {
+    "word": "FAHRRAD",
+    "clue": "Zweirad, das man mit den Beinen antreibt"
+  },
+  {
+    "word": "FENSTER",
+    "clue": "Öffnung mit Glas in der Wand"
+  },
+  {
+    "word": "FRIEDEN",
+    "clue": "Zustand ohne Krieg und Gewalt"
+  },
+  {
+    "word": "FUEHLEN",
+    "clue": "Mit den Händen oder innerlich wahrnehmen"
+  },
+  {
+    "word": "GESTERN",
+    "clue": "Der Tag vor heute"
+  },
+  {
+    "word": "HINWEIS",
+    "clue": "Hilfreicher Rat zum Finden der Lösung"
+  },
+  {
+    "word": "KELLNER",
+    "clue": "Mann, der im Lokal die Gäste bedient"
+  },
+  {
+    "word": "PINSSEL",
+    "clue": "Werkzeug mit Haaren zum Malen"
+  },
+  {
+    "word": "QUADRAT",
+    "clue": "Figur mit vier gleich langen Seiten"
+  },
+  {
+    "word": "RAETSEL",
+    "clue": "Aufgabe, deren Lösung man erraten muss"
+  },
+  {
+    "word": "RECHNEN",
+    "clue": "Mit Zahlen umgehen und Ergebnisse finden"
+  },
+  {
+    "word": "RICHTER",
+    "clue": "Person, die vor Gericht entscheidet"
+  },
+  {
+    "word": "RIECHEN",
+    "clue": "Einen Geruch mit der Nase aufnehmen"
+  },
+  {
+    "word": "SCHEREN",
+    "clue": "Werkzeug mit zwei Klingen zum Schneiden"
+  },
+  {
+    "word": "SCHRITT",
+    "clue": "Einzelne Bewegung beim Gehen"
+  },
+  {
+    "word": "STRASSE",
+    "clue": "Breiter Verkehrsweg zwischen Häusern"
+  },
+  {
+    "word": "THEATER",
+    "clue": "Haus, in dem Stücke aufgeführt werden"
+  },
+  {
+    "word": "TRAINER",
+    "clue": "Person, die eine Mannschaft anleitet"
+  },
+  {
+    "word": "FREUNDIN",
+    "clue": "Weibliche Person, mit der man eng befreundet ist"
+  },
+  {
+    "word": "INTERNET",
+    "clue": "Weltweites Netz verbundener Rechner"
+  },
+  {
+    "word": "KALENDER",
+    "clue": "Übersicht aller Tage eines Jahres"
+  },
+  {
+    "word": "MEDAILLE",
+    "clue": "Metallene Auszeichnung für einen Sieg"
+  },
+  {
+    "word": "SCHATTEN",
+    "clue": "Dunkle Fläche, die ein Körper vor dem Licht wirft"
+  },
+  {
+    "word": "SCHUELER",
+    "clue": "Kind oder Jugendlicher, der unterrichtet wird"
+  },
+  {
+    "word": "TABLETTE",
+    "clue": "Gepresste Arznei zum Schlucken"
+  },
+  {
+    "word": "TASTATUR",
+    "clue": "Reihe von Tasten am Computer oder Klavier"
+  },
+  {
+    "word": "ASTRONAUT",
+    "clue": "Raumfahrer, der ins Weltall fliegt"
+  },
+  {
+    "word": "BLEISTIFT",
+    "clue": "Schreibgerät mit einer Mine aus Graphit"
+  },
+  {
+    "word": "FAHRKARTE",
+    "clue": "Beleg für eine bezahlte Fahrt im Zug"
+  },
+  {
+    "word": "FRUEHLING",
+    "clue": "Jahreszeit, in der die Blumen wieder blühen"
+  },
+  {
+    "word": "GEHEIMNIS",
+    "clue": "Sache, die nur wenige Menschen wissen dürfen"
+  },
+  {
+    "word": "GERAEUSCH",
+    "clue": "Hörbares Ereignis, oft leise und kurz"
+  }
+]
