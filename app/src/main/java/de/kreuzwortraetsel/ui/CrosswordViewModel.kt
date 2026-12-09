@@ -42,9 +42,18 @@ data class CrosswordUiState(
     val isCheckingUpdate: Boolean = false,
     val isDownloadingUpdate: Boolean = false,
     val updateProgress: Int = 0,
+    val falschesWort: FalschesWortEreignis? = null,
 ) {
     enum class Screen { HOME, GAME }
 }
+
+/** Ein vollständig ausgefülltes, aber falsches Wort für die kurze Fehler-Animation. */
+data class FalschesWortEreignis(
+    val id: Long,
+    val number: Int,
+    val direction: Direction,
+    val zellen: Set<Pair<Int, Int>>,
+)
 
 class CrosswordViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -59,6 +68,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     /** Serieller Speicherauftrag: verhindert, dass sich Schreibvorgänge überholen. */
     private val saveChannel = Channel<CrosswordPuzzle>(Channel.UNLIMITED)
+    private var falschZaehler = 0L
 
     init {
         refreshSavedPuzzles()
@@ -296,7 +306,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun onLetter(letter: Char) {
         val ch = letter.uppercaseChar()
-        if (ch !in 'A'..'Z') return
+        if (ch !in 'A'..'Z' || _state.value.falschesWort != null) return
         val current = _state.value
         val puzzle = current.puzzle ?: return
         val clue = activeClue(puzzle, current) ?: return
@@ -315,6 +325,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun onBackspace() {
+        if (_state.value.falschesWort != null) return
         val current = _state.value
         val puzzle = current.puzzle ?: return
         val clue = activeClue(puzzle, current) ?: return
@@ -348,6 +359,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
      * wird der nächste ungelöste Buchstabe des aktiven Wortes gewählt.
      */
     fun revealLetterHint() {
+        if (_state.value.falschesWort != null) return
         val current = _state.value
         val puzzle = current.puzzle ?: return
         val clue = activeClue(puzzle, current)
@@ -409,6 +421,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         val wasCompleted = current.puzzle?.isCompleted == true
         val solved = updated.isSolved()
         val result = updated.copy(isCompleted = solved)
+        val falsch = if (solved) null else pruefeFalschesWort(updated, activeClue(updated, current))
         val selection = if (forceSelection != null) {
             forceSelection
         } else if (advanceTo != null && advanceTo in positions.indices) {
@@ -430,9 +443,54 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
                 direction = activeClue?.direction ?: it.direction,
                 clueTab = activeClue?.direction ?: it.clueTab,
                 activeNumber = activeClue?.number ?: it.activeNumber,
+                falschesWort = falsch,
             )
         }
         saveChannel.trySend(result)
+    }
+
+    /** Erkennt ein komplett ausgefülltes Wort, das nicht der Lösung entspricht. */
+    private fun pruefeFalschesWort(
+        puzzle: CrosswordPuzzle,
+        clue: ClueItem?,
+    ): FalschesWortEreignis? {
+        val clueItem = clue ?: return null
+        val zellen = clueItem.cells()
+        val belegt = zellen.map { zelle ->
+            puzzle.cell(zelle.first, zelle.second) ?: return null
+        }
+        if (belegt.any { it.userChar == null }) return null
+        if (belegt.all { it.userChar == it.solutionChar }) return null
+        return FalschesWortEreignis(
+            id = ++falschZaehler,
+            number = clueItem.number,
+            direction = clueItem.direction,
+            zellen = zellen.toSet(),
+        )
+    }
+
+    /** Entfernt nach der Animation nur die falschen Buchstaben des Wortes. */
+    fun clearFalschesWort() {
+        val ereignis = _state.value.falschesWort ?: return
+        val puzzle = _state.value.puzzle ?: return
+        var aktuell = puzzle
+        var ersteFreieZelle: Pair<Int, Int>? = null
+        for ((row, col) in ereignis.zellen) {
+            val zelle = aktuell.cell(row, col) ?: continue
+            if (!zelle.isHintRevealed && zelle.userChar != zelle.solutionChar) {
+                aktuell = aktuell.withCell(row, col) { it.copy(userChar = null) }
+                if (ersteFreieZelle == null) ersteFreieZelle = row to col
+            }
+        }
+        _state.update {
+            it.copy(
+                puzzle = aktuell,
+                falschesWort = null,
+                selectedRow = ersteFreieZelle?.first ?: it.selectedRow,
+                selectedCol = ersteFreieZelle?.second ?: it.selectedCol,
+            )
+        }
+        saveChannel.trySend(aktuell)
     }
 
     private fun advanceInWord(positions: List<Pair<Int, Int>>, index: Int) {

@@ -1,6 +1,8 @@
 package de.kreuzwortraetsel.ui
 
 import android.view.KeyEvent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,18 +49,22 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import de.kreuzwortraetsel.domain.model.ClueItem
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
@@ -231,6 +238,34 @@ private fun Raster(
 ) {
     val aktiveFrage = state.activeNumber?.let { puzzle.clue(it, state.direction) }
     val aktiveZellen = remember(aktiveFrage) { aktiveFrage?.cells()?.toSet() ?: emptySet() }
+
+    // Wie im klassischen Kreuzworträtsel steht die Frage in der Zelle direkt
+    // vor dem Wort; ein Pfeil zeigt die Schreibrichtung an.
+    val hinweisZellen = remember(puzzle) {
+        val zuordnung = mutableMapOf<Pair<Int, Int>, MutableList<ClueItem>>()
+        for (frage in puzzle.clues) {
+            val zelle = if (frage.direction == Direction.ACROSS) {
+                frage.startRow to (frage.startCol - 1)
+            } else {
+                (frage.startRow - 1) to frage.startCol
+            }
+            zuordnung.getOrPut(zelle) { mutableListOf() }.add(frage)
+        }
+        zuordnung
+    }
+
+    val falschesWort = state.falschesWort
+    val falscheZellen = remember(falschesWort) { falschesWort?.zellen ?: emptySet() }
+    val wackeln = remember { Animatable(0f) }
+    LaunchedEffect(falschesWort?.id) {
+        if (falschesWort == null) return@LaunchedEffect
+        for (wert in listOf(-7f, 7f, -6f, 6f, -3f, 3f, 0f)) {
+            wackeln.animateTo(wert, tween(durationMillis = 55))
+        }
+        delay(220)
+        viewModel.clearFalschesWort()
+    }
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
@@ -242,11 +277,27 @@ private fun Raster(
                 Row(modifier = Modifier.weight(1f)) {
                     for (spalte in 0 until puzzle.size) {
                         val zelle = puzzle.cell(zeile, spalte) ?: CrosswordCell(zeile, spalte)
+                        val hinweise = hinweisZellen[zeile to spalte] ?: emptyList()
                         Zelle(
                             zelle = zelle,
+                            hinweise = hinweise,
                             ausgewaehlt = state.selectedRow == zeile && state.selectedCol == spalte,
                             imAktivenWort = (zeile to spalte) in aktiveZellen,
-                            onClick = { viewModel.selectCell(zeile, spalte) },
+                            istFalsch = (zeile to spalte) in falscheZellen,
+                            wackelVersatz = { wackeln.value },
+                            aktiverHinweis = hinweise.any {
+                                it.number == state.activeNumber && it.direction == state.direction
+                            },
+                            onClick = {
+                                if (hinweise.isNotEmpty()) {
+                                    val ziel = hinweise.firstOrNull {
+                                        it.direction != state.direction
+                                    } ?: hinweise.first()
+                                    viewModel.selectClue(ziel)
+                                } else {
+                                    viewModel.selectCell(zeile, spalte)
+                                }
+                            },
                         )
                     }
                 }
@@ -258,33 +309,76 @@ private fun Raster(
 @Composable
 private fun RowScope.Zelle(
     zelle: CrosswordCell,
+    hinweise: List<ClueItem>,
     ausgewaehlt: Boolean,
     imAktivenWort: Boolean,
+    istFalsch: Boolean,
+    wackelVersatz: () -> Float,
+    aktiverHinweis: Boolean,
     onClick: () -> Unit,
 ) {
+    val istHinweisZelle = zelle.isBlocked && hinweise.isNotEmpty()
     val hintergrund = when {
+        istFalsch -> MaterialTheme.colorScheme.error
+        istHinweisZelle -> MaterialTheme.colorScheme.surfaceVariant
         zelle.isBlocked -> Blockfarbe
         ausgewaehlt -> MaterialTheme.colorScheme.primaryContainer
         imAktivenWort -> MaterialTheme.colorScheme.secondaryContainer
         else -> MaterialTheme.colorScheme.surface
+    }
+    val rahmen = when {
+        istFalsch -> Modifier.border(2.dp, Color(0xFFB71C1C))
+        aktiverHinweis -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary)
+        ausgewaehlt && !zelle.isBlocked -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary)
+        else -> Modifier
     }
     Box(
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()
             .padding(1.dp)
+            .graphicsLayer { translationX = if (istFalsch) wackelVersatz() else 0f }
             .background(hintergrund)
-            .then(
-                if (ausgewaehlt && !zelle.isBlocked) {
-                    Modifier.border(2.dp, MaterialTheme.colorScheme.primary)
-                } else {
-                    Modifier
-                },
-            )
+            .then(rahmen)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        if (!zelle.isBlocked) {
+        if (istHinweisZelle) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 2.dp, vertical = 1.dp),
+                verticalArrangement = Arrangement.spacedBy(1.dp),
+            ) {
+                hinweise.take(2).forEach { hinweis ->
+                    Text(
+                        text = hinweis.text,
+                        fontSize = 5.5.sp,
+                        lineHeight = 6.2.sp,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Normal,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            hinweise.take(2).forEach { hinweis ->
+                Text(
+                    text = if (hinweis.direction == Direction.ACROSS) "▶" else "▼",
+                    fontSize = 8.sp,
+                    lineHeight = 8.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.align(
+                        if (hinweis.direction == Direction.ACROSS) {
+                            Alignment.CenterEnd
+                        } else {
+                            Alignment.BottomCenter
+                        },
+                    ),
+                )
+            }
+        } else if (!zelle.isBlocked) {
             zelle.number?.let { nummer ->
                 Text(
                     text = nummer.toString(),
@@ -301,10 +395,10 @@ private fun RowScope.Zelle(
                     text = buchstabe.toString(),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (zelle.isHintRevealed) {
-                        Hinweisfarbe
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
+                    color = when {
+                        istFalsch -> MaterialTheme.colorScheme.onError
+                        zelle.isHintRevealed -> Hinweisfarbe
+                        else -> MaterialTheme.colorScheme.onSurface
                     },
                     textAlign = TextAlign.Center,
                 )
@@ -378,6 +472,7 @@ private fun Tastatur(viewModel: CrosswordViewModel) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .navigationBarsPadding()
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(horizontal = 3.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),

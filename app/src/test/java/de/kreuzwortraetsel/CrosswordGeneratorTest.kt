@@ -117,7 +117,10 @@ class CrosswordGeneratorTest {
             } else {
                 (frage.startRow + frage.length) to frage.startCol
             }
-            raetsel.cell(vorZeile, vorSpalte)?.let { assertTrue("Freizelle vor dem Wort", it.isBlocked) }
+            // Die Zelle vor dem Wort liegt im Raster und trägt den Hinweistext.
+            val hinweisZelle = raetsel.cell(vorZeile, vorSpalte)
+            assertNotNull("Hinweiszelle für ${frage.answer} fehlt", hinweisZelle)
+            assertTrue("Hinweiszelle muss blockiert sein", hinweisZelle!!.isBlocked)
             raetsel.cell(nachZeile, nachSpalte)?.let { assertTrue("Freizelle nach dem Wort", it.isBlocked) }
         }
 

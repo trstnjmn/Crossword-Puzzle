@@ -32,10 +32,15 @@ Eine aktuelle APK lässt sich jederzeit mit `./gradlew assembleDebug` erzeugen.
 - Startbildschirm mit `"Neues Rätsel generieren"`, `"Gespeicherte Rätsel"`,
   Fortschritt, Hinweisanzahl, Status `"Gelöst"`/`"Offen"`, `"Weiterspielen"`,
   `"Löschen"` mit Bestätigungsdialog.
-- Spielbildschirm mit quadratischem Raster, schwarzen Blockzellen, Zellnummern,
-  Markierung des aktiven Wortes, farbig abgesetzten Hinweisbuchstaben, Fragenleiste
-  mit Vor/Zurück, Reitern `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"`,
-  eingebauter deutscher QWERTZ-Tastatur und Dialog `"Glückwunsch! Rätsel gelöst!"`.
+- Spielbildschirm mit quadratischem Raster: Hinweistexte stehen wie beim klassischen
+  Kreuzworträtsel direkt in der Zelle vor dem Wort, mit Pfeil `▶` (waagerecht) bzw.
+  `▼` (senkrecht); ein Tipp auf die Hinweiszelle springt zum Wort. Dazu schwarze
+  Blockzellen, Zellnummern, Markierung des aktiven Wortes, farbig abgesetzte
+  Hinweisbuchstaben, Fragenleiste mit Vor/Zurück, Reiter `"Waagerecht"`/`"Senkrecht"`,
+  `"Hinweis: Buchstabe aufdecken"`, eingebaute deutsche QWERTZ-Tastatur (mit Abstand
+  zur Android-Navigationsleiste) und Dialog `"Glückwunsch! Rätsel gelöst!"`.
+- Ist ein Wort vollständig, aber falsch ausgefüllt, wird es kurz rot und wackelt;
+  anschließend werden nur die falschen Buchstaben entfernt.
 
 ## Automatische Updates
 

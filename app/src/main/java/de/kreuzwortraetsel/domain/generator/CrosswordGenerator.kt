@@ -98,10 +98,11 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
     private fun buildInitialGrid(entries: List<WordEntry>, size: Int): Grid {
         val grid = Grid(size)
         val subset = entries.shuffled(random).take(minOf(SUBSET_SIZE, entries.size))
-        val preferred = subset.filter { it.word.length in 5..minOf(MAX_WORD_LENGTH, size - 1) }
-        val first = (if (preferred.isNotEmpty()) preferred else subset).random(random)
+        val preferred = subset.filter { it.word.length in 5..minOf(MAX_WORD_LENGTH, size - 2) }
+        val first = preferred.randomOrNull(random)
+            ?: entries.filter { it.word.length <= size - 2 }.random(random)
         val direction = if (random.nextBoolean()) Direction.ACROSS else Direction.DOWN
-        val along = random.nextInt(0, size - first.word.length + 1)
+        val along = random.nextInt(1, size - first.word.length)
         val cross = random.nextInt(1, size - 1)
         val row = if (direction == Direction.DOWN) along else cross
         val col = if (direction == Direction.ACROSS) along else cross
@@ -132,8 +133,8 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
             val beforeC = placement.col - if (placement.direction == Direction.ACROSS) 1 else 0
             val afterR = beforeR + if (placement.direction == Direction.DOWN) placement.entry.word.length + 1 else 0
             val afterC = beforeC + if (placement.direction == Direction.ACROSS) placement.entry.word.length + 1 else 0
-            if (grid.inBounds(beforeR, beforeC) && grid.occupied(beforeR, beforeC)) return false
-            if (grid.inBounds(afterR, afterC) && grid.occupied(afterR, afterC)) return false
+            if (!grid.inBounds(beforeR, beforeC) || !grid.inBounds(afterR, afterC)) return false
+            if (grid.occupied(beforeR, beforeC) || grid.occupied(afterR, afterC)) return false
         }
         // Keine parallelen Nachbarwörter ohne Kreuzung: nicht gekreuzte Zellen
         // dürfen keine besetzten senkrechten Nachbarn haben.
@@ -272,8 +273,10 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
             val beforeC = col - if (direction == Direction.ACROSS) 1 else 0
             val afterR = endR + if (direction == Direction.DOWN) 1 else 0
             val afterC = endC + if (direction == Direction.ACROSS) 1 else 0
-            if (inBounds(beforeR, beforeC) && occupied(beforeR, beforeC)) return -1
-            if (inBounds(afterR, afterC) && occupied(afterR, afterC)) return -1
+            // Jedes Wort braucht eine echte, leere Zelle davor und danach: die
+            // Zelle davor nimmt im Raster den Hinweistext mit Pfeil auf.
+            if (!inBounds(beforeR, beforeC) || !inBounds(afterR, afterC)) return -1
+            if (occupied(beforeR, beforeC) || occupied(afterR, afterC)) return -1
 
             var crossings = 0
             for (step in word.indices) {
