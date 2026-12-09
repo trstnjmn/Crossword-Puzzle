@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -98,6 +99,8 @@ import de.kreuzwortraetsel.domain.model.Direction
 // dunkles Schieferblau = nicht beschreibbare Zellen, Grün = aktives Wort,
 // Blau = ausgewählte Zelle, Rot = falsches Wort, Orange = aufgedeckter Hinweis.
 private val Tastaturzeilen = listOf("QWERTZUIOP", "ASDFGHJKL", "YXCVBNM")
+// Ab dieser Kachelgröße bleiben Buchstaben auf dem Handy gut lesbar.
+private const val MIN_ZELLEN_DP = 22f
 
 @Composable
 fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
@@ -404,11 +407,21 @@ private fun Raster(
         // Alle Schriftgrößen richten sich nach der tatsächlichen Kachelgröße:
         // auf kleinen Displays und bei großen Rastern bleibt alles lesbar.
         val zellenDpWert = maxWidth.value / puzzle.size
-        val schriftHinweis = (zellenDpWert * 0.22f).sp
-        val zeilenHoehe = schriftHinweis * 1.08f
-        val schriftPfeil = (zellenDpWert * 0.28f).sp
-        val schriftBuchstabe = (zellenDpWert * 0.58f).sp
-        val schriftNummer = (zellenDpWert * 0.25f).sp
+        val schriftHinweis = (zellenDpWert * 0.19f).sp
+        val zeilenHoehe = schriftHinweis * 1.02f
+        val schriftPfeil = (zellenDpWert * 0.24f).sp
+        val schriftBuchstabe = (zellenDpWert * 0.55f).sp
+        val schriftNummer = (zellenDpWert * 0.22f).sp
+
+        // Große Raster starten automatisch in einer lesbaren Vergrößerung;
+        // mit "Übersicht" bzw. "Ganzes Raster" kommt man zur Gesamtansicht.
+        val startZoom = (MIN_ZELLEN_DP / zellenDpWert).coerceIn(1f, 4f)
+        LaunchedEffect(puzzle.id, rasterPx) {
+            massstab.snapTo(startZoom)
+            versatzX.snapTo(0f)
+            versatzY.snapTo(0f)
+            gezoomt = startZoom > 1.01f
+        }
 
         // Kamerafahrt: bei Vergrößerung wandert der aktuelle Buchstabe in die Mitte.
         LaunchedEffect(state.selectedRow, state.selectedCol, gezoomt) {
@@ -629,12 +642,13 @@ private fun RowScope.Zelle(
                     .padding(horizontal = 2.dp, vertical = 1.dp),
                 verticalArrangement = Arrangement.spacedBy(1.dp),
             ) {
+                val zeilenProHinweis = if (hinweise.size > 1) 2 else 4
                 hinweise.take(2).forEach { hinweis ->
                     Text(
                         text = hinweis.text,
                         fontSize = schriftHinweis,
                         lineHeight = zeilenHoehe,
-                        maxLines = 5,
+                        maxLines = zeilenProHinweis,
                         overflow = TextOverflow.Ellipsis,
                         color = Zellentextfarbe,
                         fontWeight = FontWeight.Normal,
@@ -670,9 +684,12 @@ private fun RowScope.Zelle(
                 )
             }
             zelle.userChar?.let { buchstabe ->
+                // Unbegrenzte Messung verhindert, dass der Buchstabe in sehr
+                // kleinen Kacheln von der Textzeile abgeschnitten wird.
                 Text(
                     text = buchstabe.toString(),
                     fontSize = schriftBuchstabe,
+                    lineHeight = schriftBuchstabe,
                     fontWeight = FontWeight.Bold,
                     color = when {
                         istFalsch -> Color.White
@@ -680,6 +697,9 @@ private fun RowScope.Zelle(
                         else -> Zellentextfarbe
                     },
                     textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.wrapContentSize(unbounded = true),
                 )
             }
         }
@@ -694,8 +714,10 @@ private fun RowScope.Zelle(
                 Text(
                     text = "✓",
                     fontSize = schriftBuchstabe,
+                    lineHeight = schriftBuchstabe,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1B5E20),
+                    modifier = Modifier.wrapContentSize(unbounded = true),
                 )
             }
         }

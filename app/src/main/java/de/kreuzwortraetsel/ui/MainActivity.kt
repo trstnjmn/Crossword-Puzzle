@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -17,13 +18,18 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            KreuzwortraetselTheme {
+            val viewModel: CrosswordViewModel = viewModel()
+            val state by viewModel.state.collectAsStateWithLifecycle()
+            val dunkel = when (state.dunkelModus) {
+                1 -> false
+                2 -> true
+                else -> isSystemInDarkTheme()
+            }
+            KreuzwortraetselTheme(dunkel = dunkel) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
                 ) {
-                    val viewModel: CrosswordViewModel = viewModel()
-                    val state by viewModel.state.collectAsStateWithLifecycle()
                     BackHandler(enabled = state.screen != CrosswordUiState.Screen.HOME) {
                         viewModel.goHome()
                     }

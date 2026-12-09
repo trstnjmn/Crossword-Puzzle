@@ -51,6 +51,7 @@ data class CrosswordUiState(
     val neuerErfolg: Erfolg? = null,
     val tastaturAnfrage: Long = 0L,
     val ansichtZuruecksetzen: Long = 0L,
+    val dunkelModus: Int = 0,
     val meldung: String? = null,
     val automatischeUpdatePruefung: Boolean = true,
     val falscheWoerterMarkieren: Boolean = true,
@@ -103,6 +104,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             bestaetigteAusblenden = einstellungen.getBoolean(AUSBLENDEN_SCHLUESSEL, true),
             fragelisteAnzeigen = einstellungen.getBoolean(FRAGELISTE_SCHLUESSEL, true),
             rasterGroesse = einstellungen.getInt(RASTER_SCHLUESSEL, 0),
+            dunkelModus = einstellungen.getInt(DUNKEL_SCHLUESSEL, 0),
         ),
     )
     val state: StateFlow<CrosswordUiState> = _state.asStateFlow()
@@ -311,6 +313,13 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun clearNeuerErfolg() {
         _state.update { it.copy(neuerErfolg = null) }
+    }
+
+    /** 0 = Systemeinstellung, 1 = hell, 2 = dunkel. */
+    fun setDunkelModus(modus: Int) {
+        val wert = modus.coerceIn(0, 2)
+        einstellungen.edit().putInt(DUNKEL_SCHLUESSEL, wert).apply()
+        _state.update { it.copy(dunkelModus = wert) }
     }
 
     /** Setzt Zoom und Verschiebung auf die Gesamtansicht zurück. */
@@ -780,5 +789,6 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         const val WOERTER_SCHLUESSEL = "bestaetigte_woerter"
         const val GROESSTES_RASTER_SCHLUESSEL = "groesstes_raster"
         const val OHNE_HILFE_SCHLUESSEL = "ohne_hilfe"
+        const val DUNKEL_SCHLUESSEL = "dunkel_modus"
     }
 }

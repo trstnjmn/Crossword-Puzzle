@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.7-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.7-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.8-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.8-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.7-release.apk
+adb install apk/Kreuzwortraetsel-1.8-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -60,8 +60,10 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
   verschieben. Ist vergrößert, läuft das Bild beim Tippen/Eingeben so mit, dass der
   aktuelle Buchstabe in der Mitte steht. Wird ein Wort bestätigt, zoomt die Ansicht
   so weit heraus, dass das ganze Wort sichtbar ist; mit `"Ganzes Raster"` geht es
-  zurück zur Gesamtansicht. Große Raster werden mit vielen Wörtern gefüllt, damit sie
-  nicht überwiegend aus Blockzellen bestehen.
+  zurück zur Gesamtansicht. Große Raster starten automatisch in einer lesbaren
+  Vergrößerung (mindestens 22 dp pro Kachel), damit Buchstaben nicht verschwinden;
+  sie werden außerdem mit vielen Wörtern gefüllt, damit sie nicht überwiegend aus
+  Blockzellen bestehen.
 - Klare Farbcodierung, damit Wortgrenzen sofort erkennbar sind: helle Zellen =
   beschreibbar, gelb = Hinweistext, blau = nicht beschreibbar, grün =
   aktives Wort, blau = ausgewählte Zelle, orange = aufgedeckter Hinweisbuchstabe,
@@ -80,7 +82,8 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
   anschließend werden nur die falschen Buchstaben entfernt. Nach einem aufgedeckten
   Hinweis rückt die Auswahl automatisch zur nächsten freien Zelle weiter.
 - Einstellungsseite (`"Einstellungen"` über das Zahnrad): **einziger Ort für die
-  Updateprüfung**, automatische Prüfung beim Start, Tastaturwahl, Frageliste unter dem
+  Updateprüfung**, automatische Prüfung beim Start, Tastaturwahl, **Darstellung
+  (System/Hell/Dunkel)**, Frageliste unter dem
   Rätsel ein-/ausblenden, bestätigte Wörter ausblenden, falsche Wörter sofort
   markieren, Rastergröße (Zufall/10x10/12x12/14x14/16x16/20x20/24x24/28x28/32x32)
   und Farblegende.

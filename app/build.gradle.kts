@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val appVersion = "1.7"
+val appVersion = "1.8"
 
 base {
     archivesName.set("Kreuzwortraetsel-$appVersion")
@@ -19,7 +19,7 @@ android {
         applicationId = "de.kreuzwortraetsel"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
+        versionCode = 9
         versionName = appVersion
     }
 

@@ -123,6 +123,28 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                 )
             }
 
+            Abschnitt("Darstellung") {
+                Auswahl(
+                    text = "Wie vom System eingestellt",
+                    gewaehlt = state.dunkelModus == 0,
+                    onClick = { viewModel.setDunkelModus(0) },
+                )
+                Auswahl(
+                    text = "Helles Design",
+                    gewaehlt = state.dunkelModus == 1,
+                    onClick = { viewModel.setDunkelModus(1) },
+                )
+                Auswahl(
+                    text = "Dunkles Design",
+                    gewaehlt = state.dunkelModus == 2,
+                    onClick = { viewModel.setDunkelModus(2) },
+                )
+                Text(
+                    "Das Raster selbst bleibt in beiden Designs hell, damit die Buchstaben lesbar bleiben.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+
             Abschnitt("Spiel") {
                 Text(
                     "Wörter werden beim letzten richtigen Buchstaben automatisch bestätigt.",
