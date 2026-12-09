@@ -8,16 +8,40 @@
     "clue": "Schon lange vorhanden"
   },
   {
+    "word": "AMS",
+    "clue": "Einheimischer Vogel"
+  },
+  {
     "word": "ARM",
     "clue": "Gliedmaße zwischen Schulter und Hand"
+  },
+  {
+    "word": "ART",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ASS",
+    "clue": "Begriff aus Musik und Spiel"
   },
   {
     "word": "AST",
     "clue": "Holziger Teil eines Baumes"
   },
   {
+    "word": "AUE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "AXT",
+    "clue": "Werkzeug"
+  },
+  {
     "word": "BAD",
     "clue": "Raum zum Waschen"
+  },
+  {
+    "word": "BOE",
+    "clue": "Wettererscheinung"
   },
   {
     "word": "BUS",
@@ -28,6 +52,26 @@
     "clue": "Gefrorenes Wasser"
   },
   {
+    "word": "ELF",
+    "clue": "Zahl nach 10 und vor 12"
+  },
+  {
+    "word": "ENG",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "ERZ",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "GEN",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "GUT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
     "word": "HAI",
     "clue": "Raubfisch mit spitzen Zähnen"
   },
@@ -36,12 +80,48 @@
     "clue": "Getrocknetes Gras als Futter"
   },
   {
+    "word": "HOF",
+    "clue": "Gebäude oder Ort"
+  },
+  {
     "word": "HUT",
     "clue": "Kopfbedeckung mit Krempe"
   },
   {
+    "word": "INN",
+    "clue": "Fluss durch Innsbruck"
+  },
+  {
+    "word": "ION",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "KAP",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
     "word": "KUH",
     "clue": "Tier, das Milch gibt"
+  },
+  {
+    "word": "LAU",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "LED",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "LKW",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "LOK",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "LOS",
+    "clue": "Abstrakter Begriff"
   },
   {
     "word": "MUS",
@@ -52,8 +132,16 @@
     "clue": "Bereitschaft, eine Gefahr zu bestehen"
   },
   {
+    "word": "NAH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
     "word": "NEU",
     "clue": "Noch nicht gebraucht"
+  },
+  {
+    "word": "OEL",
+    "clue": "Begriff aus der Küche"
   },
   {
     "word": "OHR",
@@ -68,6 +156,10 @@
     "clue": "Lieber Name für den Großvater"
   },
   {
+    "word": "PKW",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
     "word": "RAD",
     "clue": "Rundes Teil am Fahrzeug"
   },
@@ -80,8 +172,16 @@
     "clue": "Scheues Tier im Wald"
   },
   {
+    "word": "ROM",
+    "clue": "Hauptstadt von Italien"
+  },
+  {
     "word": "ROT",
     "clue": "Farbe der reifen Tomate"
+  },
+  {
+    "word": "SAU",
+    "clue": "Weiteres Tier"
   },
   {
     "word": "SEE",
@@ -124,6 +224,10 @@
     "clue": "Strecke zum Gehen"
   },
   {
+    "word": "WUT",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
     "word": "ZOO",
     "clue": "Anlage mit vielen Tieren"
   },
@@ -132,8 +236,24 @@
     "clue": "Reihe von Eisenbahnwaggons"
   },
   {
+    "word": "ACHT",
+    "clue": "Zahl nach 7 und vor 9"
+  },
+  {
+    "word": "AKKU",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "ALGE",
+    "clue": "Begriff aus der Natur"
+  },
+  {
     "word": "ARZT",
     "clue": "Beruf: er behandelt Kranke"
+  },
+  {
+    "word": "ATOM",
+    "clue": "Begriff aus Wissenschaft"
   },
   {
     "word": "AUGE",
@@ -142,6 +262,10 @@
   {
     "word": "AUTO",
     "clue": "Kraftfahrzeug mit vier Rädern"
+  },
+  {
+    "word": "BACH",
+    "clue": "Gebäude oder Ort"
   },
   {
     "word": "BAER",
@@ -156,8 +280,32 @@
     "clue": "Rundes Spielgerät"
   },
   {
+    "word": "BAND",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BANK",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "BEET",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "BEIL",
+    "clue": "Werkzeug"
+  },
+  {
     "word": "BEIN",
     "clue": "Gliedmaße zum Gehen"
+  },
+  {
+    "word": "BERG",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "BERN",
+    "clue": "Hauptstadt der Schweiz"
   },
   {
     "word": "BETT",
@@ -180,16 +328,144 @@
     "clue": "Rote Flüssigkeit in den Adern"
   },
   {
+    "word": "BOCK",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "BOOT",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "BORN",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "BRAV",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "BROT",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "BUBE",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "BUCH",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "BUND",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "BUNT",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "BURG",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "CHOR",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "COLA",
+    "clue": "Getränk"
+  },
+  {
     "word": "DACH",
     "clue": "Obere Abdeckung eines Hauses"
+  },
+  {
+    "word": "DAME",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "DAMM",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "DARM",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "DICK",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "DOHA",
+    "clue": "Hauptstadt von Katar"
+  },
+  {
+    "word": "DORF",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "DOSE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "DOST",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "DREI",
+    "clue": "Zahl nach 2 und vor 4"
   },
   {
     "word": "DUFT",
     "clue": "Angenehmer Geruch"
   },
   {
+    "word": "DUMM",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "EBBE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "EBER",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "ECHT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "EFEU",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "EHER",
+    "clue": "Steigerung von bald"
+  },
+  {
+    "word": "EHRE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "EIBE",
+    "clue": "Nadelbaum"
+  },
+  {
     "word": "EIER",
     "clue": "Produkt des Huhns mit Schale"
+  },
+  {
+    "word": "EILE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "EINS",
+    "clue": "Zahl nach 0 und vor 2"
+  },
+  {
+    "word": "ELBE",
+    "clue": "Fluss durch Hamburg"
   },
   {
     "word": "ENDE",
@@ -200,12 +476,48 @@
     "clue": "Schwimmender Vogel mit breitem Schnabel"
   },
   {
+    "word": "ERBE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
     "word": "ERDE",
     "clue": "Planet, auf dem wir leben"
   },
   {
+    "word": "ERLE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "ESEL",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "ESSE",
+    "clue": "Teil des Hauses"
+  },
+  {
     "word": "EULE",
     "clue": "Nachtaktiver Vogel mit großen Augen"
+  },
+  {
+    "word": "FADE",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "FARN",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "FAUL",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "FEIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FEIN",
+    "clue": "Weiteres Eigenschaftswort"
   },
   {
     "word": "FELD",
@@ -216,32 +528,172 @@
     "clue": "Großer harter Stein"
   },
   {
+    "word": "FERN",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FEST",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FILM",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "FILZ",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "FINK",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "FIRN",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "FLOH",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "FLUR",
+    "clue": "Teil des Hauses"
+  },
+  {
+    "word": "FLUT",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "FORM",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "FROH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FURT",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
     "word": "FUSS",
     "clue": "Körperteil, auf dem man steht"
+  },
+  {
+    "word": "GANG",
+    "clue": "Begriff aus der Küche"
   },
   {
     "word": "GANS",
     "clue": "Großer weißer Schwimmvogel"
   },
   {
+    "word": "GANZ",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
     "word": "GAST",
     "clue": "Besucher in einem Haus oder Lokal"
+  },
+  {
+    "word": "GELB",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
   },
   {
     "word": "GELD",
     "clue": "Mittel zum Bezahlen"
   },
   {
+    "word": "GENF",
+    "clue": "Stadt am Genfersee"
+  },
+  {
+    "word": "GIPS",
+    "clue": "Begriff aus der Natur"
+  },
+  {
     "word": "GLAS",
     "clue": "Durchsichtiges Trinkgefäß"
+  },
+  {
+    "word": "GLUT",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "GOLD",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "GOLF",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "GRAD",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "GRAM",
+    "clue": "Begriff aus Wissenschaft"
   },
   {
     "word": "GRAS",
     "clue": "Grüne Halme auf der Wiese"
   },
   {
+    "word": "GRAU",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "GRAZ",
+    "clue": "Stadt in der Steiermark"
+  },
+  {
+    "word": "GROB",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "HAAR",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "HAHN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "HALB",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "HALM",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "HALS",
+    "clue": "Teil des Körpers"
+  },
+  {
     "word": "HAND",
     "clue": "Greiforgan am Ende des Arms"
+  },
+  {
+    "word": "HART",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "HARZ",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "HASE",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "HASS",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "HAST",
+    "clue": "Abstrakter Begriff"
   },
   {
     "word": "HAUS",
@@ -252,72 +704,812 @@
     "clue": "Äußere Hülle des Körpers"
   },
   {
+    "word": "HEFE",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
     "word": "HEFT",
     "clue": "Kleines Buch zum Schreiben"
+  },
+  {
+    "word": "HELL",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "HELM",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "HEMD",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "HERB",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
   },
   {
     "word": "HERD",
     "clue": "Küchengerät zum Kochen"
   },
   {
+    "word": "HERZ",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "HIRT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "HOCH",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "HOLZ",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "HORN",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "HOSE",
+    "clue": "Kleidungsstück"
+  },
+  {
     "word": "HUND",
     "clue": "Bellendes Haustier"
+  },
+  {
+    "word": "IDEE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "IGEL",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "ISAR",
+    "clue": "Fluss durch München"
+  },
+  {
+    "word": "JAHR",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "JUDO",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "JUNG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "JUTE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "KALB",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "KALK",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "KALT",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "KAMM",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "KANU",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "KEKS",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "KERN",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "KIEL",
+    "clue": "Hauptstadt von Schleswig-Holstein"
+  },
+  {
+    "word": "KINN",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "KINO",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "KIWI",
+    "clue": "Obstart"
+  },
+  {
+    "word": "KLAR",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "KLUG",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "KNIE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "KOHL",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "KOPF",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "KORB",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "KORN",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "KRUG",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "KURZ",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "LADE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "LAMM",
+    "clue": "Weiteres Tier"
   },
   {
     "word": "LAND",
     "clue": "Festland im Gegensatz zum Meer"
   },
   {
+    "word": "LANG",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "LAUB",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "LAUS",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
     "word": "LAUT",
     "clue": "Mit großer Lautstärke"
+  },
+  {
+    "word": "LAVA",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "LECH",
+    "clue": "Fluss in Bayern"
+  },
+  {
+    "word": "LEER",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "LEHM",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "LEID",
+    "clue": "Abstrakter Begriff"
   },
   {
     "word": "LIED",
     "clue": "Gesungenes Musikstück"
   },
   {
+    "word": "LILA",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "LIMA",
+    "clue": "Hauptstadt von Peru"
+  },
+  {
+    "word": "LOHN",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "LOSE",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "MAIN",
+    "clue": "Fluss durch Frankfurt"
+  },
+  {
+    "word": "MAIS",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "MALZ",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "MASS",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "MATE",
+    "clue": "Getränk"
+  },
+  {
+    "word": "MATT",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "MAUS",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "MEER",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "MEHL",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "MILD",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "MOFA",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "MOHN",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "MOOR",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "MOOS",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "MOST",
+    "clue": "Getränk"
+  },
+  {
+    "word": "MUND",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "NAHT",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "NAME",
+    "clue": "Abstrakter Begriff"
+  },
+  {
     "word": "NASE",
     "clue": "Organ zum Riechen"
+  },
+  {
+    "word": "NASS",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "NEID",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "NERV",
+    "clue": "Teil des Körpers"
   },
   {
     "word": "NEST",
     "clue": "Vogelbau aus Zweigen"
   },
   {
+    "word": "NEUN",
+    "clue": "Zahl nach 8 und vor 10"
+  },
+  {
+    "word": "NOTE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "NULL",
+    "clue": "Anzahl von nichts"
+  },
+  {
     "word": "NUSS",
     "clue": "Frucht mit harter Schale"
+  },
+  {
+    "word": "OBOE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "ODER",
+    "clue": "Grenzfluss zu Polen"
+  },
+  {
+    "word": "OESE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "OFEN",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "OPER",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "OSLO",
+    "clue": "Hauptstadt von Norwegen"
+  },
+  {
+    "word": "OVAL",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "PAAR",
+    "clue": "Zwei zusammengehörige Stücke"
+  },
+  {
+    "word": "PARK",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "PASS",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "PECH",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "PERU",
+    "clue": "Land an den Anden"
+  },
+  {
+    "word": "PFAU",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "PILZ",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "PLAN",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "PRAG",
+    "clue": "Hauptstadt von Tschechien"
+  },
+  {
+    "word": "PULS",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "PUTE",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "PUTZ",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "RABE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "RAHM",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "RAND",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "RAUH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "RAUM",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "REIF",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "REIN",
+    "clue": "Weiteres Eigenschaftswort"
   },
   {
     "word": "REIS",
     "clue": "Weißes Korn als Beilage"
   },
   {
+    "word": "REST",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "RIAD",
+    "clue": "Hauptstadt von Saudi-Arabien"
+  },
+  {
+    "word": "RIED",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "RIFF",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "RIND",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "RING",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "ROCK",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "ROSA",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "ROSE",
+    "clue": "Blume im Garten"
+  },
+  {
     "word": "RUHE",
     "clue": "Zustand ohne Lärm und Bewegung"
+  },
+  {
+    "word": "RUHM",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "RUND",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "SACK",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "SAFT",
+    "clue": "Getränk"
+  },
+  {
+    "word": "SALZ",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "SAME",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "SAMT",
+    "clue": "Begriff aus Kleidung und Schmuck"
   },
   {
     "word": "SAND",
     "clue": "Feines Gestein am Strand"
   },
   {
+    "word": "SATZ",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "SAUM",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "SEEN",
+    "clue": "Mehrzahl von See"
+  },
+  {
     "word": "SEIL",
     "clue": "Lange dicke Schnur"
+  },
+  {
+    "word": "SEKT",
+    "clue": "Getränk"
+  },
+  {
+    "word": "SIEB",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "SIEG",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "SIMS",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "SINN",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "SKAT",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "SOFA",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "SOJA",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "SYLT",
+    "clue": "Insel in der Nordsee"
+  },
+  {
+    "word": "TAKT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "TALG",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "TAXI",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "TEIG",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "TEIL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "TEST",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "TEXT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "TIEF",
+    "clue": "Eigenschaft: Größe oder Form"
   },
   {
     "word": "TIER",
     "clue": "Lebewesen, das nicht Pflanze ist"
   },
   {
+    "word": "TOFU",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "TOPF",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "TORF",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "TRAM",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "TUBA",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "TUCH",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
     "word": "TUER",
     "clue": "Bewegliche Öffnung in der Wand"
+  },
+  {
+    "word": "TUFF",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "TURM",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "UFER",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "ULME",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "VASE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "VIER",
+    "clue": "Zahl nach 3 und vor 5"
+  },
+  {
+    "word": "VOLL",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "WACH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "WAHL",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "WAHR",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "WALD",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "WARM",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "WEGE",
+    "clue": "Mehrzahl von Weg"
+  },
+  {
+    "word": "WEHR",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "WEIN",
+    "clue": "Getränk"
+  },
+  {
+    "word": "WEIT",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "WELS",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "WERT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "WIEN",
+    "clue": "Hauptstadt von Österreich"
+  },
+  {
+    "word": "WILD",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "WIRT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "WOLF",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "WORT",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ZAEH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "ZAHL",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "ZAHN",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "ZAUN",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "ZEHE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "ZEIT",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ZIEL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ZIMT",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "ZOLL",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "ZORN",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "ZWEI",
+    "clue": "Zahl nach 1 und vor 3"
   },
   {
     "word": "ABEND",
     "clue": "Tageszeit vor der Nacht"
   },
   {
+    "word": "ACHSE",
+    "clue": "Begriff aus der Technik"
+  },
+  {
     "word": "ADLER",
     "clue": "Großer Greifvogel mit breiten Schwingen"
+  },
+  {
+    "word": "AESTE",
+    "clue": "Mehrzahl von Ast"
+  },
+  {
+    "word": "AHNEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "AHORN",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "ALPEN",
+    "clue": "Hochgebirge in Europa"
+  },
+  {
+    "word": "AMPEL",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "AMRUM",
+    "clue": "Insel in der Nordsee"
   },
   {
     "word": "ANGEL",
@@ -336,84 +1528,828 @@
     "clue": "Gesprächsbeginn am Telefon"
   },
   {
+    "word": "APFEL",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ARTIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "ASCHE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "ASTER",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "ATHEN",
+    "clue": "Hauptstadt von Griechenland"
+  },
+  {
+    "word": "ATMEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
     "word": "AUTOR",
     "clue": "Verfasser eines Buches"
+  },
+  {
+    "word": "BASEL",
+    "clue": "Stadt am Rheinknie"
+  },
+  {
+    "word": "BAUCH",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "BAUEN",
+    "clue": "Deutsches Zeitwort"
   },
   {
     "word": "BAUER",
     "clue": "Mann, der ein landwirtschaftliches Gut bewirtschaftet"
   },
   {
+    "word": "BEBEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BEIGE",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "BEINE",
+    "clue": "Mehrzahl von Bein"
+  },
+  {
+    "word": "BESEN",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
     "word": "BEUTE",
     "clue": "Was ein Jäger oder Räuber erbeutet hat"
+  },
+  {
+    "word": "BIBER",
+    "clue": "Säugetier in Europa"
   },
   {
     "word": "BIENE",
     "clue": "Insekt, das Honig sammelt"
   },
   {
+    "word": "BIRKE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
     "word": "BIRNE",
     "clue": "Saftige Kernfrucht am Baum"
+  },
+  {
+    "word": "BLANK",
+    "clue": "Weiteres Eigenschaftswort"
   },
   {
     "word": "BLATT",
     "clue": "Grüner Teil einer Pflanze"
   },
   {
+    "word": "BLICK",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "BLITZ",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "BLOCK",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BLUSE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "BODEN",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "BOESE",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "BOHLE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "BOHNE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "BOOTE",
+    "clue": "Mehrzahl von Boot"
+  },
+  {
+    "word": "BORKE",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "BOWLE",
+    "clue": "Getränk"
+  },
+  {
+    "word": "BOXEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "BRAUN",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "BREIT",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "BRETT",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "BRIEF",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BRUCH",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "BRUST",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "BUCHE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "BUCHT",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "BUERO",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "CELLO",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "CHAOS",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "CHILE",
+    "clue": "Langes Land an den Anden"
+  },
+  {
+    "word": "CHINA",
+    "clue": "Land in Ostasien"
+  },
+  {
+    "word": "CURRY",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "DACHS",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "DAKAR",
+    "clue": "Hauptstadt des Senegal"
+  },
+  {
+    "word": "DAMPF",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
     "word": "DATEI",
     "clue": "Gespeicherte Datenmenge am Computer"
+  },
+  {
+    "word": "DATEN",
+    "clue": "Begriff aus Wissenschaft"
   },
   {
     "word": "DATUM",
     "clue": "Angabe von Tag, Monat und Jahr"
   },
   {
+    "word": "DAUER",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "DECKE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "DEICH",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "DOHLE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "DONAU",
+    "clue": "Fluss durch Wien"
+  },
+  {
+    "word": "DRAHT",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "DRAMA",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "DRUCK",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "DUENE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "DUENN",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "DUERR",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "DUETT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
     "word": "DURST",
     "clue": "Verlangen nach einem Getränk"
+  },
+  {
+    "word": "EBENE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ECKIG",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "EHREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "EICHE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "EILEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "EIMER",
+    "clue": "Gegenstand im Haushalt"
   },
   {
     "word": "EISEN",
     "clue": "Graues Metall, aus dem Stahl entsteht"
   },
   {
+    "word": "EISIG",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "EITEL",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "ENDEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ERBSE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "ERNST",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
     "word": "ERNTE",
     "clue": "Einbringen der reifen Feldfrüchte"
+  },
+  {
+    "word": "ESCHE",
+    "clue": "Laubbaum in Mitteleuropa"
   },
   {
     "word": "ESSEN",
     "clue": "Nahrung aufnehmen oder die Mahlzeit selbst"
   },
   {
+    "word": "ESSIG",
+    "clue": "Begriff aus der Küche"
+  },
+  {
     "word": "FADEN",
     "clue": "Dünner langer Strang zum Nähen"
+  },
+  {
+    "word": "FAHNE",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "FALKE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "FARBE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "FASAN",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "FEDER",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "FEGEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "FEIGE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "FEILE",
+    "clue": "Werkzeug"
   },
   {
     "word": "FEIND",
     "clue": "Mensch, der einem schaden will"
   },
   {
+    "word": "FELGE",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "FERNE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
     "word": "FEUER",
     "clue": "Flammen mit Hitze und Rauch"
+  },
+  {
+    "word": "FIRMA",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "FIRST",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "FISCH",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "FLACH",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "FLINK",
+    "clue": "Weiteres Eigenschaftswort"
   },
   {
     "word": "FLUSS",
     "clue": "Größeres fließendes Gewässer"
   },
   {
+    "word": "FOEHR",
+    "clue": "Insel in der Nordsee"
+  },
+  {
+    "word": "FOLGE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "FRAGE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "FRECH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FRIST",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "FROST",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "FUCHS",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "FUENF",
+    "clue": "Zahl nach 4 und vor 6"
+  },
+  {
+    "word": "FUNKE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "GABEL",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
     "word": "GASSE",
     "clue": "Schmale Straße zwischen Häusern"
+  },
+  {
+    "word": "GEHEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "GEIGE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "GEMSE",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "GENUG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "GERAD",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "GLATT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "GLEIS",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "GROSS",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "GRUEN",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "GRUND",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GRUSS",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "GUETE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "GUNST",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GURKE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "HACKE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "HAFEN",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "HAGEL",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "HAKEN",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "HALDE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "HANOI",
+    "clue": "Hauptstadt von Vietnam"
+  },
+  {
+    "word": "HARFE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "HARKE",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "HAUBE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "HEBEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "HECHT",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "HECKE",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "HEIDE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "HEISS",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "HENNE",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "HERBE",
+    "clue": "Hauptwort für eine Eigenschaft"
   },
   {
     "word": "HEUTE",
     "clue": "Der gegenwärtige Tag"
   },
   {
+    "word": "HOBEL",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "HOEHE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "HONIG",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "HUETE",
+    "clue": "Mehrzahl von Hut"
+  },
+  {
+    "word": "HUMUS",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "HYMNE",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "ILTIS",
+    "clue": "Säugetier in Europa"
+  },
+  {
     "word": "INSEL",
     "clue": "Von Wasser umgebenes Stück Land"
   },
   {
+    "word": "JACKE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "JAHRE",
+    "clue": "Mehrzahl von Jahr"
+  },
+  {
+    "word": "JAPAN",
+    "clue": "Inselstaat in Ostasien"
+  },
+  {
+    "word": "JOKER",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "JUIST",
+    "clue": "Insel in der Nordsee"
+  },
+  {
+    "word": "KABEL",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "KAESE",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "KAIRO",
+    "clue": "Hauptstadt von Ägypten"
+  },
+  {
+    "word": "KAKAO",
+    "clue": "Getränk"
+  },
+  {
+    "word": "KAMIN",
+    "clue": "Teil des Hauses"
+  },
+  {
+    "word": "KANAL",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "KANNE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "KAPPE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "KARRE",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "KARTE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "KASSE",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "KATER",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "KATZE",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "KEFIR",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "KELLE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "KENIA",
+    "clue": "Land in Ostafrika"
+  },
+  {
+    "word": "KERZE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "KETTE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "KLAGE",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "KLAMM",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "KLEID",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "KLEIN",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "KLIMA",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "KLOSS",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "KNAPP",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "KNOPF",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "KOELN",
+    "clue": "Stadt am Rhein mit Dom"
+  },
+  {
+    "word": "KOHLE",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "KOMET",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "KONTO",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "KOREA",
+    "clue": "Halbinsel in Ostasien"
+  },
+  {
+    "word": "KRAFT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "KREBS",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "KREIS",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "KRIEG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "KRUMM",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "KUEHL",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "KUEHN",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "KUGEL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "KUNDE",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "LACHS",
+    "clue": "Tier im Wasser"
+  },
+  {
     "word": "LADEN",
     "clue": "Kleines Geschäft zum Einkaufen"
+  },
+  {
+    "word": "LAGER",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "LAMPE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "LATTE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "LAUBE",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "LAUCH",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "LAUTE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "LEBER",
+    "clue": "Teil des Körpers"
   },
   {
     "word": "LEDER",
@@ -428,44 +2364,560 @@
     "clue": "Geschriebene Zeichen aufnehmen und verstehen"
   },
   {
+    "word": "LICHT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "LIEBE",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
     "word": "LILIE",
     "clue": "Hohe Zierblume mit großen Blüten"
+  },
+  {
+    "word": "LINDE",
+    "clue": "Laubbaum in Mitteleuropa"
   },
   {
     "word": "LINIE",
     "clue": "Lange dünne gerade Markierung"
   },
   {
+    "word": "LINSE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "LIPPE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "LITER",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "LOBEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LOTTO",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "LUNGE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "LYRIK",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "MACHT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "MAGEN",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "MAINZ",
+    "clue": "Hauptstadt von Rheinland-Pfalz"
+  },
+  {
+    "word": "MALEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "MALER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "MALVE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "MANGO",
+    "clue": "Obstart"
+  },
+  {
+    "word": "MAPPE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "MARKT",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "MASSE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "MAUER",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "MEISE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "MENGE",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "MENUE",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "METER",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "MILBE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "MILCH",
+    "clue": "Getränk"
+  },
+  {
+    "word": "MILDE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "MINZE",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "MITTE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "MIXER",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "MOEWE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "MOLCH",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "MONAT",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "MOSEL",
+    "clue": "Fluss durch Trier"
+  },
+  {
+    "word": "MOTOR",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "MOTTE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "MUEDE",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "MULDE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "MUSIK",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "MUTIG",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "NACHT",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
     "word": "NADEL",
     "clue": "Dünnes spitzes Werkzeug zum Nähen"
+  },
+  {
+    "word": "NAEHE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "NAGEL",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "NAMEN",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "NARBE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "NEBEL",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "NELKE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "NIERE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "NONNE",
+    "clue": "Beruf"
+  },
+  {
+    "word": "NOTAR",
+    "clue": "Beruf"
+  },
+  {
+    "word": "NUGAT",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "NYLON",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "OCHSE",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "OFFEN",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "OLIVE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ORBIT",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ORGAN",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ORGEL",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "ORKAN",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "PAKET",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "PARIS",
+    "clue": "Hauptstadt von Frankreich"
+  },
+  {
+    "word": "PAUKE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "PAUSE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "PERLE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "PFERD",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "PILLE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "PILOT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "PLATZ",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "PLUMP",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "POKAL",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "POKER",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "POLEN",
+    "clue": "Land östlich der Oder"
+  },
+  {
+    "word": "PREIS",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "PROBE",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "PROSA",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "PULLI",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "QUARK",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "QUARZ",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "RABAT",
+    "clue": "Hauptstadt von Marokko"
+  },
+  {
+    "word": "RASCH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "RASEN",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "RATEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "RATTE",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "RAUCH",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "RECHT",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "REDEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "REGAL",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "REGEL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "REIBE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "REICH",
+    "clue": "Weiteres Eigenschaftswort"
   },
   {
     "word": "REISE",
     "clue": "Fahrt in ein fernes Land"
   },
   {
+    "word": "REVUE",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "RHEIN",
+    "clue": "Fluss durch Köln"
+  },
+  {
     "word": "RINDE",
     "clue": "Äußere Schicht am Baumstamm"
+  },
+  {
+    "word": "RINGE",
+    "clue": "Mehrzahl von Ring"
+  },
+  {
+    "word": "RINNE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "ROBBE",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "ROLLE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "ROMAN",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "ROSEN",
+    "clue": "Mehrzahl von Rosen"
+  },
+  {
+    "word": "RUBIN",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "RUEBE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "RUFEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "RUHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "RUHIG",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "SAEGE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "SAGEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "SAHNE",
+    "clue": "Weiteres Lebensmittel"
   },
   {
     "word": "SALAT",
     "clue": "Gericht aus rohen Blättern"
   },
   {
+    "word": "SALBE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "SAMEN",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "SANFT",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
     "word": "SAUER",
     "clue": "Geschmack der Zitrone"
+  },
+  {
+    "word": "SBAHN",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "SCHAF",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "SCHAL",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "SCHAM",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "SCHUH",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "SECHS",
+    "clue": "Zahl nach 5 und vor 7"
   },
   {
     "word": "SEHEN",
     "clue": "Mit den Augen wahrnehmen"
   },
   {
+    "word": "SEHNE",
+    "clue": "Teil des Körpers"
+  },
+  {
     "word": "SEIDE",
     "clue": "Feiner glänzender Faden des Seidenspinners"
   },
   {
+    "word": "SEIFE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
     "word": "SEITE",
     "clue": "Einzelnes Blatt eines Buches"
+  },
+  {
+    "word": "SENKE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "SENSE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "SEOUL",
+    "clue": "Hauptstadt von Südkorea"
+  },
+  {
+    "word": "SIRUP",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "SOCKE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "SONNE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "SORGE",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "SPATZ",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "SPECK",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "SPITZ",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "SPREE",
+    "clue": "Fluss durch Berlin"
   },
   {
     "word": "STADT",
@@ -476,6 +2928,18 @@
     "clue": "Besonders hartes Metall aus Eisen"
   },
   {
+    "word": "STALL",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "STAMM",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "STEIL",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
     "word": "STEIN",
     "clue": "Hartes Stück Gestein"
   },
@@ -484,8 +2948,40 @@
     "clue": "Leuchtender Himmelskörper bei Nacht"
   },
   {
+    "word": "STIER",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "STIFT",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "STILL",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
     "word": "STIRN",
     "clue": "Oberer Teil des Gesichts"
+  },
+  {
+    "word": "STOER",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "STOFF",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "STOLZ",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "STROM",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "STUFE",
+    "clue": "Teil des Hauses"
   },
   {
     "word": "STUHL",
@@ -496,6 +2992,26 @@
     "clue": "Geschmack von Zucker und Honig"
   },
   {
+    "word": "SUMME",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "SUMPF",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "SUPPE",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "TAFEL",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "TANNE",
+    "clue": "Nadelbaum"
+  },
+  {
     "word": "TANTE",
     "clue": "Schwester der Mutter oder des Vaters"
   },
@@ -504,60 +3020,752 @@
     "clue": "Gefäß für Kaffee oder Tee"
   },
   {
+    "word": "TAUBE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "TEICH",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "TEUER",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "THEMA",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "TIEFE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "TINTE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "TIROL",
+    "clue": "Bundesland in den Alpen"
+  },
+  {
+    "word": "TISCH",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "TOAST",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "TOKIO",
+    "clue": "Hauptstadt von Japan"
+  },
+  {
+    "word": "TORTE",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "TROST",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "TULPE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "TUNIS",
+    "clue": "Hauptstadt von Tunesien"
+  },
+  {
+    "word": "UBAHN",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "VADUZ",
+    "clue": "Hauptstadt von Liechtenstein"
+  },
+  {
+    "word": "WAAGE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "WADEN",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "WAGEN",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "WANGE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "WANZE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "WEBEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WEICH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "WEIDE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "WEISE",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "WEISS",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "WEITE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "WELLE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "WELPE",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "WESER",
+    "clue": "Fluss durch Bremen"
+  },
+  {
+    "word": "WESPE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "WESTE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "WIESE",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "WOCHE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "WOLKE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "WOLLE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "WUNDE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "WURST",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "ZANGE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "ZECKE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "ZEDER",
+    "clue": "Nadelbaum"
+  },
+  {
+    "word": "ZEILE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ZELLE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ZEUGE",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "ZIEGE",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "ZUEGE",
+    "clue": "Mehrzahl von Zug"
+  },
+  {
+    "word": "ZUNGE",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "ZUTAT",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "ZWANG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ZWECK",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ZWEIG",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "ABSATZ",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "ACHSEL",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "ACHTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "AELTER",
+    "clue": "Steigerung von alt"
+  },
+  {
     "word": "AERGER",
     "clue": "Unmut über eine lästige Sache"
+  },
+  {
+    "word": "AERMEL",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "AHNUNG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ALGIER",
+    "clue": "Hauptstadt von Algerien"
+  },
+  {
+    "word": "ALLTAG",
+    "clue": "Begriff aus dem Alltag"
   },
   {
     "word": "AMEISE",
     "clue": "Kleines Insekt, das in Staaten lebt"
   },
   {
+    "word": "AMPFER",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "ANANAS",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ANFANG",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ANKARA",
+    "clue": "Hauptstadt der Türkei"
+  },
+  {
+    "word": "ANTRAG",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "ANWALT",
+    "clue": "Beruf"
+  },
+  {
     "word": "ARBEIT",
     "clue": "Tätigkeit, mit der man Geld verdient"
+  },
+  {
+    "word": "ARKTIS",
+    "clue": "Gebiet am Nordpol"
+  },
+  {
+    "word": "ATMUNG",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "BACKEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "BAERTE",
+    "clue": "Mehrzahl von Bart"
+  },
+  {
+    "word": "BAEUME",
+    "clue": "Mehrzahl von Baum"
+  },
+  {
+    "word": "BAGDAD",
+    "clue": "Hauptstadt des Irak"
+  },
+  {
+    "word": "BALKEN",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "BALKON",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "BANANE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "BARSCH",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "BASALT",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "BAYERN",
+    "clue": "Bundesland im Süden"
+  },
+  {
+    "word": "BECHER",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "BECKEN",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "BEIRUT",
+    "clue": "Hauptstadt des Libanon"
+  },
+  {
+    "word": "BERGEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BERLIN",
+    "clue": "Hauptstadt von Deutschland"
+  },
+  {
+    "word": "BEUTEL",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BEWEIS",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "BIEGEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "BILANZ",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "BILDER",
+    "clue": "Mehrzahl von Bild"
+  },
+  {
+    "word": "BILLIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "BINDEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "BIRNEN",
+    "clue": "Mehrzahl von Birne"
   },
   {
     "word": "BITTER",
     "clue": "Geschmack von schwarzem Kaffee"
   },
   {
+    "word": "BLEICH",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "BLUETE",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "BLUMEN",
+    "clue": "Mehrzahl von Blume"
+  },
+  {
+    "word": "BOGOTA",
+    "clue": "Hauptstadt von Kolumbien"
+  },
+  {
+    "word": "BOHNEN",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "BOHREN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "BOHRER",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "BORGEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BORKUM",
+    "clue": "Insel in der Nordsee"
+  },
+  {
+    "word": "BRATEN",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "BREITE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "BREMEN",
+    "clue": "Stadt an der Weser"
+  },
+  {
+    "word": "BREMSE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "BRIDGE",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "BRONZE",
+    "clue": "Begriff aus der Natur"
+  },
+  {
     "word": "BRUDER",
     "clue": "Männliches Geschwisterkind"
+  },
+  {
+    "word": "BUDGET",
+    "clue": "Begriff aus der Wirtschaft"
   },
   {
     "word": "BUEHNE",
     "clue": "Erhöhte Spielfläche im Theater"
   },
   {
+    "word": "BULGUR",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
     "word": "BUTTER",
     "clue": "Streichfett aus Sahne"
+  },
+  {
+    "word": "CHANCE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "DAHLIE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "DATTEL",
+    "clue": "Obstart"
+  },
+  {
+    "word": "DAUERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "DAUMEN",
+    "clue": "Teil des Körpers"
   },
   {
     "word": "DELFIN",
     "clue": "Kluges Meeressäugetier mit Schnabel"
   },
   {
+    "word": "DENKEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "DEUTEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "DICKER",
+    "clue": "Steigerung von dick"
+  },
+  {
+    "word": "DIENEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "DIKTAT",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "DINKEL",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "DONNER",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "DOZENT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "DREHEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "DUBLIN",
+    "clue": "Hauptstadt von Irland"
+  },
+  {
+    "word": "DUERRE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "DUESER",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "DUNKEL",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "EIGELB",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "EISTEE",
+    "clue": "Getränk"
+  },
+  {
+    "word": "ELSTER",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "ERBSEN",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "ERFOLG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ERFURT",
+    "clue": "Hauptstadt von Thüringen"
+  },
+  {
+    "word": "FABRIK",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "FAEHRE",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "FAGOTT",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "FAHREN",
+    "clue": "Bewegungsverb"
+  },
+  {
     "word": "FAHRER",
     "clue": "Person, die ein Fahrzeug lenkt"
+  },
+  {
+    "word": "FALLEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "FALSCH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FALTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "FALTER",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "FANGEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "FARBIG",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
   },
   {
     "word": "FEHLER",
     "clue": "Falsche Stelle oder falsche Lösung"
   },
   {
+    "word": "FEILEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "FERKEL",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "FEUCHT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FICHTE",
+    "clue": "Nadelbaum"
+  },
+  {
+    "word": "FIEBER",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "FINALE",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "FINDEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "FINGER",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "FISCHE",
+    "clue": "Mehrzahl von Fisch"
+  },
+  {
+    "word": "FLACHE",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "FLAMME",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "FLEISS",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "FLIEGE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "FLOETE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "FOHLEN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "FORMEL",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "FRAGEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "FRAUEN",
+    "clue": "Mehrzahl von Frau"
+  },
+  {
+    "word": "FREIER",
+    "clue": "Steigerung von frei"
+  },
+  {
     "word": "FREUDE",
     "clue": "Gefühl des Glücks und der Zufriedenheit"
+  },
+  {
+    "word": "FREUEN",
+    "clue": "Weiteres deutsches Zeitwort"
   },
   {
     "word": "FREUND",
     "clue": "Mensch, mit dem man eng verbunden ist"
   },
   {
+    "word": "FRIEDE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "FRISCH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FROSCH",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "FRUCHT",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "FUESSE",
+    "clue": "Mehrzahl von Fuss"
+  },
+  {
+    "word": "FUTTER",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "GABELN",
+    "clue": "Mehrzahl von Gabel"
+  },
+  {
+    "word": "GANTER",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "GANZES",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GARAGE",
+    "clue": "Gebäude oder Ort"
+  },
+  {
     "word": "GARTEN",
     "clue": "Stück Land mit Blumen und Gemüse"
   },
   {
+    "word": "GAUMEN",
+    "clue": "Teil des Körpers"
+  },
+  {
     "word": "GEDULD",
     "clue": "Fähigkeit, ohne Klagen zu warten"
+  },
+  {
+    "word": "GEFAHR",
+    "clue": "Abstrakter Begriff"
   },
   {
     "word": "GEHALT",
@@ -568,24 +3776,156 @@
     "clue": "Organ im Kopf, das Denken steuert"
   },
   {
+    "word": "GELENK",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "GERADE",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
     "word": "GERSTE",
     "clue": "Getreide, aus dem Malz entsteht"
+  },
+  {
+    "word": "GESETZ",
+    "clue": "Begriff aus dem Recht oder Staat"
   },
   {
     "word": "GESUND",
     "clue": "Ohne Krankheit und Beschwerden"
   },
   {
+    "word": "GEWALT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GEWEBE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "GEWINN",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "GIMPEL",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "GIPFEL",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "GLEICH",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "GLUECK",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "GOLDEN",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "GRABEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "GRANIT",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "GRENZE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GRIESS",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "GRILLE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "GROTTE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "HALTEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "HAMMER",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "HASSEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HASTEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "HEFTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HEILEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HEITER",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "HELFEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
     "word": "HERBST",
     "clue": "Jahreszeit mit fallenden Blättern"
+  },
+  {
+    "word": "HERING",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "HESSEN",
+    "clue": "Bundesland in der Mitte"
   },
   {
     "word": "HIRSCH",
     "clue": "Großes Wildtier mit Geweih"
   },
   {
+    "word": "HOBELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HOCKEY",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "HOEHLE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
     "word": "HOEREN",
     "clue": "Mit den Ohren wahrnehmen"
+  },
+  {
+    "word": "HOFFEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HUEGEL",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "HUMMEL",
+    "clue": "Insekt oder Krabbeltier"
   },
   {
     "word": "HUNGER",
@@ -596,52 +3936,1048 @@
     "clue": "Stoßweises Ausstoßen von Luft aus den Atemwegen"
   },
   {
+    "word": "INDIEN",
+    "clue": "Land in Südasien"
+  },
+  {
+    "word": "INGWER",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "INHALT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "IRLAND",
+    "clue": "Grüne Insel im Westen Europas"
+  },
+  {
+    "word": "IRRTUM",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ISLAND",
+    "clue": "Insel im Nordatlantik"
+  },
+  {
+    "word": "ISOTOP",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "JAEGER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "JODELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KAEFER",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
     "word": "KAELTE",
     "clue": "Zustand sehr niedriger Temperaturen"
+  },
+  {
+    "word": "KAFFEE",
+    "clue": "Getränk"
   },
   {
     "word": "KAISER",
     "clue": "Herrscher über ein großes Reich"
   },
   {
+    "word": "KANADA",
+    "clue": "Land nördlich der USA"
+  },
+  {
+    "word": "KANTIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "KARATE",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "KAUFEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "KEGELN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "KEHREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KEIMEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "KELLER",
+    "clue": "Teil des Hauses"
+  },
+  {
+    "word": "KENNEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KERZEN",
+    "clue": "Mehrzahl von Kerze"
+  },
+  {
+    "word": "KESSEL",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "KETTEN",
+    "clue": "Mehrzahl von Kette"
+  },
+  {
+    "word": "KIEFER",
+    "clue": "Nadelbaum"
+  },
+  {
+    "word": "KIRCHE",
+    "clue": "Gebäude oder Ort"
+  },
+  {
     "word": "KISSEN",
     "clue": "Weiches Polster für den Kopf"
+  },
+  {
+    "word": "KITTEL",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "KLARER",
+    "clue": "Steigerung von klar"
+  },
+  {
+    "word": "KLASSE",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "KLEBEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "KLEBER",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "KLINIK",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "KLINKE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "KLIPPE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "KNETEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "KNOTEN",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "KOCHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "KOENIG",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "KOFFER",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "KOMMEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "KOSTEN",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "KRAEHE",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "KRAGEN",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "KRATER",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "KREDIT",
+    "clue": "Begriff aus der Wirtschaft"
   },
   {
     "word": "KREIDE",
     "clue": "Weißer Stoff zum Schreiben an der Tafel"
   },
   {
+    "word": "KROETE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "KROKUS",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "KUCHEN",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "KUEBEL",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "KUECHE",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "KUEKEN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "KUERZE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
     "word": "KUESTE",
     "clue": "Grenze zwischen Land und Meer"
+  },
+  {
+    "word": "KUPFER",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "KUWAIT",
+    "clue": "Hauptstadt von Kuwait"
+  },
+  {
+    "word": "LACHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "LAENGE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "LAMPEN",
+    "clue": "Mehrzahl von Lampe"
+  },
+  {
+    "word": "LAPPEN",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "LAUFEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "LAUTER",
+    "clue": "Steigerung von laut"
+  },
+  {
+    "word": "LAWINE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "LEEREN",
+    "clue": "Weiteres deutsches Zeitwort"
   },
   {
     "word": "LEHRER",
     "clue": "Person, die in der Schule unterrichtet"
   },
   {
+    "word": "LEICHT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "LEIHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "LEINEN",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "LEITEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LEITER",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "LENKEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LERNEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "LESUNG",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "LIEBEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LIEBER",
+    "clue": "Steigerung von gerne"
+  },
+  {
+    "word": "LIEDER",
+    "clue": "Mehrzahl von Lied"
+  },
+  {
+    "word": "LIEGEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "LIKOER",
+    "clue": "Getränk"
+  },
+  {
+    "word": "LINEAL",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "LINSEN",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "LOCHEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LOCKER",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "LOESEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LONDON",
+    "clue": "Hauptstadt von England"
+  },
+  {
+    "word": "LUSTIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "MADRID",
+    "clue": "Hauptstadt von Spanien"
+  },
+  {
+    "word": "MAEUSE",
+    "clue": "Mehrzahl von Maus"
+  },
+  {
+    "word": "MAGNET",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "MANDEL",
+    "clue": "Obstart"
+  },
+  {
+    "word": "MANTEL",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "MARDER",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "MAUMAU",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "MAURER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "MELONE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "MERKEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "MESSEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "MESSER",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "METALL",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "METEOR",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "MEXIKO",
+    "clue": "Land südlich der USA"
+  },
+  {
+    "word": "MIETEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "MINUTE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "MISTEL",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "MITTAG",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "MODELL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "MOEHRE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "MOENCH",
+    "clue": "Beruf"
+  },
+  {
+    "word": "MONACO",
+    "clue": "Stadtstaat am Mittelmeer"
+  },
+  {
+    "word": "MONATE",
+    "clue": "Mehrzahl von Monat"
+  },
+  {
+    "word": "MORGEN",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "MOSKAU",
+    "clue": "Hauptstadt von Russland"
+  },
+  {
+    "word": "MUECKE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "MUESLI",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "MUETZE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "MUSEUM",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "MUSKAT",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "MUSKEL",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "MUSTER",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "NAEHEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "NATRON",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "NECKAR",
+    "clue": "Fluss durch Heidelberg"
+  },
+  {
+    "word": "NENNER",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "NERVEN",
+    "clue": "Mehrzahl von Nerv"
+  },
+  {
+    "word": "NICKEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "NIESEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "NUDELN",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "NUMMER",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "NUTZEN",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "OEFTER",
+    "clue": "Steigerung von oft"
+  },
+  {
+    "word": "ORANGE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ORDNEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "ORDNER",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "OSTSEE",
+    "clue": "Meer vor Rostock"
+  },
+  {
+    "word": "OTTAWA",
+    "clue": "Hauptstadt von Kanada"
+  },
+  {
+    "word": "PAPPEL",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "PAUKEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "PEKING",
+    "clue": "Hauptstadt von China"
+  },
+  {
+    "word": "PFANNE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "PFORTE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "PIEPER",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "PINSEL",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "PLANEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "PLANET",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "PODEST",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "PORREE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "POTENZ",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "PRAXIS",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "PRIMEL",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "PROTON",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "PUNSCH",
+    "clue": "Getränk"
+  },
+  {
+    "word": "PUTZEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "QUALLE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "QUELLE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "RABATT",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "RADIUS",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "RAHMEN",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "RAKETE",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "RANZEN",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "RASSEL",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "RASTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "RECHEN",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "REIFEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "REIHER",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "REISEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "REITEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "REKTOR",
+    "clue": "Beruf"
+  },
+  {
+    "word": "REMISE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
     "word": "RENNEN",
     "clue": "Wettlauf um die schnellste Zeit"
+  },
+  {
+    "word": "RETTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "REZEPT",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "RIEGEL",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "RINGEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "RISIKO",
+    "clue": "Abstrakter Begriff"
   },
   {
     "word": "RITTER",
     "clue": "Gepanzerter Reiter im Mittelalter"
   },
   {
+    "word": "ROCHEN",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "ROECKE",
+    "clue": "Mehrzahl von Rock"
+  },
+  {
+    "word": "ROLLER",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "RUDERN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "RUEGEN",
+    "clue": "Insel in der Ostsee"
+  },
+  {
+    "word": "RUNDER",
+    "clue": "Steigerung von rund"
+  },
+  {
+    "word": "SAEGEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "SALBEI",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "SALZEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SALZIG",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "SAPHIR",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "SAUBER",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "SCHABE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "SCHACH",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "SCHALE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "SCHALL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "SCHARF",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "SCHERE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "SCHIEF",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "SCHIFF",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "SCHILD",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "SCHIRM",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "SCHLAU",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "SCHMAL",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "SCHNUR",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "SCHUHE",
+    "clue": "Mehrzahl von Schuh"
+  },
+  {
+    "word": "SCHWAN",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "SCHWER",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "SEGELN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "SEGLER",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "SEITAN",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "SEMMEL",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "SERVER",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "SESSEL",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "SICHEL",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "SIEBEN",
+    "clue": "Zahl nach 6 und vor 8"
+  },
+  {
+    "word": "SIEGEL",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "SILBER",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "SINGEN",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "SINKEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "SINNEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SITZEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "SOCKEL",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "SOLDAT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "SOLIST",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "SONATE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "SPALTE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "SPANGE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "SPAREN",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "SPARRE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "SPATEN",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "SPECHT",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "SPINAT",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "SPINNE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "SPRINT",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "SPULEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SPUREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "STEHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "STEPPE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "STEUER",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
     "word": "STILLE",
     "clue": "Völliges Fehlen von Geräuschen"
+  },
+  {
+    "word": "STIMME",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "STORCH",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "STRAFF",
+    "clue": "Weiteres Eigenschaftswort"
   },
   {
     "word": "STRAND",
     "clue": "Uferstreifen aus Sand am Meer"
   },
   {
+    "word": "STREIT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "STRICK",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "STUMPF",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
     "word": "STUNDE",
     "clue": "Zeitraum von sechzig Minuten"
   },
   {
+    "word": "SUCHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
     "word": "SUEDEN",
     "clue": "Himmelsrichtung zur wärmeren Seite"
+  },
+  {
+    "word": "SUESSE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "SUMMEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SYDNEY",
+    "clue": "Stadt mit dem Opernhaus"
+  },
+  {
+    "word": "SYSTEM",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "TADELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "TAELER",
+    "clue": "Mehrzahl von Tal"
+  },
+  {
+    "word": "TANZEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "TAPFER",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "TASCHE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "TASSEN",
+    "clue": "Mehrzahl von Tasse"
+  },
+  {
+    "word": "TASTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "TAUBER",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "TEICHE",
+    "clue": "Mehrzahl von Teich"
+  },
+  {
+    "word": "TEILEN",
+    "clue": "Deutsches Zeitwort"
   },
   {
     "word": "TELLER",
@@ -652,68 +4988,1308 @@
     "clue": "Ballspiel mit Schläger über ein Netz"
   },
   {
+    "word": "TERMIN",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "TIEFER",
+    "clue": "Steigerung von tief"
+  },
+  {
+    "word": "TIPPEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "TOEPFE",
+    "clue": "Mehrzahl von Topf"
+  },
+  {
+    "word": "TOMATE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "TONART",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "TRAEGE",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "TRAGEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "TRAUBE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "TRAUER",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "TRAUFE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "TREPPE",
+    "clue": "Teil des Hauses"
+  },
+  {
+    "word": "TUNNEL",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "TURNEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "UEBRIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "UEBUNG",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "UMSATZ",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "UNECHT",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "UNGARN",
+    "clue": "Land an der Donau mit Budapest"
+  },
+  {
+    "word": "UNRUHE",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "URLAUB",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
     "word": "URTEIL",
     "clue": "Entscheidung eines Gerichts"
+  },
+  {
+    "word": "URWALD",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "VERBOT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "VERLAG",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "VOEGEL",
+    "clue": "Mehrzahl von Vogel"
+  },
+  {
+    "word": "VORRAT",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "VULKAN",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "WACHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WAERME",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "WAFFEL",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "WAGGON",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "WAGNER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "WAPPEN",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "WARTEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WASSER",
+    "clue": "Getränk"
+  },
+  {
+    "word": "WECKEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WEINEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WEISEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WELKEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WENDEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "WERDEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WERFEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "WETTER",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "WIDDER",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "WIEGEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WIESEL",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "WINKEL",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "WINKEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "WIRBEL",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "WISSEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WOELFE",
+    "clue": "Mehrzahl von Wolf"
+  },
+  {
+    "word": "WUERDE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "WUESTE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "WURZEL",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "ZAEHNE",
+    "clue": "Mehrzahl von Zahn"
+  },
+  {
+    "word": "ZAHLEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "ZANDER",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "ZEIGEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "ZEISIG",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "ZEITEN",
+    "clue": "Mehrzahl von Zeit"
+  },
+  {
+    "word": "ZETTEL",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "ZIEGEL",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "ZIEHEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "ZIFFER",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "ZIKADE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "ZIMMER",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "ZINNIE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "ZINSEN",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "ZIRKEL",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "ZUCKER",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "ZUFALL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ZWOELF",
+    "clue": "Zahl nach 11 und vor 13"
+  },
+  {
+    "word": "ACHTUNG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ACHTZIG",
+    "clue": "Zahl nach 79"
+  },
+  {
+    "word": "AERZTIN",
+    "clue": "Beruf"
+  },
+  {
+    "word": "ANDORRA",
+    "clue": "Land in den Pyrenäen"
+  },
+  {
+    "word": "ANGEBOT",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "ANSEHEN",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ANTWORT",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ARMBAND",
+    "clue": "Kleidungsstück"
   },
   {
     "word": "ARTIKEL",
     "clue": "Einzelner Beitrag in einer Zeitung"
   },
   {
+    "word": "AUFGABE",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "AUFSATZ",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "AUFTAKT",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "AUSPUFF",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "AUSWEIS",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "BAECKER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "BAHNHOF",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "BALLETT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "BANGKOK",
+    "clue": "Hauptstadt von Thailand"
+  },
+  {
+    "word": "BARISTA",
+    "clue": "Beruf"
+  },
+  {
+    "word": "BASTELN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "BAUERIN",
+    "clue": "Beruf"
+  },
+  {
+    "word": "BEGONIE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "BEGRIFF",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "BEHENDE",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "BELGIEN",
+    "clue": "Land mit Brüssel"
+  },
+  {
+    "word": "BERGWEG",
+    "clue": "Weg eines Berges"
+  },
+  {
+    "word": "BETRIEB",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "BLEIBEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "BLICKEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BLUEHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "BREMSEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BROCKEN",
+    "clue": "Höchster Berg des Harzes"
+  },
+  {
+    "word": "BROSCHE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "BRUECKE",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "BRUESTE",
+    "clue": "Mehrzahl von Brust"
+  },
+  {
+    "word": "BRUMMEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
     "word": "BRUNNEN",
     "clue": "Anlage, aus der Wasser sprudelt"
+  },
+  {
+    "word": "BUECHER",
+    "clue": "Mehrzahl von Buch"
+  },
+  {
+    "word": "BUECHSE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BUEGELN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "BUERSTE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BUSSARD",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "CHICAGO",
+    "clue": "Stadt am Michigansee"
+  },
+  {
+    "word": "DAMPFEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "DENKMAL",
+    "clue": "Gebäude oder Ort"
   },
   {
     "word": "DEUTSCH",
     "clue": "Sprache, die in Deutschland gesprochen wird"
   },
   {
+    "word": "DIAMANT",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "DICHTER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "DOERFER",
+    "clue": "Mehrzahl von Dorf"
+  },
+  {
+    "word": "DREIECK",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "DRESDEN",
+    "clue": "Stadt an der Elbe in Sachsen"
+  },
+  {
+    "word": "DRUCKEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "DRUCKER",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "DUNKLER",
+    "clue": "Steigerung von dunkel"
+  },
+  {
+    "word": "DUTZEND",
+    "clue": "Zwölf Stück"
+  },
+  {
+    "word": "EHRLICH",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "EINFACH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "EINFALL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "EINHEIT",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "EINSATZ",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "EINTOPF",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "EIWEISS",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "ELEMENT",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ENDIVIE",
+    "clue": "Gemüse"
+  },
+  {
     "word": "ENERGIE",
     "clue": "Kraft, die Arbeit und Bewegung ermöglicht"
+  },
+  {
+    "word": "ESTRICH",
+    "clue": "Begriff aus Haus und Hof"
   },
   {
     "word": "FAHRRAD",
     "clue": "Zweirad, das man mit den Beinen antreibt"
   },
   {
+    "word": "FAMILIE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "FECHTEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "FEHMARN",
+    "clue": "Insel in der Ostsee"
+  },
+  {
+    "word": "FENCHEL",
+    "clue": "Gemüse"
+  },
+  {
     "word": "FENSTER",
     "clue": "Öffnung mit Glas in der Wand"
+  },
+  {
+    "word": "FINSTER",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FISCHER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "FLASCHE",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "FLECHTE",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "FLECKIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FLEISCH",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "FLIEDER",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "FLIEGEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "FLUEGEL",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "FLUESSE",
+    "clue": "Mehrzahl von Fluss"
+  },
+  {
+    "word": "FLUNDER",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "FOLGSAM",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FORELLE",
+    "clue": "Tier im Wasser"
   },
   {
     "word": "FRIEDEN",
     "clue": "Zustand ohne Krieg und Gewalt"
   },
   {
+    "word": "FRIEREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "FRISCHE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "FUCHSIA",
+    "clue": "Blume im Garten"
+  },
+  {
     "word": "FUEHLEN",
     "clue": "Mit den Händen oder innerlich wahrnehmen"
+  },
+  {
+    "word": "FUEHREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "FUELLEN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "GAEHNEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "GALAXIE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "GARDINE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "GARNELE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "GATTUNG",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "GEDANKE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GEDICHT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "GERANIE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "GERICHT",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "GESTALT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "GESTEIN",
+    "clue": "Begriff aus der Natur"
   },
   {
     "word": "GESTERN",
     "clue": "Der Tag vor heute"
   },
   {
+    "word": "GEWICHT",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "GEWUERZ",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "GIRLITZ",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "GITARRE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "GLAUBEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "GLEITEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "GNOCCHI",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "GREIFEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "GROEBER",
+    "clue": "Steigerung von grob"
+  },
+  {
+    "word": "GROESSE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "GRUESSE",
+    "clue": "Mehrzahl von Gruss"
+  },
+  {
+    "word": "GUERTEL",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "HABICHT",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "HAERTER",
+    "clue": "Steigerung von hart"
+  },
+  {
+    "word": "HAEUSER",
+    "clue": "Mehrzahl von Haus"
+  },
+  {
+    "word": "HAMBURG",
+    "clue": "Stadt an der Elbe"
+  },
+  {
+    "word": "HAMSTER",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "HANDELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HAUSTOR",
+    "clue": "Tor eines Hauses"
+  },
+  {
+    "word": "HAUSWEG",
+    "clue": "Weg eines Hauses"
+  },
+  {
+    "word": "HEBAMME",
+    "clue": "Beruf"
+  },
+  {
+    "word": "HEILUNG",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "HEISSER",
+    "clue": "Steigerung von heiss"
+  },
+  {
+    "word": "HEIZUNG",
+    "clue": "Teil des Hauses"
+  },
+  {
     "word": "HINWEIS",
     "clue": "Hilfreicher Rat zum Finden der Lösung"
+  },
+  {
+    "word": "HORCHEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "HUEPFEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "HUNDERT",
+    "clue": "Zahl nach 99"
+  },
+  {
+    "word": "IMPFUNG",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "ITALIEN",
+    "clue": "Land in Südeuropa"
+  },
+  {
+    "word": "JOGHURT",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "KAELTER",
+    "clue": "Steigerung von kalt"
+  },
+  {
+    "word": "KAMILLE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "KANZLER",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "KAPITAL",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "KAROTTE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "KARPFEN",
+    "clue": "Tier im Wasser"
   },
   {
     "word": "KELLNER",
     "clue": "Mann, der im Lokal die Gäste bedient"
   },
   {
+    "word": "KIRSCHE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "KLAVIER",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "KLEINER",
+    "clue": "Steigerung von klein"
+  },
+  {
+    "word": "KLEMMEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KLICKEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "KLINGEL",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "KLINGEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KLIRREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KLUEGER",
+    "clue": "Steigerung von klug"
+  },
+  {
+    "word": "KNOCHEN",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "KNOEDEL",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "KOECHIN",
+    "clue": "Beruf"
+  },
+  {
+    "word": "KOERNER",
+    "clue": "Mehrzahl von Korn"
+  },
+  {
+    "word": "KOMPOST",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "KONZERT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "KORALLE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "KRAEFTE",
+    "clue": "Mehrzahl von Kraft"
+  },
+  {
+    "word": "KRANICH",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "KUCKUCK",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "KUEHLER",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "KUERBIS",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "KUERZER",
+    "clue": "Steigerung von kurz"
+  },
+  {
+    "word": "KUGELIG",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "KULISSE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "KUPFERN",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "KUTSCHE",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "LAENGER",
+    "clue": "Steigerung von lang"
+  },
+  {
+    "word": "LAERCHE",
+    "clue": "Nadelbaum"
+  },
+  {
+    "word": "LAEUFER",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "LAEUTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LANDTAG",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "LANGSAM",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "LEIPZIG",
+    "clue": "Stadt in Sachsen mit Messe"
+  },
+  {
+    "word": "LEITUNG",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "LENKUNG",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "LEVKOJE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "LIBELLE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "LICHTER",
+    "clue": "Mehrzahl von Licht"
+  },
+  {
+    "word": "LIMETTE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "LOEFFEL",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "LOESUNG",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "MAENNER",
+    "clue": "Mehrzahl von Mann"
+  },
+  {
+    "word": "MAKRELE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "MARACAS",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "MAROKKO",
+    "clue": "Land in Nordwestafrika"
+  },
+  {
+    "word": "MATROSE",
+    "clue": "Beruf"
+  },
+  {
+    "word": "MEDIZIN",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "MEINUNG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "MEISSEL",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "MELASSE",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "MELDUNG",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "MELISSE",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "MELODIE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "METZGER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "MILLION",
+    "clue": "Zahl nach 999999"
+  },
+  {
+    "word": "MINERAL",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "MISCHEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "MITLEID",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "MOERSER",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "MOERTEL",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "MORAENE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "MORCHEL",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "MUSCHEL",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "MUSICAL",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "MUSIKER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "MUSKELN",
+    "clue": "Mehrzahl von Muskel"
+  },
+  {
+    "word": "MUTIGER",
+    "clue": "Steigerung von mutig"
+  },
+  {
+    "word": "NAECHTE",
+    "clue": "Mehrzahl von Nacht"
+  },
+  {
+    "word": "NAIROBI",
+    "clue": "Hauptstadt von Kenia"
+  },
+  {
+    "word": "NEUHEIT",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "NEUNZIG",
+    "clue": "Zahl nach 89"
+  },
+  {
+    "word": "NEUTRON",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "NEWYORK",
+    "clue": "Stadt am Hudson"
+  },
+  {
+    "word": "NIEDRIG",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "NORDPOL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "NORDSEE",
+    "clue": "Meer vor der deutschen Küste"
+  },
+  {
+    "word": "OEFFNEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "OHRRING",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "OHRWURM",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "ORBITAL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ORDNUNG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "PACHTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "PAPRIKA",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "PATIENT",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "PAZIFIK",
+    "clue": "Größter Ozean"
+  },
+  {
+    "word": "PELIKAN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "PETUNIE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "PFANNEN",
+    "clue": "Mehrzahl von Pfanne"
+  },
+  {
+    "word": "PFARRER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "PFEFFER",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "PFEIFEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "PFLAUME",
+    "clue": "Obstart"
+  },
+  {
+    "word": "PFLEGEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "PFLICHT",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "PILGERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "PINGUIN",
+    "clue": "Weiteres Tier"
+  },
+  {
     "word": "PINSSEL",
     "clue": "Werkzeug mit Haaren zum Malen"
+  },
+  {
+    "word": "PLATANE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "POLENTA",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "POSAUNE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "POTSDAM",
+    "clue": "Hauptstadt von Brandenburg"
+  },
+  {
+    "word": "PREISEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "PRODUKT",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "PROZENT",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "PRUEFEN",
+    "clue": "Deutsches Zeitwort"
   },
   {
     "word": "QUADRAT",
     "clue": "Figur mit vier gleich langen Seiten"
   },
   {
+    "word": "QUENDEL",
+    "clue": "Weitere Pflanze"
+  },
+  {
     "word": "RAETSEL",
     "clue": "Aufgabe, deren Lösung man erraten muss"
   },
   {
+    "word": "RATHAUS",
+    "clue": "Gebäude oder Ort"
+  },
+  {
     "word": "RECHNEN",
     "clue": "Mit Zahlen umgehen und Ergebnisse finden"
+  },
+  {
+    "word": "RETTICH",
+    "clue": "Gemüse"
   },
   {
     "word": "RICHTER",
@@ -724,40 +6300,1448 @@
     "clue": "Einen Geruch mit der Nase aufnehmen"
   },
   {
+    "word": "RINNSAL",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "ROESTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ROSTOCK",
+    "clue": "Stadt an der Ostsee"
+  },
+  {
+    "word": "ROTWILD",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "RUECKEN",
+    "clue": "Teil des Körpers"
+  },
+  {
+    "word": "RUEHREN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "SACHSEN",
+    "clue": "Bundesland im Osten"
+  },
+  {
+    "word": "SAENGER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "SAMMELN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "SANFTER",
+    "clue": "Steigerung von sanft"
+  },
+  {
+    "word": "SARDINE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "SAVANNE",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "SCHACHT",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "SCHADEN",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "SCHARBE",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "SCHAUEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SCHEIBE",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
     "word": "SCHEREN",
     "clue": "Werkzeug mit zwei Klingen zum Schneiden"
+  },
+  {
+    "word": "SCHEUNE",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "SCHIENE",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "SCHIFFE",
+    "clue": "Mehrzahl von Schiff"
+  },
+  {
+    "word": "SCHIPPE",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "SCHLAFF",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "SCHLEHE",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "SCHLOSS",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "SCHMALZ",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "SCHMERZ",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "SCHNAKE",
+    "clue": "Insekt oder Krabbeltier"
+  },
+  {
+    "word": "SCHNAPS",
+    "clue": "Getränk"
+  },
+  {
+    "word": "SCHNELL",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "SCHOLLE",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "SCHRANK",
+    "clue": "Gegenstand im Haushalt"
   },
   {
     "word": "SCHRITT",
     "clue": "Einzelne Bewegung beim Gehen"
   },
   {
+    "word": "SCHWAMM",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "SCHWARZ",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "SCHWEIN",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "SCHWEIZ",
+    "clue": "Land der Alpen mit Bern"
+  },
+  {
+    "word": "SEEHUND",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "SEEIGEL",
+    "clue": "Tier im Wasser"
+  },
+  {
+    "word": "SEEUFER",
+    "clue": "Ufer eines Sees"
+  },
+  {
+    "word": "SEKUNDE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "SELTERS",
+    "clue": "Getränk"
+  },
+  {
+    "word": "SERBIEN",
+    "clue": "Land auf dem Balkan"
+  },
+  {
+    "word": "SEUFZEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "SIEBZIG",
+    "clue": "Zahl nach 69"
+  },
+  {
+    "word": "SILBERN",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "SMARAGD",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "SORGLOS",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "SPAETER",
+    "clue": "Steigerung von spaet"
+  },
+  {
+    "word": "SPANIEN",
+    "clue": "Land auf der Iberischen Halbinsel"
+  },
+  {
+    "word": "SPARGEL",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "SPENDEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SPERREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SPIEGEL",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "SPRACHE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "SPRITZE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "SPRUDEL",
+    "clue": "Getränk"
+  },
+  {
+    "word": "STADION",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "STAEDTE",
+    "clue": "Mehrzahl von Stadt"
+  },
+  {
+    "word": "STAEMME",
+    "clue": "Mehrzahl von Stamm"
+  },
+  {
+    "word": "STAERKE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "STAFFEL",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "STARTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "STAUDEN",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "STAUNEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "STECKER",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "STEIGEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "STEMPEL",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "STEUERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "STICKEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "STIEFEL",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "STOLLEN",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
     "word": "STRASSE",
     "clue": "Breiter Verkehrsweg zwischen Häusern"
+  },
+  {
+    "word": "STRUDEL",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "STRUMPF",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "STUDENT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "SUEDPOL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "TAEUBIN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "TASCHEN",
+    "clue": "Mehrzahl von Tasche"
+  },
+  {
+    "word": "TAUCHEN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "TAUMELN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "TAUSEND",
+    "clue": "Zahl nach 999"
+  },
+  {
+    "word": "TEHERAN",
+    "clue": "Hauptstadt des Iran"
+  },
+  {
+    "word": "TEPPICH",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "TERZETT",
+    "clue": "Begriff aus Musik und Spiel"
   },
   {
     "word": "THEATER",
     "clue": "Haus, in dem Stücke aufgeführt werden"
   },
   {
+    "word": "THEORIE",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "THYMIAN",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "TOELPEL",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "TONSATZ",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "TONTAKT",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "TORONTO",
+    "clue": "Größte Stadt Kanadas"
+  },
+  {
+    "word": "TRAEUME",
+    "clue": "Mehrzahl von Traum"
+  },
+  {
     "word": "TRAINER",
     "clue": "Person, die eine Mannschaft anleitet"
+  },
+  {
+    "word": "TRAUERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "TRAURIG",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "TREFFER",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "TRINKEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "TROCKEN",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "TROMMEL",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "TROPFEN",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "TUERKEI",
+    "clue": "Land zwischen Europa und Asien"
+  },
+  {
+    "word": "TUERKIS",
+    "clue": "Eigenschaft: Farbe oder Aussehen"
+  },
+  {
+    "word": "URSACHE",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "VANILLE",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "VERANDA",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "VERBAND",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "VERLUST",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "VERSUCH",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "VERTRAG",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "VIERECK",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "VIERZIG",
+    "clue": "Zahl nach 39"
+  },
+  {
+    "word": "VIETNAM",
+    "clue": "Land in Südostasien"
+  },
+  {
+    "word": "VISKOSE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "VITAMIN",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "VOLUMEN",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "VORBILD",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "VORHANG",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "VORSATZ",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "VORTEIL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "WACHSEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WACHTEL",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "WACKELN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "WAEHLEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WAEHREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WAELDER",
+    "clue": "Mehrzahl von Wald"
+  },
+  {
+    "word": "WALDWEG",
+    "clue": "Weg eines Waldes"
+  },
+  {
+    "word": "WALNUSS",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "WANDERN",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "WANDUHR",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "WASCHEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "WEBSITE",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "WICKELN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "WINDBOE",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "WIRBELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WIRKUNG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "WISCHEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "WOERTER",
+    "clue": "Mehrzahl von Wort"
+  },
+  {
+    "word": "WOHNUNG",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "WUERFEL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "WUERZEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "WUERZIG",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "XYLOFON",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "ZAEHLEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "ZAEHLER",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "ZEICHEN",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ZEUGNIS",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "ZISCHEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ZITRONE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ZITTERN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "ZUCKERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ZUERICH",
+    "clue": "Größte Stadt der Schweiz"
+  },
+  {
+    "word": "ZWANZIG",
+    "clue": "Zahl nach 19"
+  },
+  {
+    "word": "ZWEIFEL",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "ZWIEBEL",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "ABSCHIED",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "ABUDHABI",
+    "clue": "Hauptstadt der Vereinigten Arabischen Emirate"
+  },
+  {
+    "word": "ACHTZEHN",
+    "clue": "Zahl nach 17 und vor 19"
+  },
+  {
+    "word": "ADDIEREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "AEGYPTEN",
+    "clue": "Land am Nil"
+  },
+  {
+    "word": "AEHNLICH",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "ALBATROS",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "ALLERGIE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "APFELMUS",
+    "clue": "Mus eines Apfels"
+  },
+  {
+    "word": "APOTHEKE",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "APRIKOSE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ATLANTIK",
+    "clue": "Ozean zwischen Europa und Amerika"
+  },
+  {
+    "word": "AUENWALD",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "AUSDAUER",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "AUSNAHME",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "AUSSICHT",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "AUTOBAHN",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "BADEHOSE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "BAGUETTE",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "BALDRIAN",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "BATTERIE",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "BAUMHAUS",
+    "clue": "Haus eines Baumes"
+  },
+  {
+    "word": "BEGINNEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BEHALTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BEISPIEL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "BERGBAHN",
+    "clue": "Bahn eines Berges"
+  },
+  {
+    "word": "BERGDORF",
+    "clue": "Dorf eines Berges"
+  },
+  {
+    "word": "BERGFINK",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "BERGHANG",
+    "clue": "Hang eines Berges"
+  },
+  {
+    "word": "BERGLUFT",
+    "clue": "Luft eines Berges"
+  },
+  {
+    "word": "BESCHEID",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "BEZAHLEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "BILLIGER",
+    "clue": "Steigerung von billig"
+  },
+  {
+    "word": "BIRNBAUM",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "BLINZELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BODENSEE",
+    "clue": "See im Dreiländereck"
+  },
+  {
+    "word": "BRANDUNG",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "BRATSCHE",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "BROKKOLI",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "BRUESSEL",
+    "clue": "Hauptstadt von Belgien"
+  },
+  {
+    "word": "BUCHFINK",
+    "clue": "Einheimischer Vogel"
+  },
+  {
+    "word": "BUDAPEST",
+    "clue": "Hauptstadt von Ungarn"
+  },
+  {
+    "word": "CANBERRA",
+    "clue": "Hauptstadt von Australien"
+  },
+  {
+    "word": "CHICOREE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "CHIEMSEE",
+    "clue": "Größter See Bayerns"
+  },
+  {
+    "word": "COMPUTER",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "COUSCOUS",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "DEMUETIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "DETEKTIV",
+    "clue": "Beruf"
+  },
+  {
+    "word": "DIAGNOSE",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "DICKICHT",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "DIRIGENT",
+    "clue": "Beruf"
+  },
+  {
+    "word": "DORTMUND",
+    "clue": "Stadt im Ruhrgebiet"
+  },
+  {
+    "word": "DREISSIG",
+    "clue": "Zahl nach 29"
+  },
+  {
+    "word": "DREIZEHN",
+    "clue": "Zahl nach 12 und vor 14"
+  },
+  {
+    "word": "DRUECKEN",
+    "clue": "Tätigkeit mit den Händen"
+  },
+  {
+    "word": "DUEENGER",
+    "clue": "Begriff aus dem Garten"
+  },
+  {
+    "word": "ECHTHEIT",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "EINFAHRT",
+    "clue": "Begriff aus Haus und Hof"
+  },
+  {
+    "word": "EISVOGEL",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "ELEKTRON",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "ELSBEERE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "ENSEMBLE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "ENTERICH",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "ERDBEERE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "ERGEBNIS",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ERKENNEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ERZIEHER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "EWIGKEIT",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "FEIERTAG",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "FELDBERG",
+    "clue": "Höchster Berg im Schwarzwald"
+  },
+  {
+    "word": "FELDMAUS",
+    "clue": "Säugetier in Europa"
+  },
+  {
+    "word": "FINNLAND",
+    "clue": "Land der Seen im Norden"
+  },
+  {
+    "word": "FLAMINGO",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "FLECHTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "FLEISSIG",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "FLUGZEUG",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "FOERSTER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "FORSCHER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "FREIBURG",
+    "clue": "Stadt am Schwarzwaldrand"
+  },
+  {
+    "word": "FREIHEIT",
+    "clue": "Abstrakter Begriff"
   },
   {
     "word": "FREUNDIN",
     "clue": "Weibliche Person, mit der man eng befreundet ist"
   },
   {
+    "word": "FRIEDHOF",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "FRUECHTE",
+    "clue": "Mehrzahl von Frucht"
+  },
+  {
+    "word": "FUENFZIG",
+    "clue": "Zahl nach 49"
+  },
+  {
+    "word": "FUSSBALL",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "GAERTNER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "GAMASCHE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "GEDULDIG",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "GEMAELDE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "GENESUNG",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "GETRIEBE",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "GEWITTER",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "GEZEITEN",
+    "clue": "Wettererscheinung"
+  },
+  {
+    "word": "GLADIOLE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "GLUEHEND",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "GRUEBELN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "GRUESSEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "GUENSTIG",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "HAEUPTER",
+    "clue": "Mehrzahl von Haupt"
+  },
+  {
+    "word": "HANDBALL",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "HANDTUCH",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
+    "word": "HANNOVER",
+    "clue": "Hauptstadt von Niedersachsen"
+  },
+  {
+    "word": "HAUSARZT",
+    "clue": "Arzt eines Hauses"
+  },
+  {
+    "word": "HAUSBUCH",
+    "clue": "Buch eines Hauses"
+  },
+  {
+    "word": "HAUSDACH",
+    "clue": "Dach eines Hauses"
+  },
+  {
+    "word": "HAUSFRAU",
+    "clue": "Frau eines Hauses"
+  },
+  {
+    "word": "HAUSHERR",
+    "clue": "Herr eines Hauses"
+  },
+  {
+    "word": "HAUSHUND",
+    "clue": "Hund eines Hauses"
+  },
+  {
+    "word": "HAUSTUER",
+    "clue": "Tür eines Hauses"
+  },
+  {
+    "word": "HAUSWAND",
+    "clue": "Wand eines Hauses"
+  },
+  {
+    "word": "HAUSZAUN",
+    "clue": "Zaun eines Hauses"
+  },
+  {
+    "word": "HELSINKI",
+    "clue": "Hauptstadt von Finnland"
+  },
+  {
+    "word": "HIMBEERE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "HOEFLICH",
+    "clue": "Eigenschaft: Charakter"
+  },
+  {
+    "word": "HOFFNUNG",
+    "clue": "Gefühl oder Gemütszustand"
+  },
+  {
+    "word": "HOLUNDER",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "HOLZBANK",
+    "clue": "Bank von Holz"
+  },
+  {
+    "word": "HOLZHAUS",
+    "clue": "Haus von Holz"
+  },
+  {
+    "word": "HORIZONT",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
     "word": "INTERNET",
     "clue": "Weltweites Netz verbundener Rechner"
+  },
+  {
+    "word": "ISTANBUL",
+    "clue": "Größte Stadt der Türkei"
+  },
+  {
+    "word": "KABELJAU",
+    "clue": "Tier im Wasser"
   },
   {
     "word": "KALENDER",
     "clue": "Übersicht aller Tage eines Jahres"
   },
   {
+    "word": "KANISTER",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "KAPITAEN",
+    "clue": "Beruf"
+  },
+  {
+    "word": "KAPSTADT",
+    "clue": "Stadt am Kap der Guten Hoffnung"
+  },
+  {
+    "word": "KARAMELL",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "KASTANIE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "KLAPPERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KLARHEIT",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "KLEMPNER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "KLETTERN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "KNISTERN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KOENIGIN",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "KONDITOR",
+    "clue": "Beruf"
+  },
+  {
+    "word": "KOPIEREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "KORMORAN",
+    "clue": "Weiteres Tier"
+  },
+  {
+    "word": "KRAWATTE",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "KREUZUNG",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "KRIECHEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "KRISTALL",
+    "clue": "Begriff aus der Natur"
+  },
+  {
+    "word": "KROATIEN",
+    "clue": "Land an der Adria"
+  },
+  {
+    "word": "LAECHELN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "LAUSCHEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "LAVENDEL",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "LEHRERIN",
+    "clue": "Beruf"
+  },
+  {
+    "word": "LEINWAND",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "LEISTUNG",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "LICHTUNG",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "LIGUSTER",
+    "clue": "Weitere Pflanze"
+  },
+  {
+    "word": "LIMONADE",
+    "clue": "Getränk"
+  },
+  {
+    "word": "LISSABON",
+    "clue": "Hauptstadt von Portugal"
+  },
+  {
+    "word": "MAERCHEN",
+    "clue": "Begriff aus der Schule"
+  },
+  {
+    "word": "MARATHON",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "MARZIPAN",
+    "clue": "Weiteres Lebensmittel"
+  },
+  {
+    "word": "MASSBAND",
+    "clue": "Werkzeug"
+  },
+  {
+    "word": "MASSSTAB",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "MATRATZE",
+    "clue": "Gegenstand im Haushalt"
+  },
+  {
     "word": "MEDAILLE",
     "clue": "Metallene Auszeichnung für einen Sieg"
+  },
+  {
+    "word": "MEERSALZ",
+    "clue": "Salz des Meeres"
+  },
+  {
+    "word": "MIKROFON",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "MINISTER",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "MOLEKUEL",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "MOTORRAD",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "MUENCHEN",
+    "clue": "Hauptstadt von Bayern"
+  },
+  {
+    "word": "NACHTBUS",
+    "clue": "Bus in der Nacht"
+  },
+  {
+    "word": "NACHTEIL",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "NACHTZUG",
+    "clue": "Zug in der Nacht"
+  },
+  {
+    "word": "NARZISSE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "NETZWERK",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "NEUDELHI",
+    "clue": "Hauptstadt von Indien"
+  },
+  {
+    "word": "NEUNZEHN",
+    "clue": "Zahl nach 18 und vor 20"
+  },
+  {
+    "word": "NORWEGEN",
+    "clue": "Land in Skandinavien"
+  },
+  {
+    "word": "OHNMACHT",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "OPERETTE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "ORCHIDEE",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "PANORAMA",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "PARTITUR",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "PFIRSICH",
+    "clue": "Obstart"
+  },
+  {
+    "word": "PFLASTER",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "POLIZIST",
+    "clue": "Beruf"
+  },
+  {
+    "word": "PORTUGAL",
+    "clue": "Land am Atlantik neben Spanien"
+  },
+  {
+    "word": "PREMIERE",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "PRIESTER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "PROGRAMM",
+    "clue": "Begriff aus der Technik"
+  },
+  {
+    "word": "PULLOVER",
+    "clue": "Kleidungsstück"
+  },
+  {
+    "word": "QUARTETT",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "QUINTETT",
+    "clue": "Begriff aus Musik und Spiel"
+  },
+  {
+    "word": "QUITTUNG",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "QUOTIENT",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "RADIERER",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "RAUSCHEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "RECHNUNG",
+    "clue": "Begriff aus der Wirtschaft"
+  },
+  {
+    "word": "REINHEIT",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "RESTLICH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "RHYTHMUS",
+    "clue": "Begriff aus Kunst und Kultur"
+  },
+  {
+    "word": "ROTBUCHE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "RUSSLAND",
+    "clue": "Größtes Land der Erde"
+  },
+  {
+    "word": "RUTSCHEN",
+    "clue": "Bewegungsverb"
+  },
+  {
+    "word": "SALZBURG",
+    "clue": "Stadt der Festspiele in Österreich"
+  },
+  {
+    "word": "SALZFREI",
+    "clue": "Eigenschaft: Temperatur oder Geschmack"
+  },
+  {
+    "word": "SATELLIT",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "SCHAERFE",
+    "clue": "Hauptwort für eine Eigenschaft"
+  },
+  {
+    "word": "SCHALLEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "SCHALTER",
+    "clue": "Begriff aus der Technik"
   },
   {
     "word": "SCHATTEN",
@@ -776,16 +7760,232 @@
     "clue": "Reihe von Tasten am Computer oder Klavier"
   },
   {
+    "word": "AKKORDEON",
+    "clue": "Musikinstrument"
+  },
+  {
+    "word": "AMSTERDAM",
+    "clue": "Hauptstadt der Niederlande"
+  },
+  {
+    "word": "ANHAENGER",
+    "clue": "Fahrzeug oder Verkehrsmittel"
+  },
+  {
+    "word": "ANTARKTIS",
+    "clue": "Kontinent am Südpol"
+  },
+  {
+    "word": "ANTWORTEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "APFELBAUM",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "APFELKERN",
+    "clue": "Kern eines Apfels"
+  },
+  {
+    "word": "APFELSAFT",
+    "clue": "Getränk"
+  },
+  {
+    "word": "APOTHEKER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "ARCHITEKT",
+    "clue": "Beruf"
+  },
+  {
     "word": "ASTRONAUT",
     "clue": "Raumfahrer, der ins Weltall fliegt"
+  },
+  {
+    "word": "AUBERGINE",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "BACKBLECH",
+    "clue": "Begriff aus der Küche"
+  },
+  {
+    "word": "BADMINTON",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "BAECKEREI",
+    "clue": "Gebäude oder Ort"
+  },
+  {
+    "word": "BAROMETER",
+    "clue": "Weiterer Gegenstand"
+  },
+  {
+    "word": "BAUMBLATT",
+    "clue": "Blatt eines Baumes"
+  },
+  {
+    "word": "BAUMSTAMM",
+    "clue": "Stamm eines Baumes"
+  },
+  {
+    "word": "BAUMWOLLE",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "BERICHTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BERNSTEIN",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "BERUEHREN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "BILDHAUER",
+    "clue": "Beruf"
+  },
+  {
+    "word": "BLAETTERN",
+    "clue": "Weiteres deutsches Zeitwort"
   },
   {
     "word": "BLEISTIFT",
     "clue": "Schreibgerät mit einer Mine aus Graphit"
   },
   {
+    "word": "BLUTDRUCK",
+    "clue": "Begriff aus der Medizin"
+  },
+  {
+    "word": "BOESCHUNG",
+    "clue": "Begriff aus Natur und Landschaft"
+  },
+  {
+    "word": "BRASILIEN",
+    "clue": "Größtes Land Südamerikas"
+  },
+  {
+    "word": "BROETCHEN",
+    "clue": "Backware oder Speise"
+  },
+  {
+    "word": "BROMBEERE",
+    "clue": "Obstart"
+  },
+  {
+    "word": "BUCHSTABE",
+    "clue": "Begriff aus dem Alltag"
+  },
+  {
+    "word": "BULGARIEN",
+    "clue": "Land am Schwarzen Meer"
+  },
+  {
+    "word": "BUNDESRAT",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "BUNDESTAG",
+    "clue": "Begriff aus dem Recht oder Staat"
+  },
+  {
+    "word": "CHROMOSOM",
+    "clue": "Begriff aus Wissenschaft"
+  },
+  {
+    "word": "DACHBODEN",
+    "clue": "Teil des Hauses"
+  },
+  {
+    "word": "DAENEMARK",
+    "clue": "Land nördlich von Deutschland"
+  },
+  {
+    "word": "DIFFERENZ",
+    "clue": "Begriff aus der Mathematik"
+  },
+  {
+    "word": "DOUGLASIE",
+    "clue": "Nadelbaum"
+  },
+  {
+    "word": "DREIECKIG",
+    "clue": "Eigenschaft: Größe oder Form"
+  },
+  {
+    "word": "EBERESCHE",
+    "clue": "Laubbaum in Mitteleuropa"
+  },
+  {
+    "word": "EDELSTEIN",
+    "clue": "Begriff aus Kleidung und Schmuck"
+  },
+  {
+    "word": "EISHOCKEY",
+    "clue": "Sportart oder Spiel"
+  },
+  {
+    "word": "ENTSCHEID",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ENTSTEHEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ERKLAEREN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
+    "word": "ERLAUBNIS",
+    "clue": "Abstrakter Begriff"
+  },
+  {
+    "word": "ERRICHTEN",
+    "clue": "Weiteres deutsches Zeitwort"
+  },
+  {
+    "word": "ERZAEHLEN",
+    "clue": "Deutsches Zeitwort"
+  },
+  {
     "word": "FAHRKARTE",
     "clue": "Beleg für eine bezahlte Fahrt im Zug"
+  },
+  {
+    "word": "FEINDLICH",
+    "clue": "Weiteres Eigenschaftswort"
+  },
+  {
+    "word": "FINGERHUT",
+    "clue": "Blume im Garten"
+  },
+  {
+    "word": "FLUGHAFEN",
+    "clue": "Begriff aus dem Verkehr"
+  },
+  {
+    "word": "FLUSSBETT",
+    "clue": "Bett eines Flusses"
+  },
+  {
+    "word": "FLUSSUFER",
+    "clue": "Ufer eines Flusses"
+  },
+  {
+    "word": "FRANKFURT",
+    "clue": "Stadt am Main"
+  },
+  {
+    "word": "FRETTCHEN",
+    "clue": "Säugetier in Europa"
   },
   {
     "word": "FRUEHLING",

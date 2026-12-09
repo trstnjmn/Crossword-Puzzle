@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.6-release.apk",
-  "changes": "Deutlich dichtere Rätsel auch bei 32x32, dünne Gitterlinien, hellere Blockzellen, größere Hinweisschrift und Schaltfläche 'Ganzes Raster'."
+  "versionCode": 8,
+  "versionName": "1.7",
+  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.7-release.apk",
+  "changes": "Wortpool auf 2000 deutsche Wörter gewachsen, schnellere und dichtere Rätselerzeugung sowie Scrollen trotz eingeblendeter Tastatur."
 }

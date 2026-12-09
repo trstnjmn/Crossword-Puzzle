@@ -6,8 +6,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -71,6 +72,8 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -233,6 +236,9 @@ private fun Statuszeile(state: CrosswordUiState, viewModel: CrosswordViewModel) 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.weight(1f))
+        TextButton(onClick = { viewModel.resetAnsicht() }) {
+            Text("Übersicht", style = MaterialTheme.typography.labelSmall)
+        }
         IconButton(onClick = { viewModel.openSettings() }, modifier = Modifier.size(32.dp)) {
             Icon(
                 Icons.Filled.Settings,
@@ -467,16 +473,47 @@ private fun Raster(
 
         val gesten = Modifier
             .pointerInput(rasterPx) {
-                // Zwei Finger zoomen, ein Finger verschiebt das Raster.
-                detectTransformGestures(panZoomLock = false) { _, pan, zoom, _ ->
-                    val neu = (massstab.value * zoom).coerceIn(1f, 4f)
-                    val grenze = (neu - 1f) * rasterPx / 2f
-                    animationsScope.launch {
-                        massstab.snapTo(neu)
-                        versatzX.snapTo((versatzX.value + pan.x * neu).coerceIn(-grenze, grenze))
-                        versatzY.snapTo((versatzY.value + pan.y * neu).coerceIn(-grenze, grenze))
-                    }
-                    gezoomt = neu > 1.01f
+                // Zwei Finger zoomen immer; mit einem Finger wird nur bei
+                // Vergrößerung verschoben. In der Gesamtansicht bleibt das
+                // Wischen dem Scrollen der Seite überlassen, damit Tastatur
+                // und Frageliste den Rest nicht unerreichbar machen.
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    var letzteDistanz = 0f
+                    do {
+                        val ereignis = awaitPointerEvent()
+                        val gedrueckt = ereignis.changes.filter { it.pressed }
+                        if (gedrueckt.isEmpty()) break
+                        if (gedrueckt.size >= 2) {
+                            val distanz = (gedrueckt[0].position - gedrueckt[1].position).getDistance()
+                            if (letzteDistanz > 0f) {
+                                val faktor = distanz / letzteDistanz
+                                val neu = (massstab.value * faktor).coerceIn(1f, 4f)
+                                val grenze = (neu - 1f) * rasterPx / 2f
+                                animationsScope.launch {
+                                    massstab.snapTo(neu)
+                                    versatzX.snapTo(versatzX.value.coerceIn(-grenze, grenze))
+                                    versatzY.snapTo(versatzY.value.coerceIn(-grenze, grenze))
+                                }
+                                gezoomt = neu > 1.01f
+                            }
+                            letzteDistanz = distanz
+                            ereignis.changes.forEach { if (it.positionChanged()) it.consume() }
+                        } else if (gezoomt) {
+                            val aenderung = gedrueckt[0].positionChange()
+                            val neu = massstab.value
+                            val grenze = (neu - 1f) * rasterPx / 2f
+                            animationsScope.launch {
+                                versatzX.snapTo(
+                                    (versatzX.value + aenderung.x * neu).coerceIn(-grenze, grenze),
+                                )
+                                versatzY.snapTo(
+                                    (versatzY.value + aenderung.y * neu).coerceIn(-grenze, grenze),
+                                )
+                            }
+                            ereignis.changes.forEach { if (it.positionChanged()) it.consume() }
+                        }
+                    } while (true)
                 }
             }
             .pointerInput(rasterPx, state.direction, puzzle, hinweisZellen) {

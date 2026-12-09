@@ -31,8 +31,8 @@ class CrosswordGeneratorTest {
     @Test
     fun `words json enthaelt 200 saubere deutsche Eintraege`() {
         val eintraege = ladeWortpool()
-        assertEquals(200, eintraege.size)
-        assertEquals(200, eintraege.map { it.word }.toSet().size)
+        assertEquals(2000, eintraege.size)
+        assertEquals(2000, eintraege.map { it.word }.toSet().size)
         for (eintrag in eintraege) {
             assertTrue("${eintrag.word} muss aus A-Z bestehen", eintrag.word.all { it in 'A'..'Z' })
             assertTrue("${eintrag.word} muss 3 bis 9 Buchstaben haben", eintrag.word.length in 3..9)

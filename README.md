@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.6-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.6-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.7-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.7-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.6-release.apk
+adb install apk/Kreuzwortraetsel-1.7-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -28,7 +28,8 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 ## Funktionen
 
 - Dynamisch erzeugte Kreuzworträtsel von 10x10 bis **32x32** aus `words.json` mit
-  200 deutschen Wörtern (Länge 3–9, normalisierte Umlaute/ß: `AE`, `OE`, `UE`, `SS`).
+  2000 deutschen Wörtern (Länge 3–9, normalisierte Umlaute/ß: `AE`, `OE`, `UE`, `SS`).
+  Für jedes Rätsel wird eine zufällige Teilmenge von 600 Wörtern verwendet.
   Der Generator läuft auf `Dispatchers.Default` mit Zeit- und Wiederholungsgrenzen und
   beachtet echte Kreuzungen, Freizellen vor/nach jedem Wort sowie das Verbot
   paralleler Nachbarwörter ohne Kreuzung.
@@ -117,7 +118,7 @@ Ein neues Update veröffentlichen:
 ```
 
 Voraussetzungen: JDK 17+, Android SDK 36 (Pfad in `local.properties`) und Gradle
-8.11.1 (Wrapper liegt bei). Die Unit-Tests prüfen alle 200 Worteinträge, 15
+8.11.1 (Wrapper liegt bei). Die Unit-Tests prüfen alle 2000 Worteinträge, 15
 aufeinanderfolgende Rätsel auf sämtliche Layoutregeln und `update.json`.
 
 Die APK liegt nach dem Bauen unter `app/build/outputs/apk/release/`; die im

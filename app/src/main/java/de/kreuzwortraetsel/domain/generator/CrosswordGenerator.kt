@@ -57,39 +57,41 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
     private fun buildGrid(entries: List<WordEntry>, size: Int, deadline: Long): Grid {
         val grid = buildInitialGrid(entries, size)
         val subset = entries.shuffled(random).take(minOf(SUBSET_SIZE, entries.size))
+        // Vorsortierung nach Buchstaben: so wird gezielt ein Wort gesucht, das
+        // an der gewählten Kreuzung wirklich passen kann.
+        val nachBuchstabe = HashMap<Char, MutableList<WordEntry>>()
+        for (eintrag in subset) {
+            for (buchstabe in eintrag.word.toSet()) {
+                nachBuchstabe.getOrPut(buchstabe) { mutableListOf() }.add(eintrag)
+            }
+        }
         val target = targetWordCount(size)
         var steps = 0
         while (grid.placements.size < target && steps < MAX_STEPS && System.nanoTime() < deadline) {
             steps++
-            val entry = subset[random.nextInt(subset.size)]
-            if (entry.word in grid.usedWords) continue
-            val anchors = grid.placements.shuffled(random)
-            var placed = false
-            anchorLoop@ for (anchor in anchors) {
-                val direction = opposite(anchor.direction)
-                val word = entry.word
-                for (anchorIndex in anchor.entry.word.indices.shuffled(random)) {
-                    val letter = anchor.entry.word[anchorIndex]
-                    val candidates = word.indices.filter { word[it] == letter }.shuffled(random)
-                    for (wordIndex in candidates) {
-                        val row: Int
-                        val col: Int
-                        if (direction == Direction.DOWN) {
-                            col = anchor.col + anchorIndex
-                            row = anchor.row - wordIndex
-                        } else {
-                            row = anchor.row + anchorIndex
-                            col = anchor.col - wordIndex
-                        }
-                        if (grid.canPlace(word, row, col, direction, true) > 0) {
-                            grid.place(entry, row, col, direction)
-                            placed = true
-                            break@anchorLoop
-                        }
-                    }
+            val anchor = grid.placements.random(random)
+            val direction = opposite(anchor.direction)
+            val anchorIndex = anchor.entry.word.indices.random(random)
+            val letter = anchor.entry.word[anchorIndex]
+            val moegliche = nachBuchstabe[letter] ?: continue
+            val entry = moegliche.random(random)
+            val word = entry.word
+            if (word in grid.usedWords) continue
+            for (wordIndex in word.indices.filter { word[it] == letter }.shuffled(random)) {
+                val row: Int
+                val col: Int
+                if (direction == Direction.DOWN) {
+                    col = anchor.col + anchorIndex
+                    row = anchor.row - wordIndex
+                } else {
+                    row = anchor.row + anchorIndex
+                    col = anchor.col - wordIndex
+                }
+                if (grid.canPlace(word, row, col, direction, true) > 0) {
+                    grid.place(entry, row, col, direction)
+                    break
                 }
             }
-            if (!placed) continue
         }
         return grid
     }
@@ -251,7 +253,7 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
 
     /** Große Raster brauchen deutlich mehr Wörter, sonst wirken sie fast nur blockiert. */
     private fun targetWordCount(size: Int): Int =
-        maxOf(10, (size * size) / 9).coerceAtMost(MAX_PLACEMENTS)
+        maxOf(10, (size * size) / 7).coerceAtMost(MAX_PLACEMENTS)
 
     /** Internes Arbeitsraster: Buchstaben und Richtungszugehörigkeit pro Zelle. */
     private class Grid(val size: Int) {
@@ -334,12 +336,12 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
     private companion object {
         const val MIN_WORD_LENGTH = 3
         const val MAX_WORD_LENGTH = 9
-        const val SUBSET_SIZE = 200
-        const val MAX_PLACEMENTS = 120
+        const val SUBSET_SIZE = 600
+        const val MAX_PLACEMENTS = 200
         const val MAX_ATTEMPTS = 6
-        const val MAX_STEPS = 12000
-        const val ATTEMPT_MS = 190L
-        const val DEFAULT_MAX_DURATION_MS = 1200L
+        const val MAX_STEPS = 20000
+        const val ATTEMPT_MS = 250L
+        const val DEFAULT_MAX_DURATION_MS = 1800L
         const val MAX_CROSSINGS = 3
         val erlaubteGroessen = listOf(10, 12, 14, 16, 20, 24, 28, 32)
     }
