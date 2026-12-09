@@ -5,6 +5,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+base {
+    archivesName.set("Kreuzwortraetsel")
+}
+
 android {
     namespace = "de.kreuzwortraetsel"
     compileSdk = 36

@@ -1,0 +1,6 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0",
+  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel.apk",
+  "changes": "Erste Version mit dynamischen Rätseln und In-App-Updateprüfung."
+}

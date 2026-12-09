@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -24,6 +25,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -55,6 +57,22 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
         topBar = {
             TopAppBar(
                 title = { Text("Kreuzworträtsel", fontWeight = FontWeight.Bold) },
+                actions = {
+                    if (state.isCheckingUpdate) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                        Spacer(Modifier.width(12.dp))
+                    }
+                    IconButton(
+                        onClick = { viewModel.checkForUpdates() },
+                        enabled = !state.isCheckingUpdate && !state.isDownloadingUpdate,
+                    ) {
+                        Icon(Icons.Filled.SystemUpdate, contentDescription = "Nach Updates suchen")
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -105,6 +123,22 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                 }
             }
 
+            state.updateMessage?.let { meldung ->
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    ),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(start = 12.dp, top = 4.dp, end = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(meldung, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { viewModel.clearUpdateMessage() }) { Text("Schließen") }
+                    }
+                }
+            }
+
             Text(
                 text = "Gespeicherte Rätsel",
                 style = MaterialTheme.typography.headlineSmall,
@@ -128,6 +162,46 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     )
                 }
             }
+        }
+    }
+
+    if (state.isDownloadingUpdate) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Update wird heruntergeladen") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Die neue Version wird geladen: ${state.updateProgress} %")
+                    LinearProgressIndicator(
+                        progress = { state.updateProgress / 100f },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text("Nach dem Download öffnet sich der Installationsdialog.")
+                }
+            },
+            confirmButton = {},
+        )
+    } else {
+        state.updateInfo?.let { info ->
+            AlertDialog(
+                onDismissRequest = { viewModel.dismissUpdate() },
+                title = { Text("Update verfügbar") },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Version ${info.versionName} ist verfügbar.", fontWeight = FontWeight.Bold)
+                        if (info.changes.isNotBlank()) Text(info.changes)
+                        Text("Die APK wird heruntergeladen und anschließend von Android installiert.")
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { viewModel.startUpdate() }) {
+                        Text("Herunterladen & installieren")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { viewModel.dismissUpdate() }) { Text("Später") }
+                },
+            )
         }
     }
 

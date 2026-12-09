@@ -4,11 +4,13 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.kreuzwortraetsel.data.repository.PuzzleRepository
+import de.kreuzwortraetsel.data.update.UpdateRepository
 import de.kreuzwortraetsel.domain.generator.CrosswordGenerator
 import de.kreuzwortraetsel.domain.model.ClueItem
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Direction
+import de.kreuzwortraetsel.domain.model.UpdateInfo
 import de.kreuzwortraetsel.domain.model.WordEntry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -35,6 +37,11 @@ data class CrosswordUiState(
     val activeNumber: Int? = null,
     val clueTab: Direction = Direction.ACROSS,
     val showCompletionDialog: Boolean = false,
+    val updateInfo: UpdateInfo? = null,
+    val updateMessage: String? = null,
+    val isCheckingUpdate: Boolean = false,
+    val isDownloadingUpdate: Boolean = false,
+    val updateProgress: Int = 0,
 ) {
     enum class Screen { HOME, GAME }
 }
@@ -42,6 +49,7 @@ data class CrosswordUiState(
 class CrosswordViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = PuzzleRepository(application)
+    private val updateRepository = UpdateRepository(application)
     private val generator = CrosswordGenerator()
     private val poolJson = Json { ignoreUnknownKeys = true }
     private val wordPool: List<WordEntry> by lazy { loadWordPool() }
@@ -54,6 +62,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     init {
         refreshSavedPuzzles()
+        checkForUpdates(still = true)
         viewModelScope.launch(Dispatchers.IO) {
             for (puzzle in saveChannel) {
                 _state.update { it.copy(isSaving = true) }
@@ -136,6 +145,66 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun dismissCompletionDialog() {
         _state.update { it.copy(showCompletionDialog = false) }
+    }
+
+    /** Automatische Prüfung beim Start (`still`) oder manuelle Prüfung über das Menü. */
+    fun checkForUpdates(still: Boolean = false) {
+        if (_state.value.isCheckingUpdate || _state.value.isDownloadingUpdate) return
+        viewModelScope.launch {
+            _state.update { it.copy(isCheckingUpdate = true, updateMessage = null) }
+            val ergebnis = runCatching { updateRepository.checkForUpdate() }
+            _state.update {
+                val neu = ergebnis.getOrNull()
+                it.copy(
+                    isCheckingUpdate = false,
+                    updateInfo = neu ?: it.updateInfo,
+                    updateMessage = when {
+                        ergebnis.isFailure && !still -> "Updateprüfung fehlgeschlagen. Prüfe deine Internetverbindung."
+                        neu == null && !still -> "Du nutzt bereits die aktuelle Version."
+                        neu != null -> "Update ${neu.versionName} ist verfügbar."
+                        else -> null
+                    },
+                )
+            }
+        }
+    }
+
+    fun startUpdate() {
+        val info = _state.value.updateInfo ?: return
+        if (_state.value.isDownloadingUpdate) return
+        viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    isDownloadingUpdate = true,
+                    updateProgress = 0,
+                    updateInfo = null,
+                    updateMessage = null,
+                )
+            }
+            val datei = updateRepository.downloadApk(info) { fortschritt ->
+                _state.update { it.copy(updateProgress = fortschritt) }
+            }
+            val gestartet = datei?.let { updateRepository.installApk(it) } == true
+            _state.update {
+                it.copy(
+                    isDownloadingUpdate = false,
+                    updateInfo = if (gestartet) null else info,
+                    updateMessage = when {
+                        gestartet -> "Installation wird gestartet. Bitte bestätige den Dialog."
+                        datei == null -> "Download fehlgeschlagen. Bitte später erneut versuchen."
+                        else -> "Installation konnte nicht gestartet werden."
+                    },
+                )
+            }
+        }
+    }
+
+    fun dismissUpdate() {
+        _state.update { it.copy(updateInfo = null, updateMessage = null) }
+    }
+
+    fun clearUpdateMessage() {
+        _state.update { it.copy(updateMessage = null) }
     }
 
     private fun enterPuzzle(puzzle: CrosswordPuzzle) {

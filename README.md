@@ -5,14 +5,14 @@ Alle Texte, Menüs, Dialoge und Rätselfragen sind auf Deutsch.
 
 ## Download
 
-**[APK herunterladen (app-debug.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/app-debug.apk)**
+**[APK herunterladen (Kreuzwortraetsel.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/app-debug.apk
+adb install apk/Kreuzwortraetsel.apk
 ```
 
 Es handelt sich um die Debug-Variante (signiert mit dem Debug-Schlüssel, Mindest-SDK 26 / Android 8.0).
@@ -37,6 +37,27 @@ Eine aktuelle APK lässt sich jederzeit mit `./gradlew assembleDebug` erzeugen.
   mit Vor/Zurück, Reitern `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"`,
   eingebauter deutscher QWERTZ-Tastatur und Dialog `"Glückwunsch! Rätsel gelöst!"`.
 
+## Automatische Updates
+
+Beim Start prüft die App im Hintergrund die Datei [`update.json`](update.json) auf
+`https://raw.githubusercontent.com/trstnjmn/Crossword-Puzzle/main/update.json` und
+vergleicht `versionCode` mit der installierten Version. Ist eine neuere Version
+vorhanden, erscheint der Dialog **„Update verfügbar"** mit **„Herunterladen &
+installieren"**. Die APK wird heruntergeladen (Fortschrittsanzeige) und anschließend
+der Android-Installationsdialog geöffnet – eine stille Installation ist auf Android
+nicht erlaubt. Über das Update-Symbol in der Titelleiste kann jederzeit manuell
+**„Nach Updates suchen"** ausgelöst werden.
+
+Ein neues Update veröffentlichen:
+
+1. `versionCode`/`versionName` in `app/build.gradle.kts` erhöhen.
+2. `./gradlew assembleDebug` ausführen und `app/build/outputs/apk/debug/Kreuzwortraetsel-debug.apk`
+   nach `apk/Kreuzwortraetsel.apk` kopieren.
+3. In `update.json` denselben `versionCode`/`versionName` eintragen, `apkUrl`
+   (standardmäßig der Download-Link oben) und `changes` (deutsche Änderungsliste) prüfen.
+4. Committen und auf `main` pushen – alle installierten Apps finden das Update
+   beim nächsten Start automatisch.
+
 ## Bauen und testen
 
 ```bash
@@ -49,4 +70,4 @@ Voraussetzungen: JDK 17+, Android SDK 36 (Pfad in `local.properties`) und Gradle
 aufeinanderfolgende Rätsel auf sämtliche Layoutregeln.
 
 Die APK liegt nach dem Bauen unter `app/build/outputs/apk/debug/app-debug.apk`; die im
-Download-Link verlinkte Kopie unter `apk/app-debug.apk` wird bei Bedarf von dort erneuert.
+Download-Link verlinkte Kopie unter `apk/Kreuzwortraetsel.apk` wird bei Bedarf von dort erneuert.
