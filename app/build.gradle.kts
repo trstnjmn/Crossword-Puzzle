@@ -5,8 +5,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+val appVersion = "1.2"
+
 base {
-    archivesName.set("Kreuzwortraetsel")
+    archivesName.set("Kreuzwortraetsel-$appVersion")
 }
 
 android {
@@ -17,13 +19,15 @@ android {
         applicationId = "de.kreuzwortraetsel"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = appVersion
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Zum Sideloading wird der Debug-Schlüssel verwendet.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

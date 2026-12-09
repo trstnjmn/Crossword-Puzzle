@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,19 +26,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Backspace
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,20 +47,27 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,53 +82,23 @@ private val Blockfarbe = Color(0xFF1B1B1B)
 private val Hinweisfarbe = Color(0xFFE65100)
 private val Tastaturzeilen = listOf("QWERTZUIOP", "ASDFGHJKL", "YXCVBNM")
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     val puzzle = state.puzzle
+    val tastaturSteuerung = LocalSoftwareKeyboardController.current
+    LaunchedEffect(state.systemTastatur) {
+        if (!state.systemTastatur) tastaturSteuerung?.hide()
+    }
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Kreuzworträtsel", fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = { viewModel.goHome() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück")
-                    }
-                },
-                actions = {
-                    Text("Hinweise: ${puzzle?.hintsUsed ?: 0}", style = MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.width(12.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            Icons.Filled.Check,
-                            contentDescription = "Speicherstatus",
-                            modifier = Modifier.size(16.dp),
-                            tint = if (state.isSaving) {
-                                MaterialTheme.colorScheme.outline
-                            } else {
-                                MaterialTheme.colorScheme.primary
-                            },
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            text = if (state.isSaving) "Speichert …" else "Gespeichert",
-                            style = MaterialTheme.typography.labelSmall,
-                        )
-                    }
-                    Spacer(Modifier.width(8.dp))
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-            )
+        bottomBar = {
+            if (!state.systemTastatur) Tastatur(viewModel = viewModel)
         },
-        bottomBar = { Tastatur(viewModel = viewModel) },
     ) { innereAbstaende ->
         Box(
             modifier = Modifier
                 .padding(innereAbstaende)
                 .fillMaxSize()
+                .imePadding()
                 .onPreviewKeyEvent { ereignis ->
                     if (ereignis.type != KeyEventType.KeyUp) return@onPreviewKeyEvent false
                     val code = ereignis.key.keyCode.toInt()
@@ -137,6 +115,7 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     }
                 },
         ) {
+            if (state.systemTastatur) SystemtastaturEingabe(viewModel = viewModel)
             if (puzzle == null) {
                 Text("Rätsel wird geladen …", modifier = Modifier.align(Alignment.Center))
             } else {
@@ -147,6 +126,7 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                         .padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    Statuszeile(state = state, viewModel = viewModel)
                     AktiveFrage(state = state, puzzle = puzzle, viewModel = viewModel)
                     Raster(state = state, puzzle = puzzle, viewModel = viewModel)
                     Button(
@@ -184,6 +164,33 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     }
 }
 
+/** Schlanke Statuszeile ohne Kopfzeile: Hinweise, Speicherstatus und Tastaturwahl. */
+@Composable
+private fun Statuszeile(state: CrosswordUiState, viewModel: CrosswordViewModel) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "Hinweise: ${state.puzzle?.hintsUsed ?: 0}",
+            style = MaterialTheme.typography.labelMedium,
+        )
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text = if (state.isSaving) "Speichert …" else "Gespeichert",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.weight(1f))
+        TextButton(onClick = { viewModel.toggleTastatur() }) {
+            Text(
+                text = if (state.systemTastatur) "Tastatur: System" else "Tastatur: Eingebaut",
+                style = MaterialTheme.typography.labelSmall,
+            )
+        }
+    }
+}
+
 @Composable
 private fun AktiveFrage(
     state: CrosswordUiState,
@@ -198,37 +205,91 @@ private fun AktiveFrage(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier.padding(vertical = 4.dp, horizontal = 4.dp),
+            modifier = Modifier.padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { viewModel.previousClue() }) {
-                Icon(Icons.Filled.ChevronLeft, contentDescription = "Vorheriger Hinweis")
+            IconButton(onClick = { viewModel.previousClue() }, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    Icons.Filled.ChevronLeft,
+                    contentDescription = "Vorheriger Hinweis",
+                    modifier = Modifier.size(22.dp),
+                )
             }
             Column(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(vertical = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = "${frage?.number ?: "–"} ${state.direction.label} (${frage?.length ?: 0} Buchstaben)",
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelSmall,
                 )
                 Text(
                     text = frage?.text ?: "Kein Hinweis ausgewählt",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
                 )
-                TextButton(onClick = { viewModel.toggleDirection() }) {
-                    Text("Richtung: ${state.direction.label} (wechseln)")
-                }
             }
-            IconButton(onClick = { viewModel.nextClue() }) {
-                Icon(Icons.Filled.ChevronRight, contentDescription = "Nächster Hinweis")
+            IconButton(onClick = { viewModel.toggleDirection() }, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    Icons.Filled.SwapHoriz,
+                    contentDescription = "Richtung wechseln",
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            IconButton(onClick = { viewModel.nextClue() }, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    Icons.Filled.ChevronRight,
+                    contentDescription = "Nächster Hinweis",
+                    modifier = Modifier.size(22.dp),
+                )
             }
         }
     }
 }
+
+/** Unsichtbares Textfeld, das die Android-Standardtastatur (IME) öffnet. */
+@Composable
+private fun SystemtastaturEingabe(viewModel: CrosswordViewModel) {
+    val fokus = remember { FocusRequester() }
+    val tastaturSteuerung = LocalSoftwareKeyboardController.current
+    var feld by remember {
+        mutableStateOf(TextFieldValue(ANKER, androidx.compose.ui.text.TextRange(ANKER.length)))
+    }
+
+    LaunchedEffect(Unit) {
+        fokus.requestFocus()
+        tastaturSteuerung?.show()
+    }
+    LaunchedEffect(feld) {
+        val text = feld.text
+        if (text != ANKER) {
+            if (text.length < ANKER.length) {
+                viewModel.onBackspace()
+            } else {
+                text.removePrefix(ANKER).forEach { zeichen ->
+                    if (zeichen.isLetter()) viewModel.onLetter(zeichen)
+                }
+            }
+            feld = TextFieldValue(ANKER, androidx.compose.ui.text.TextRange(ANKER.length))
+        }
+    }
+    BasicTextField(
+        value = feld,
+        onValueChange = { feld = it },
+        modifier = Modifier
+            .size(1.dp)
+            .alpha(0f)
+            .focusRequester(fokus),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Characters,
+        ),
+        singleLine = true,
+    )
+}
+
+private const val ANKER = " "
 
 @Composable
 private fun Raster(

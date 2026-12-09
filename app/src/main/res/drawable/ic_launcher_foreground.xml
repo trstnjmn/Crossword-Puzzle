@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vordergrund des adaptiven Icons: ein kleines Kreuzwort mit KREUZ als L-Form. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ausgewählte Kreuzungszelle (K) -->
+    <path
+        android:pathData="M33.35,33.35h13.3v13.3h-13.3z"
+        android:fillColor="#E65100" />
+    <!-- Weiße Buchstabenzellen -->
+    <path
+        android:pathData="M47.35,33.35h13.3v13.3h-13.3z M61.35,33.35h13.3v13.3h-13.3z M33.35,47.35h13.3v13.3h-13.3z M33.35,61.35h13.3v13.3h-13.3z"
+        android:fillColor="#FFFFFF" />
+    <!-- Blockierte Zellen -->
+    <path
+        android:pathData="M47.35,47.35h13.3v13.3h-13.3z M61.35,47.35h13.3v13.3h-13.3z M47.35,61.35h13.3v13.3h-13.3z M61.35,61.35h13.3v13.3h-13.3z"
+        android:fillColor="#0A3273" />
+
+    <!-- K (weiß auf Orange) -->
+    <path
+        android:pathData="M36.5,36.5 V43.5 M36.5,40 L43.5,36.5 M36.5,40 L43.5,43.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="square" />
+    <!-- R, E, U, Z -->
+    <path
+        android:pathData="M50.5,36.5 V43.5 M50.5,36.5 H56.5 V40 H50.5 M54,40 L57.5,43.5"
+        android:strokeColor="#0D47A1"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="square" />
+    <path
+        android:pathData="M64.5,36.5 H71.5 M64.5,36.5 V43.5 M64.5,40 H70 M64.5,43.5 H71.5"
+        android:strokeColor="#0D47A1"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="square" />
+    <path
+        android:pathData="M36.5,50.5 V56 Q36.5,60.5 40,60.5 Q43.5,60.5 43.5,56 V50.5"
+        android:strokeColor="#0D47A1"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="square" />
+    <path
+        android:pathData="M36.5,64.5 H43.5 L36.5,71.5 H43.5"
+        android:strokeColor="#0D47A1"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="square" />
+</vector>

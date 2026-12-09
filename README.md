@@ -1,22 +1,29 @@
+<img src="logo.png" width="112" alt="Kreuzworträtsel-Logo" />
+
 # Kreuzworträtsel
 
 Eine vollständig native Android-App in Kotlin mit Jetpack Compose (Material 3).
 Alle Texte, Menüs, Dialoge und Rätselfragen sind auf Deutsch.
 
+Das Logo zeigt ein kleines Kreuzwort: **KREUZ** als L-Form mit einer orange
+markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
+
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.2-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.2-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel.apk
+adb install apk/Kreuzwortraetsel-1.2-release.apk
 ```
 
-Es handelt sich um die Debug-Variante (signiert mit dem Debug-Schlüssel, Mindest-SDK 26 / Android 8.0).
-Eine aktuelle APK lässt sich jederzeit mit `./gradlew assembleDebug` erzeugen.
+Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
+signiert, Mindest-SDK 26 / Android 8.0). Der Dateiname enthält die Version, damit
+man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
+`./gradlew assembleRelease`.
 
 ## Funktionen
 
@@ -29,18 +36,23 @@ Eine aktuelle APK lässt sich jederzeit mit `./gradlew assembleDebug` erzeugen.
   `Waagerecht` und `Senkrecht`.
 - Atomare JSON-Speicherung unter `filesDir/puzzles/` (Temporärdatei + `renameTo`),
   inklusive Eingaben, aufgedeckter Hinweise, `hintsUsed` und `isCompleted`.
-- Startbildschirm mit `"Neues Rätsel generieren"`, `"Gespeicherte Rätsel"`,
+- Startbildschirm mit Logo, `"Neues Rätsel generieren"`, `"Gespeicherte Rätsel"`,
   Fortschritt, Hinweisanzahl, Status `"Gelöst"`/`"Offen"`, `"Weiterspielen"`,
   `"Löschen"` mit Bestätigungsdialog.
-- Spielbildschirm mit quadratischem Raster: Hinweistexte stehen wie beim klassischen
-  Kreuzworträtsel direkt in der Zelle vor dem Wort, mit Pfeil `▶` (waagerecht) bzw.
-  `▼` (senkrecht); ein Tipp auf die Hinweiszelle springt zum Wort. Dazu schwarze
-  Blockzellen, Zellnummern, Markierung des aktiven Wortes, farbig abgesetzte
-  Hinweisbuchstaben, Fragenleiste mit Vor/Zurück, Reiter `"Waagerecht"`/`"Senkrecht"`,
-  `"Hinweis: Buchstabe aufdecken"`, eingebaute deutsche QWERTZ-Tastatur (mit Abstand
-  zur Android-Navigationsleiste) und Dialog `"Glückwunsch! Rätsel gelöst!"`.
+- Spielbildschirm ohne Kopfzeile (Zurück über die Android-Navigation): Hinweistexte
+  stehen wie beim klassischen Kreuzworträtsel direkt in der Zelle vor dem Wort, mit
+  Pfeil `▶` (waagerecht) bzw. `▼` (senkrecht); ein Tipp auf die Hinweiszelle springt
+  zum Wort. Dazu schwarze Blockzellen, Zellnummern, Markierung des aktiven Wortes,
+  farbig abgesetzte Hinweisbuchstaben, kompakte Fragenleiste mit Vor/Zurück und
+  Richtungswechsel, Reiter `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"`
+  und Dialog `"Glückwunsch! Rätsel gelöst!"`.
+- Tastatur wählbar über `"Tastatur: Eingebaut"` / `"Tastatur: System"`: eingebaute
+  deutsche QWERTZ-Tastatur (mit Abstand zur Android-Navigationsleiste) oder die
+  normale Android-Tastatur. Die Wahl wird gespeichert.
 - Ist ein Wort vollständig, aber falsch ausgefüllt, wird es kurz rot und wackelt;
-  anschließend werden nur die falschen Buchstaben entfernt.
+  anschließend werden nur die falschen Buchstaben entfernt. Nach einem aufgedeckten
+  Hinweis rückt die Auswahl automatisch zur nächsten freien Zelle weiter.
+- Automatische In-App-Updates über `update.json`.
 
 ## Automatische Updates
 
@@ -55,24 +67,26 @@ nicht erlaubt. Über das Update-Symbol in der Titelleiste kann jederzeit manuell
 
 Ein neues Update veröffentlichen:
 
-1. `versionCode`/`versionName` in `app/build.gradle.kts` erhöhen.
-2. `./gradlew assembleDebug` ausführen und `app/build/outputs/apk/debug/Kreuzwortraetsel-debug.apk`
-   nach `apk/Kreuzwortraetsel.apk` kopieren.
+1. `appVersion`, `versionCode` in `app/build.gradle.kts` erhöhen.
+2. `./gradlew assembleRelease` ausführen und
+   `app/build/outputs/apk/release/Kreuzwortraetsel-<Version>-release.apk`
+   nach `apk/` kopieren; die alte APK dort entfernen.
 3. In `update.json` denselben `versionCode`/`versionName` eintragen, `apkUrl`
-   (standardmäßig der Download-Link oben) und `changes` (deutsche Änderungsliste) prüfen.
-4. Committen und auf `main` pushen – alle installierten Apps finden das Update
+   (der Download-Link oben, mit neuer Version) und `changes` (deutsche Änderungsliste) anpassen.
+4. Den Download-Link und den `adb install`-Befehl in dieser README aktualisieren,
+   dann committen und auf `main` pushen – alle installierten Apps finden das Update
    beim nächsten Start automatisch.
 
 ## Bauen und testen
 
 ```bash
 ./gradlew testDebugUnitTest
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
 Voraussetzungen: JDK 17+, Android SDK 36 (Pfad in `local.properties`) und Gradle
-8.11.1 (Wrapper liegt bei). Der Unit-Test prüft alle 200 Worteinträge sowie 15
-aufeinanderfolgende Rätsel auf sämtliche Layoutregeln.
+8.11.1 (Wrapper liegt bei). Die Unit-Tests prüfen alle 200 Worteinträge, 15
+aufeinanderfolgende Rätsel auf sämtliche Layoutregeln und `update.json`.
 
-Die APK liegt nach dem Bauen unter `app/build/outputs/apk/debug/app-debug.apk`; die im
-Download-Link verlinkte Kopie unter `apk/Kreuzwortraetsel.apk` wird bei Bedarf von dort erneuert.
+Die APK liegt nach dem Bauen unter `app/build/outputs/apk/release/`; die im
+Download-Link verlinkte Kopie unter `apk/` wird bei Bedarf von dort erneuert.

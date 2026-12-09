@@ -1,5 +1,6 @@
 package de.kreuzwortraetsel.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,8 +41,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import de.kreuzwortraetsel.R
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import java.time.Instant
 import java.time.ZoneId
@@ -56,7 +60,19 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Kreuzworträtsel", fontWeight = FontWeight.Bold) },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(R.drawable.logo),
+                            contentDescription = "Logo",
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(RoundedCornerShape(8.dp)),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text("Kreuzworträtsel", fontWeight = FontWeight.Bold)
+                    }
+                },
                 actions = {
                     if (state.isCheckingUpdate) {
                         CircularProgressIndicator(

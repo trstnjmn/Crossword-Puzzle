@@ -1,6 +1,7 @@
 package de.kreuzwortraetsel.ui
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.kreuzwortraetsel.data.repository.PuzzleRepository
@@ -43,6 +44,7 @@ data class CrosswordUiState(
     val isDownloadingUpdate: Boolean = false,
     val updateProgress: Int = 0,
     val falschesWort: FalschesWortEreignis? = null,
+    val systemTastatur: Boolean = false,
 ) {
     enum class Screen { HOME, GAME }
 }
@@ -63,7 +65,10 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     private val poolJson = Json { ignoreUnknownKeys = true }
     private val wordPool: List<WordEntry> by lazy { loadWordPool() }
 
-    private val _state = MutableStateFlow(CrosswordUiState())
+    private val einstellungen = application.getSharedPreferences("einstellungen", Context.MODE_PRIVATE)
+    private val _state = MutableStateFlow(
+        CrosswordUiState(systemTastatur = einstellungen.getBoolean(TASTATUR_SCHLUESSEL, false)),
+    )
     val state: StateFlow<CrosswordUiState> = _state.asStateFlow()
 
     /** Serieller Speicherauftrag: verhindert, dass sich Schreibvorgänge überholen. */
@@ -217,6 +222,13 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update { it.copy(updateMessage = null) }
     }
 
+    /** Wechselt zwischen eingebauter Tastatur und der Android-Standardtastatur. */
+    fun toggleTastatur() {
+        val neu = !_state.value.systemTastatur
+        einstellungen.edit().putBoolean(TASTATUR_SCHLUESSEL, neu).apply()
+        _state.update { it.copy(systemTastatur = neu) }
+    }
+
     private fun enterPuzzle(puzzle: CrosswordPuzzle) {
         val first = puzzle.cluesFor(Direction.ACROSS).firstOrNull() ?: puzzle.clues.firstOrNull()
         _state.update {
@@ -315,7 +327,21 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         if (index < 0) return
         val cell = puzzle.cell(current.selectedRow, current.selectedCol) ?: return
         if (cell.isHintRevealed) {
-            advanceInWord(positions, index)
+            // Aufgedeckte Buchstaben bleiben gesperrt: die Eingabe wandert in die
+            // nächste freie Zelle des aktiven Wortes, statt verloren zu gehen.
+            val naechste = ((index + 1)..positions.lastIndex).firstOrNull { i ->
+                val zelle = puzzle.cell(positions[i].first, positions[i].second)
+                zelle != null && !zelle.isHintRevealed
+            } ?: positions.indices.firstOrNull { i ->
+                val zelle = puzzle.cell(positions[i].first, positions[i].second)
+                zelle != null && !zelle.isHintRevealed
+            }
+            if (naechste != null) {
+                val (row, col) = positions[naechste]
+                commit(puzzle.withCell(row, col) { it.copy(userChar = ch) }, positions, naechste + 1)
+            } else {
+                advanceInWord(positions, index)
+            }
             return
         }
         val updated = puzzle.withCell(current.selectedRow, current.selectedCol) {
@@ -524,5 +550,6 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     private companion object {
         const val WORDS_FILE = "words.json"
+        const val TASTATUR_SCHLUESSEL = "system_tastatur"
     }
 }

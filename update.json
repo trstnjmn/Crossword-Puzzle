@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel.apk",
-  "changes": "Hinweistexte mit Pfeilen direkt im Raster, Tastatur über der Navigationsleiste und rote Wackel-Anzeige mit Löschen falscher Buchstaben."
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.2-release.apk",
+  "changes": "Kreuzwort-Logo, keine Kopfzeile mehr, kompakte Fragenleiste, wählbare Android-Standardtastatur und korrigierter Sprung nach Hinweisen."
 }
