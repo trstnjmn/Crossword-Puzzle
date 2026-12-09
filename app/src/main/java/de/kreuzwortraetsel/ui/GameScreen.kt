@@ -178,18 +178,13 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Raster(state = state, puzzle = puzzle, viewModel = viewModel)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Button(
-                                onClick = { viewModel.revealLetterHint() },
-                                modifier = Modifier.weight(1f),
-                            ) {
-                                Icon(Icons.Filled.Lightbulb, contentDescription = null)
-                                Spacer(Modifier.width(8.dp))
-                                Text("Hinweis: Buchstabe aufdecken")
-                            }
-                            TextButton(onClick = { viewModel.resetAnsicht() }) {
-                                Text("Ganzes Raster", style = MaterialTheme.typography.labelSmall)
-                            }
+                        Button(
+                            onClick = { viewModel.revealLetterHint() },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(Icons.Filled.Lightbulb, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Hinweis: Buchstabe aufdecken")
                         }
                         if (state.fragelisteAnzeigen) {
                             Fragenlisten(state = state, puzzle = puzzle, viewModel = viewModel)
