@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.8-release.apk",
-  "changes": "Lesbarer automatischer Zoom für große Raster und umschaltbares helles, dunkles oder systemweites Design."
+  "versionCode": 10,
+  "versionName": "1.9",
+  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.9-release.apk",
+  "changes": "Dünnerer blauer Rahmen um ausgewählte Zelle und aktiven Hinweis."
 }

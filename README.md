@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.8-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.8-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.9-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.9-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.8-release.apk
+adb install apk/Kreuzwortraetsel-1.9-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel

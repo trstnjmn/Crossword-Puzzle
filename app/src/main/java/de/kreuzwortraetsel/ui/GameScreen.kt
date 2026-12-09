@@ -620,9 +620,9 @@ private fun RowScope.Zelle(
         else -> Eingabefarbe
     }
     val rahmen = when {
-        istFalsch -> Modifier.border(2.dp, Color(0xFFB71C1C))
-        aktiverHinweis -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary)
-        ausgewaehlt && !zelle.isBlocked -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary)
+        istFalsch -> Modifier.border(1.dp, Color(0xFFB71C1C))
+        aktiverHinweis -> Modifier.border(1.dp, MaterialTheme.colorScheme.primary)
+        ausgewaehlt && !zelle.isBlocked -> Modifier.border(1.dp, MaterialTheme.colorScheme.primary)
         else -> Modifier
     }
     Box(
