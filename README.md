@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.5-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.5-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.6-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.6-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.5-release.apk
+adb install apk/Kreuzwortraetsel-1.6-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -58,9 +58,11 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 - **Zoomen und Wischen** im Raster: mit zwei Fingern zoomen, mit einem Finger
   verschieben. Ist vergrößert, läuft das Bild beim Tippen/Eingeben so mit, dass der
   aktuelle Buchstabe in der Mitte steht. Wird ein Wort bestätigt, zoomt die Ansicht
-  so weit heraus, dass das ganze Wort sichtbar ist.
+  so weit heraus, dass das ganze Wort sichtbar ist; mit `"Ganzes Raster"` geht es
+  zurück zur Gesamtansicht. Große Raster werden mit vielen Wörtern gefüllt, damit sie
+  nicht überwiegend aus Blockzellen bestehen.
 - Klare Farbcodierung, damit Wortgrenzen sofort erkennbar sind: helle Zellen =
-  beschreibbar, gelb = Hinweistext, dunkelblau = nicht beschreibbar, grün =
+  beschreibbar, gelb = Hinweistext, blau = nicht beschreibbar, grün =
   aktives Wort, blau = ausgewählte Zelle, orange = aufgedeckter Hinweisbuchstabe,
   rot = falsches Wort. Eine Legende gibt es in den Einstellungen.
 - Wortbestätigung mit der **Enter-Taste** (Hardware-Tastatur, Android-Tastatur über

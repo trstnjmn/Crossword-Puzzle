@@ -172,13 +172,18 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Raster(state = state, puzzle = puzzle, viewModel = viewModel)
-                        Button(
-                            onClick = { viewModel.revealLetterHint() },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Icon(Icons.Filled.Lightbulb, contentDescription = null)
-                            Spacer(Modifier.width(8.dp))
-                            Text("Hinweis: Buchstabe aufdecken")
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Button(
+                                onClick = { viewModel.revealLetterHint() },
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Icon(Icons.Filled.Lightbulb, contentDescription = null)
+                                Spacer(Modifier.width(8.dp))
+                                Text("Hinweis: Buchstabe aufdecken")
+                            }
+                            TextButton(onClick = { viewModel.resetAnsicht() }) {
+                                Text("Ganzes Raster", style = MaterialTheme.typography.labelSmall)
+                            }
                         }
                         if (state.fragelisteAnzeigen) {
                             Fragenlisten(state = state, puzzle = puzzle, viewModel = viewModel)
@@ -385,7 +390,7 @@ private fun Raster(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .background(MaterialTheme.colorScheme.outline)
+            .background(Gitterfarbe)
             .clipToBounds(),
     ) {
         val rasterPx = with(LocalDensity.current) { maxWidth.toPx() }
@@ -393,9 +398,9 @@ private fun Raster(
         // Alle Schriftgrößen richten sich nach der tatsächlichen Kachelgröße:
         // auf kleinen Displays und bei großen Rastern bleibt alles lesbar.
         val zellenDpWert = maxWidth.value / puzzle.size
-        val schriftHinweis = (zellenDpWert * 0.19f).sp
-        val zeilenHoehe = schriftHinweis * 1.12f
-        val schriftPfeil = (zellenDpWert * 0.25f).sp
+        val schriftHinweis = (zellenDpWert * 0.22f).sp
+        val zeilenHoehe = schriftHinweis * 1.08f
+        val schriftPfeil = (zellenDpWert * 0.28f).sp
         val schriftBuchstabe = (zellenDpWert * 0.58f).sp
         val schriftNummer = (zellenDpWert * 0.25f).sp
 
@@ -422,6 +427,16 @@ private fun Raster(
         }
 
         // Bestätigungsanimation und Herauszoomen, bis das ganze Wort sichtbar ist.
+        LaunchedEffect(state.ansichtZuruecksetzen) {
+            if (state.ansichtZuruecksetzen == 0L) return@LaunchedEffect
+            coroutineScope {
+                launch { massstab.animateTo(1f, tween(300)) }
+                launch { versatzX.animateTo(0f, tween(300)) }
+                launch { versatzY.animateTo(0f, tween(300)) }
+            }
+            gezoomt = false
+        }
+
         LaunchedEffect(bestaetigung?.id) {
             val ereignis = bestaetigung ?: return@LaunchedEffect
             launch {
@@ -564,7 +579,7 @@ private fun RowScope.Zelle(
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()
-            .padding(1.dp)
+            .padding(0.5.dp)
             .graphicsLayer { translationX = if (istFalsch) wackelVersatz() else 0f }
             .background(hintergrund)
             .then(rahmen),
@@ -582,7 +597,7 @@ private fun RowScope.Zelle(
                         text = hinweis.text,
                         fontSize = schriftHinweis,
                         lineHeight = zeilenHoehe,
-                        maxLines = 4,
+                        maxLines = 5,
                         overflow = TextOverflow.Ellipsis,
                         color = Zellentextfarbe,
                         fontWeight = FontWeight.Normal,

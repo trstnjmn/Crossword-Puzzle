@@ -202,7 +202,7 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             Abschnitt("Farben im Raster") {
                 FarbLegende(Eingabefarbe, "Hell: hier darfst du Buchstaben eingeben")
                 FarbLegende(Hinweiszellenfarbe, "Gelb: Hinweistext mit Pfeil")
-                FarbLegende(Blockfarbe, "Dunkelblau: Zelle wird nicht beschrieben")
+                FarbLegende(Blockfarbe, "Blau: Zelle wird nicht beschrieben")
                 FarbLegende(Aktivfarbe, "Grün: aktives Wort")
                 FarbLegende(Auswahlfarbe, "Blau: ausgewählte Zelle")
                 FarbLegende(Fehlerfarbe, "Rot: falsches Wort")

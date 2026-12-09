@@ -3,7 +3,8 @@ package de.kreuzwortraetsel.ui
 import androidx.compose.ui.graphics.Color
 
 /** Einheitliche Farbcodierung des Rasters (auch für die Legende in den Einstellungen). */
-internal val Blockfarbe = Color(0xFF33465B)
+internal val Blockfarbe = Color(0xFF546E7A)
+internal val Gitterfarbe = Color(0xFF263238)
 internal val Eingabefarbe = Color(0xFFFAFAFA)
 internal val Hinweiszellenfarbe = Color(0xFFFFDFA0)
 internal val Zellentextfarbe = Color(0xFF12212B)

@@ -50,6 +50,7 @@ data class CrosswordUiState(
     val erfolgStatistik: ErfolgStatistik = ErfolgStatistik(),
     val neuerErfolg: Erfolg? = null,
     val tastaturAnfrage: Long = 0L,
+    val ansichtZuruecksetzen: Long = 0L,
     val meldung: String? = null,
     val automatischeUpdatePruefung: Boolean = true,
     val falscheWoerterMarkieren: Boolean = true,
@@ -147,9 +148,9 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
                 val pool = withContext(Dispatchers.IO) { wordPool }
                 val groesse = when {
                     groessenWunsch != null && groessenWunsch in RASTER_GROESSEN -> groessenWunsch
-                    groessenWunsch == 0 -> RASTER_GROESSEN.random()
+                    groessenWunsch == 0 -> ZUFAELLIGE_GROESSEN.random()
                     _state.value.rasterGroesse in RASTER_GROESSEN -> _state.value.rasterGroesse
-                    else -> RASTER_GROESSEN.random()
+                    else -> ZUFAELLIGE_GROESSEN.random()
                 }
                 generator.generate(pool, size = groesse)
             }
@@ -310,6 +311,11 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun clearNeuerErfolg() {
         _state.update { it.copy(neuerErfolg = null) }
+    }
+
+    /** Setzt Zoom und Verschiebung auf die Gesamtansicht zurück. */
+    fun resetAnsicht() {
+        _state.update { it.copy(ansichtZuruecksetzen = it.ansichtZuruecksetzen + 1) }
     }
 
     /** Fordert die Android-Tastatur erneut an (z. B. nach einem Tipp auf eine Zelle). */
@@ -765,6 +771,9 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         const val RASTER_SCHLUESSEL = "raster_groesse"
         const val FRAGELISTE_SCHLUESSEL = "frageliste_anzeigen"
         val RASTER_GROESSEN = listOf(10, 12, 14, 16, 20, 24, 28, 32)
+        // Zufällig meist handliche Raster; sehr große nur auf ausdrücklichen Wunsch.
+        val ZUFAELLIGE_GROESSEN =
+            listOf(10, 10, 10, 12, 12, 12, 14, 14, 16, 16, 20, 24, 28, 32)
         const val PUNKTE_SCHLUESSEL = "punkte"
         const val ERFOLGE_SCHLUESSEL = "erfolge"
         const val GELOESTE_SCHLUESSEL = "geloeste_raetsel"

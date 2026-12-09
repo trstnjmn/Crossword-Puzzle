@@ -249,16 +249,9 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
         Direction.DOWN -> Direction.ACROSS
     }
 
-    private fun targetWordCount(size: Int): Int = when {
-        size <= 10 -> 10
-        size <= 12 -> 12
-        size <= 14 -> 14
-        size <= 16 -> 16
-        size <= 20 -> 18
-        size <= 24 -> 20
-        size <= 28 -> 22
-        else -> 24
-    }
+    /** Große Raster brauchen deutlich mehr Wörter, sonst wirken sie fast nur blockiert. */
+    private fun targetWordCount(size: Int): Int =
+        maxOf(10, (size * size) / 9).coerceAtMost(MAX_PLACEMENTS)
 
     /** Internes Arbeitsraster: Buchstaben und Richtungszugehörigkeit pro Zelle. */
     private class Grid(val size: Int) {
@@ -341,11 +334,12 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
     private companion object {
         const val MIN_WORD_LENGTH = 3
         const val MAX_WORD_LENGTH = 9
-        const val SUBSET_SIZE = 90
+        const val SUBSET_SIZE = 200
+        const val MAX_PLACEMENTS = 120
         const val MAX_ATTEMPTS = 6
-        const val MAX_STEPS = 3000
-        const val ATTEMPT_MS = 140L
-        const val DEFAULT_MAX_DURATION_MS = 900L
+        const val MAX_STEPS = 12000
+        const val ATTEMPT_MS = 190L
+        const val DEFAULT_MAX_DURATION_MS = 1200L
         const val MAX_CROSSINGS = 3
         val erlaubteGroessen = listOf(10, 12, 14, 16, 20, 24, 28, 32)
     }
