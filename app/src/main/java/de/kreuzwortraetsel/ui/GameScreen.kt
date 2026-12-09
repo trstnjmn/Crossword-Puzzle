@@ -27,13 +27,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -66,6 +69,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -78,8 +82,9 @@ import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Direction
 
-private val Blockfarbe = Color(0xFF1B1B1B)
-private val Hinweisfarbe = Color(0xFFE65100)
+// Klare Farbcodierung: helle Zellen = beschreibbar, blaugrau = Hinweistext,
+// dunkles Schieferblau = nicht beschreibbare Zellen, Grün = aktives Wort,
+// Blau = ausgewählte Zelle, Rot = falsches Wort, Orange = aufgedeckter Hinweis.
 private val Tastaturzeilen = listOf("QWERTZUIOP", "ASDFGHJKL", "YXCVBNM")
 
 @Composable
@@ -88,6 +93,12 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     val tastaturSteuerung = LocalSoftwareKeyboardController.current
     LaunchedEffect(state.systemTastatur) {
         if (!state.systemTastatur) tastaturSteuerung?.hide()
+    }
+    LaunchedEffect(state.meldung) {
+        if (state.meldung != null) {
+            delay(2500)
+            viewModel.clearMeldung()
+        }
     }
     Scaffold(
         bottomBar = {
@@ -111,6 +122,10 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                             viewModel.onBackspace()
                             true
                         }
+                        code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                            viewModel.confirmWord()
+                            true
+                        }
                         else -> false
                     }
                 },
@@ -127,6 +142,13 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Statuszeile(state = state, viewModel = viewModel)
+                    state.meldung?.let { text ->
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                     AktiveFrage(state = state, puzzle = puzzle, viewModel = viewModel)
                     Raster(state = state, puzzle = puzzle, viewModel = viewModel)
                     Button(
@@ -164,7 +186,7 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     }
 }
 
-/** Schlanke Statuszeile ohne Kopfzeile: Hinweise, Speicherstatus und Tastaturwahl. */
+/** Schlanke Statuszeile ohne Kopfzeile: Hinweise, Speicherstatus und Einstellungen. */
 @Composable
 private fun Statuszeile(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     Row(
@@ -182,10 +204,11 @@ private fun Statuszeile(state: CrosswordUiState, viewModel: CrosswordViewModel) 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.weight(1f))
-        TextButton(onClick = { viewModel.toggleTastatur() }) {
-            Text(
-                text = if (state.systemTastatur) "Tastatur: System" else "Tastatur: Eingebaut",
-                style = MaterialTheme.typography.labelSmall,
+        IconButton(onClick = { viewModel.openSettings() }, modifier = Modifier.size(32.dp)) {
+            Icon(
+                Icons.Filled.Settings,
+                contentDescription = "Einstellungen",
+                modifier = Modifier.size(20.dp),
             )
         }
     }
@@ -265,7 +288,9 @@ private fun SystemtastaturEingabe(viewModel: CrosswordViewModel) {
     LaunchedEffect(feld) {
         val text = feld.text
         if (text != ANKER) {
-            if (text.length < ANKER.length) {
+            if (text.contains('\n')) {
+                viewModel.confirmWord()
+            } else if (text.length < ANKER.length) {
                 viewModel.onBackspace()
             } else {
                 text.removePrefix(ANKER).forEach { zeichen ->
@@ -284,7 +309,9 @@ private fun SystemtastaturEingabe(viewModel: CrosswordViewModel) {
             .focusRequester(fokus),
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.Characters,
+            imeAction = ImeAction.Done,
         ),
+        keyboardActions = KeyboardActions(onDone = { viewModel.confirmWord() }),
         singleLine = true,
     )
 }
@@ -380,12 +407,12 @@ private fun RowScope.Zelle(
 ) {
     val istHinweisZelle = zelle.isBlocked && hinweise.isNotEmpty()
     val hintergrund = when {
-        istFalsch -> MaterialTheme.colorScheme.error
-        istHinweisZelle -> MaterialTheme.colorScheme.surfaceVariant
+        istFalsch -> Fehlerfarbe
+        istHinweisZelle -> Hinweiszellenfarbe
         zelle.isBlocked -> Blockfarbe
-        ausgewaehlt -> MaterialTheme.colorScheme.primaryContainer
-        imAktivenWort -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surface
+        ausgewaehlt -> Auswahlfarbe
+        imAktivenWort -> Aktivfarbe
+        else -> Eingabefarbe
     }
     val rahmen = when {
         istFalsch -> Modifier.border(2.dp, Color(0xFFB71C1C))
@@ -418,7 +445,7 @@ private fun RowScope.Zelle(
                         lineHeight = 6.2.sp,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Zellentextfarbe,
                         fontWeight = FontWeight.Normal,
                         modifier = Modifier.weight(1f),
                     )
@@ -429,7 +456,7 @@ private fun RowScope.Zelle(
                     text = if (hinweis.direction == Direction.ACROSS) "▶" else "▼",
                     fontSize = 8.sp,
                     lineHeight = 8.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Zellentextfarbe,
                     modifier = Modifier.align(
                         if (hinweis.direction == Direction.ACROSS) {
                             Alignment.CenterEnd
@@ -445,7 +472,7 @@ private fun RowScope.Zelle(
                     text = nummer.toString(),
                     fontSize = 9.sp,
                     lineHeight = 9.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Zellentextfarbe,
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(start = 2.dp, top = 1.dp),
@@ -457,9 +484,9 @@ private fun RowScope.Zelle(
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = when {
-                        istFalsch -> MaterialTheme.colorScheme.onError
+                        istFalsch -> Color.White
                         zelle.isHintRevealed -> Hinweisfarbe
-                        else -> MaterialTheme.colorScheme.onSurface
+                        else -> Zellentextfarbe
                     },
                     textAlign = TextAlign.Center,
                 )
@@ -475,7 +502,9 @@ private fun Fragenlisten(
     viewModel: CrosswordViewModel,
 ) {
     val reiter = if (state.clueTab == Direction.ACROSS) 0 else 1
-    val fragen = puzzle.cluesFor(state.clueTab)
+    val fragen = puzzle.cluesFor(state.clueTab).filter {
+        !state.bestaetigteAusblenden || it.key !in puzzle.confirmedClues
+    }
     Card(modifier = Modifier.fillMaxWidth()) {
         TabRow(selectedTabIndex = reiter) {
             Tab(
@@ -489,13 +518,21 @@ private fun Fragenlisten(
                 text = { Text("Senkrecht") },
             )
         }
-        LazyColumn(modifier = Modifier.height(168.dp).fillMaxWidth()) {
-            items(fragen, key = { it.number }) { frage ->
-                Fragezeile(
-                    frage = frage,
-                    aktiv = frage.number == state.activeNumber && frage.direction == state.direction,
-                    onClick = { viewModel.selectClue(frage) },
-                )
+        if (fragen.isEmpty()) {
+            Text(
+                text = "Alle Wörter sind bestätigt.",
+                modifier = Modifier.padding(16.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        } else {
+            LazyColumn(modifier = Modifier.height(168.dp).fillMaxWidth()) {
+                items(fragen, key = { it.number }) { frage ->
+                    Fragezeile(
+                        frage = frage,
+                        aktiv = frage.number == state.activeNumber && frage.direction == state.direction,
+                        onClick = { viewModel.selectClue(frage) },
+                    )
+                }
             }
         }
     }
@@ -553,7 +590,7 @@ private fun Tastatur(viewModel: CrosswordViewModel) {
                 }
                 if (index == Tastaturzeilen.lastIndex) {
                     Taste(
-                        modifier = Modifier.weight(3f),
+                        modifier = Modifier.weight(1.5f),
                         inhalt = {
                             Icon(
                                 Icons.AutoMirrored.Filled.Backspace,
@@ -563,6 +600,19 @@ private fun Tastatur(viewModel: CrosswordViewModel) {
                         },
                         beschreibung = "Buchstabe löschen",
                         onClick = { viewModel.onBackspace() },
+                    )
+                    Taste(
+                        modifier = Modifier.weight(1.5f),
+                        inhalt = {
+                            Icon(
+                                Icons.Filled.Check,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        beschreibung = "Wort bestätigen",
+                        onClick = { viewModel.confirmWord() },
                     )
                 }
             }

@@ -15,6 +15,7 @@ data class CrosswordPuzzle(
     val clues: List<ClueItem>,
     val hintsUsed: Int = 0,
     val isCompleted: Boolean = false,
+    val confirmedClues: Set<String> = emptySet(),
 ) {
     fun cell(row: Int, col: Int): CrosswordCell? =
         if (row in 0 until size && col in 0 until size) cells[row * size + col] else null

@@ -66,7 +66,13 @@ class CrosswordGeneratorTest {
         assertEquals(groesse * groesse, raetsel.cells.size)
         assertEquals(0, raetsel.hintsUsed)
         assertFalse(raetsel.isCompleted)
+        assertTrue("Am Anfang sind keine Wörter bestätigt", raetsel.confirmedClues.isEmpty())
         assertTrue("Mindestens zwei Wörter", raetsel.clues.size >= 2)
+        assertEquals(
+            "Jede Frage braucht einen eindeutigen Bestätigungsschlüssel",
+            raetsel.clues.size,
+            raetsel.clues.map { it.key }.toSet().size,
+        )
 
         // Alle Zellen liegen zeilenweise in der richtigen Reihenfolge vor.
         for (zeile in 0 until groesse) {

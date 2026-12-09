@@ -13,6 +13,9 @@ data class ClueItem(
     val startCol: Int,
     val length: Int,
 ) {
+    /** Eindeutiger Schlüssel für bestätigte Wörter. */
+    val key: String get() = "${direction.name}:$number"
+
     fun cells(): List<Pair<Int, Int>> = (0 until length).map { step ->
         when (direction) {
             Direction.ACROSS -> startRow to (startCol + step)

@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.2-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.2-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.3-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.3-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.2-release.apk
+adb install apk/Kreuzwortraetsel-1.3-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -42,16 +42,26 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 - Spielbildschirm ohne Kopfzeile (Zurück über die Android-Navigation): Hinweistexte
   stehen wie beim klassischen Kreuzworträtsel direkt in der Zelle vor dem Wort, mit
   Pfeil `▶` (waagerecht) bzw. `▼` (senkrecht); ein Tipp auf die Hinweiszelle springt
-  zum Wort. Dazu schwarze Blockzellen, Zellnummern, Markierung des aktiven Wortes,
-  farbig abgesetzte Hinweisbuchstaben, kompakte Fragenleiste mit Vor/Zurück und
-  Richtungswechsel, Reiter `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"`
-  und Dialog `"Glückwunsch! Rätsel gelöst!"`.
-- Tastatur wählbar über `"Tastatur: Eingebaut"` / `"Tastatur: System"`: eingebaute
-  deutsche QWERTZ-Tastatur (mit Abstand zur Android-Navigationsleiste) oder die
-  normale Android-Tastatur. Die Wahl wird gespeichert.
+  zum Wort. Kompakte Fragenleiste mit Vor/Zurück und Richtungswechsel, Reiter
+  `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"` und Dialog
+  `"Glückwunsch! Rätsel gelöst!"`.
+- Klare Farbcodierung, damit Wortgrenzen sofort erkennbar sind: helle Zellen =
+  beschreibbar, blaugrau = Hinweistext, dunkelblau = nicht beschreibbar, grün =
+  aktives Wort, blau = ausgewählte Zelle, orange = aufgedeckter Hinweisbuchstabe,
+  rot = falsches Wort. Eine Legende gibt es in den Einstellungen.
+- Wortbestätigung mit der **Enter-Taste** (Hardware-Tastatur, Android-Tastatur über
+  die Done/Absenden-Taste oder die ✓-Taste der eingebauten Tastatur). Ist das Wort
+  richtig, verschwindet es aus der Übersicht unterhalb des Rasters; bei einem
+  falschen Wort erscheint die rote Wackel-Anzeige.
+- Tastatur wählbar in den Einstellungen: eingebaute deutsche QWERTZ-Tastatur
+  (mit Abstand zur Android-Navigationsleiste) oder die normale Android-Tastatur.
 - Ist ein Wort vollständig, aber falsch ausgefüllt, wird es kurz rot und wackelt;
   anschließend werden nur die falschen Buchstaben entfernt. Nach einem aufgedeckten
   Hinweis rückt die Auswahl automatisch zur nächsten freien Zelle weiter.
+- Einstellungsseite (`"Einstellungen"` über das Zahnrad): manuelle Updateprüfung,
+  automatische Prüfung beim Start, Tastaturwahl, bestätigte Wörter ausblenden,
+  falsche Wörter sofort markieren, Rastergröße (Zufall/10x10/12x12) und Farblegende.
+  Alle Einstellungen werden dauerhaft gespeichert.
 - Automatische In-App-Updates über `update.json`.
 
 ## Automatische Updates
@@ -62,8 +72,8 @@ vergleicht `versionCode` mit der installierten Version. Ist eine neuere Version
 vorhanden, erscheint der Dialog **„Update verfügbar"** mit **„Herunterladen &
 installieren"**. Die APK wird heruntergeladen (Fortschrittsanzeige) und anschließend
 der Android-Installationsdialog geöffnet – eine stille Installation ist auf Android
-nicht erlaubt. Über das Update-Symbol in der Titelleiste kann jederzeit manuell
-**„Nach Updates suchen"** ausgelöst werden.
+nicht erlaubt. Über das Update-Symbol in der Titelleiste oder die Schaltfläche
+**„Jetzt nach Updates suchen"** in den Einstellungen kann jederzeit manuell geprüft werden.
 
 Ein neues Update veröffentlichen:
 

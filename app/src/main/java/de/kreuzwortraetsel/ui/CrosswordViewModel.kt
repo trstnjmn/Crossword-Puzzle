@@ -45,8 +45,13 @@ data class CrosswordUiState(
     val updateProgress: Int = 0,
     val falschesWort: FalschesWortEreignis? = null,
     val systemTastatur: Boolean = false,
+    val meldung: String? = null,
+    val automatischeUpdatePruefung: Boolean = true,
+    val falscheWoerterMarkieren: Boolean = true,
+    val bestaetigteAusblenden: Boolean = true,
+    val rasterGroesse: Int = 0,
 ) {
-    enum class Screen { HOME, GAME }
+    enum class Screen { HOME, GAME, SETTINGS }
 }
 
 /** Ein vollständig ausgefülltes, aber falsches Wort für die kurze Fehler-Animation. */
@@ -67,7 +72,13 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val einstellungen = application.getSharedPreferences("einstellungen", Context.MODE_PRIVATE)
     private val _state = MutableStateFlow(
-        CrosswordUiState(systemTastatur = einstellungen.getBoolean(TASTATUR_SCHLUESSEL, false)),
+        CrosswordUiState(
+            systemTastatur = einstellungen.getBoolean(TASTATUR_SCHLUESSEL, false),
+            automatischeUpdatePruefung = einstellungen.getBoolean(AUTO_UPDATE_SCHLUESSEL, true),
+            falscheWoerterMarkieren = einstellungen.getBoolean(FALSCHE_WOERTER_SCHLUESSEL, true),
+            bestaetigteAusblenden = einstellungen.getBoolean(AUSBLENDEN_SCHLUESSEL, true),
+            rasterGroesse = einstellungen.getInt(RASTER_SCHLUESSEL, 0),
+        ),
     )
     val state: StateFlow<CrosswordUiState> = _state.asStateFlow()
 
@@ -77,7 +88,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     init {
         refreshSavedPuzzles()
-        checkForUpdates(still = true)
+        if (_state.value.automatischeUpdatePruefung) checkForUpdates(still = true)
         viewModelScope.launch(Dispatchers.IO) {
             for (puzzle in saveChannel) {
                 _state.update { it.copy(isSaving = true) }
@@ -109,7 +120,8 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             _state.update { it.copy(isGenerating = true, errorMessage = null) }
             val result = runCatching {
                 val pool = withContext(Dispatchers.IO) { wordPool }
-                generator.generate(pool)
+                val bevorzugt = _state.value.rasterGroesse
+                generator.generate(pool, size = if (bevorzugt in listOf(10, 12)) bevorzugt else listOf(10, 12).random())
             }
             result.fold(
                 onSuccess = { puzzle ->
@@ -222,11 +234,84 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update { it.copy(updateMessage = null) }
     }
 
+    fun openSettings() {
+        _state.update { it.copy(screen = CrosswordUiState.Screen.SETTINGS) }
+    }
+
+    fun clearMeldung() {
+        _state.update { it.copy(meldung = null) }
+    }
+
     /** Wechselt zwischen eingebauter Tastatur und der Android-Standardtastatur. */
-    fun toggleTastatur() {
-        val neu = !_state.value.systemTastatur
-        einstellungen.edit().putBoolean(TASTATUR_SCHLUESSEL, neu).apply()
-        _state.update { it.copy(systemTastatur = neu) }
+    fun setSystemTastatur(an: Boolean) {
+        einstellungen.edit().putBoolean(TASTATUR_SCHLUESSEL, an).apply()
+        _state.update { it.copy(systemTastatur = an) }
+    }
+
+    fun setAutomatischeUpdatePruefung(an: Boolean) {
+        einstellungen.edit().putBoolean(AUTO_UPDATE_SCHLUESSEL, an).apply()
+        _state.update { it.copy(automatischeUpdatePruefung = an) }
+    }
+
+    fun setFalscheWoerterMarkieren(an: Boolean) {
+        einstellungen.edit().putBoolean(FALSCHE_WOERTER_SCHLUESSEL, an).apply()
+        _state.update { it.copy(falscheWoerterMarkieren = an) }
+    }
+
+    fun setBestaetigteAusblenden(an: Boolean) {
+        einstellungen.edit().putBoolean(AUSBLENDEN_SCHLUESSEL, an).apply()
+        _state.update { it.copy(bestaetigteAusblenden = an) }
+    }
+
+    fun setRasterGroesse(groesse: Int) {
+        val wert = if (groesse in listOf(10, 12)) groesse else 0
+        einstellungen.edit().putInt(RASTER_SCHLUESSEL, wert).apply()
+        _state.update { it.copy(rasterGroesse = wert) }
+    }
+
+    /** Bestätigt das aktive Wort (Enter-Taste) und blendet es aus der Übersicht aus. */
+    fun confirmWord() {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        if (current.falschesWort != null) return
+        val clue = activeClue(puzzle, current) ?: return
+        val zellen = clue.cells()
+        val belegt = zellen.map { puzzle.cell(it.first, it.second) ?: return }
+        if (belegt.any { it.userChar == null }) {
+            _state.update { it.copy(meldung = "Bitte zuerst alle Buchstaben eingeben.") }
+            return
+        }
+        if (!belegt.all { it.userChar == it.solutionChar }) {
+            _state.update {
+                it.copy(
+                    falschesWort = FalschesWortEreignis(
+                        id = ++falschZaehler,
+                        number = clue.number,
+                        direction = clue.direction,
+                        zellen = zellen.toSet(),
+                    ),
+                    meldung = "Das Wort ist noch nicht richtig.",
+                )
+            }
+            return
+        }
+        val bestaetigt = puzzle.confirmedClues + clue.key
+        val aktualisiert = puzzle.copy(confirmedClues = bestaetigt)
+        val offen = puzzle.clues.filter { it.key !in bestaetigt }
+        val naechste = offen.firstOrNull { it.number > clue.number }
+            ?: offen.firstOrNull()
+        _state.update {
+            it.copy(
+                puzzle = aktualisiert,
+                meldung = "Wort bestätigt.",
+                direction = naechste?.direction ?: it.direction,
+                clueTab = naechste?.direction ?: it.clueTab,
+                activeNumber = naechste?.number ?: it.activeNumber,
+                selectedRow = naechste?.startRow ?: it.selectedRow,
+                selectedCol = naechste?.startCol ?: it.selectedCol,
+            )
+        }
+        saveChannel.trySend(aktualisiert)
     }
 
     private fun enterPuzzle(puzzle: CrosswordPuzzle) {
@@ -309,7 +394,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     private fun stepClue(step: Int) {
         val current = _state.value
         val puzzle = current.puzzle ?: return
-        val clues = puzzle.cluesFor(current.direction)
+        val clues = puzzle.cluesFor(current.direction).filter { it.key !in puzzle.confirmedClues }
         if (clues.isEmpty()) return
         val index = clues.indexOfFirst { it.number == current.activeNumber }
         val target = clues[(index + step + clues.size) % clues.size]
@@ -431,7 +516,6 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             updated = revealed,
             positions = positionsForAdvance,
             advanceTo = targetIndex + 1,
-            forceSelection = row to col,
             activeClue = targetClue,
         )
     }
@@ -447,7 +531,11 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         val wasCompleted = current.puzzle?.isCompleted == true
         val solved = updated.isSolved()
         val result = updated.copy(isCompleted = solved)
-        val falsch = if (solved) null else pruefeFalschesWort(updated, activeClue(updated, current))
+        val falsch = if (solved || !current.falscheWoerterMarkieren) {
+            null
+        } else {
+            pruefeFalschesWort(updated, activeClue(updated, current))
+        }
         val selection = if (forceSelection != null) {
             forceSelection
         } else if (advanceTo != null && advanceTo in positions.indices) {
@@ -551,5 +639,9 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     private companion object {
         const val WORDS_FILE = "words.json"
         const val TASTATUR_SCHLUESSEL = "system_tastatur"
+        const val AUTO_UPDATE_SCHLUESSEL = "auto_update"
+        const val FALSCHE_WOERTER_SCHLUESSEL = "falsche_woerter_markieren"
+        const val AUSBLENDEN_SCHLUESSEL = "bestaetigte_ausblenden"
+        const val RASTER_SCHLUESSEL = "raster_groesse"
     }
 }

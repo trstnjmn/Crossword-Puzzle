@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -87,6 +88,9 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                         enabled = !state.isCheckingUpdate && !state.isDownloadingUpdate,
                     ) {
                         Icon(Icons.Filled.SystemUpdate, contentDescription = "Nach Updates suchen")
+                    }
+                    IconButton(onClick = { viewModel.openSettings() }) {
+                        Icon(Icons.Filled.Settings, contentDescription = "Einstellungen")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -178,46 +182,6 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     )
                 }
             }
-        }
-    }
-
-    if (state.isDownloadingUpdate) {
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text("Update wird heruntergeladen") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Die neue Version wird geladen: ${state.updateProgress} %")
-                    LinearProgressIndicator(
-                        progress = { state.updateProgress / 100f },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Text("Nach dem Download öffnet sich der Installationsdialog.")
-                }
-            },
-            confirmButton = {},
-        )
-    } else {
-        state.updateInfo?.let { info ->
-            AlertDialog(
-                onDismissRequest = { viewModel.dismissUpdate() },
-                title = { Text("Update verfügbar") },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Version ${info.versionName} ist verfügbar.", fontWeight = FontWeight.Bold)
-                        if (info.changes.isNotBlank()) Text(info.changes)
-                        Text("Die APK wird heruntergeladen und anschließend von Android installiert.")
-                    }
-                },
-                confirmButton = {
-                    TextButton(onClick = { viewModel.startUpdate() }) {
-                        Text("Herunterladen & installieren")
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { viewModel.dismissUpdate() }) { Text("Später") }
-                },
-            )
         }
     }
 

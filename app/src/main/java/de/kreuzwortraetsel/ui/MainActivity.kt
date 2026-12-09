@@ -24,13 +24,15 @@ class MainActivity : ComponentActivity() {
                 ) {
                     val viewModel: CrosswordViewModel = viewModel()
                     val state by viewModel.state.collectAsStateWithLifecycle()
-                    BackHandler(enabled = state.screen == CrosswordUiState.Screen.GAME) {
+                    BackHandler(enabled = state.screen != CrosswordUiState.Screen.HOME) {
                         viewModel.goHome()
                     }
                     when (state.screen) {
                         CrosswordUiState.Screen.HOME -> HomeScreen(state = state, viewModel = viewModel)
                         CrosswordUiState.Screen.GAME -> GameScreen(state = state, viewModel = viewModel)
+                        CrosswordUiState.Screen.SETTINGS -> SettingsScreen(state = state, viewModel = viewModel)
                     }
+                    UpdateDialoge(state = state, viewModel = viewModel)
                 }
             }
         }
