@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
                         CrosswordUiState.Screen.SETTINGS -> SettingsScreen(state = state, viewModel = viewModel)
                     }
                     UpdateDialoge(state = state, viewModel = viewModel)
+                    ErfolgDialog(state = state, viewModel = viewModel)
                 }
             }
         }

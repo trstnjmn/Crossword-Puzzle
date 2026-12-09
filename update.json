@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.4-release.apk",
-  "changes": "Zoom und Wischen im Raster mit Kameraverfolgung, Bestätigungsanimation, abschaltbare Frageliste, dynamische Schriftgrößen, gelbe Hinweiskacheln und Rätsel bis 16x16."
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apkUrl": "https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.5-release.apk",
+  "changes": "Rätsel bis 32x32, Größenauswahl vor dem Rätsel, automatische Wortbestätigung, Android-Tastatur als Standard und Erfolgssystem mit Punkten."
 }

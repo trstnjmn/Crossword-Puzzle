@@ -139,7 +139,9 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     }
                 },
         ) {
-            if (state.systemTastatur) SystemtastaturEingabe(viewModel = viewModel)
+            if (state.systemTastatur) {
+                SystemtastaturEingabe(viewModel = viewModel, anfrage = state.tastaturAnfrage)
+            }
             if (puzzle == null) {
                 Text("Rätsel wird geladen …", modifier = Modifier.align(Alignment.Center))
             } else {
@@ -296,14 +298,16 @@ private fun AktiveFrage(
 
 /** Unsichtbares Textfeld, das die Android-Standardtastatur (IME) öffnet. */
 @Composable
-private fun SystemtastaturEingabe(viewModel: CrosswordViewModel) {
+private fun SystemtastaturEingabe(viewModel: CrosswordViewModel, anfrage: Long) {
     val fokus = remember { FocusRequester() }
     val tastaturSteuerung = LocalSoftwareKeyboardController.current
     var feld by remember {
         mutableStateOf(TextFieldValue(ANKER, androidx.compose.ui.text.TextRange(ANKER.length)))
     }
 
-    LaunchedEffect(Unit) {
+    // Beim Start und bei jedem Tipp auf eine Zelle/Hinweis wird Fokus und
+    // Tastatur neu angefordert, falls die IME zwischendurch geschlossen wurde.
+    LaunchedEffect(anfrage) {
         fokus.requestFocus()
         tastaturSteuerung?.show()
     }

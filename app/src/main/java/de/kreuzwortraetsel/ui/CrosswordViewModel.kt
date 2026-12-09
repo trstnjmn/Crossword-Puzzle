@@ -44,7 +44,12 @@ data class CrosswordUiState(
     val isDownloadingUpdate: Boolean = false,
     val updateProgress: Int = 0,
     val falschesWort: FalschesWortEreignis? = null,
-    val systemTastatur: Boolean = false,
+    val systemTastatur: Boolean = true,
+    val punkte: Int = 0,
+    val freigeschalteteErfolge: Set<String> = emptySet(),
+    val erfolgStatistik: ErfolgStatistik = ErfolgStatistik(),
+    val neuerErfolg: Erfolg? = null,
+    val tastaturAnfrage: Long = 0L,
     val meldung: String? = null,
     val automatischeUpdatePruefung: Boolean = true,
     val falscheWoerterMarkieren: Boolean = true,
@@ -81,7 +86,17 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     private val einstellungen = application.getSharedPreferences("einstellungen", Context.MODE_PRIVATE)
     private val _state = MutableStateFlow(
         CrosswordUiState(
-            systemTastatur = einstellungen.getBoolean(TASTATUR_SCHLUESSEL, false),
+            systemTastatur = einstellungen.getBoolean(TASTATUR_SCHLUESSEL, true),
+            punkte = einstellungen.getInt(PUNKTE_SCHLUESSEL, 0),
+            freigeschalteteErfolge = einstellungen
+                .getStringSet(ERFOLGE_SCHLUESSEL, emptySet())
+                ?.toSet() ?: emptySet(),
+            erfolgStatistik = ErfolgStatistik(
+                geloesteRaetsel = einstellungen.getInt(GELOESTE_SCHLUESSEL, 0),
+                bestaetigteWoerter = einstellungen.getInt(WOERTER_SCHLUESSEL, 0),
+                groesstesRaster = einstellungen.getInt(GROESSTES_RASTER_SCHLUESSEL, 0),
+                raetselOhneHinweise = einstellungen.getInt(OHNE_HILFE_SCHLUESSEL, 0),
+            ),
             automatischeUpdatePruefung = einstellungen.getBoolean(AUTO_UPDATE_SCHLUESSEL, true),
             falscheWoerterMarkieren = einstellungen.getBoolean(FALSCHE_WOERTER_SCHLUESSEL, true),
             bestaetigteAusblenden = einstellungen.getBoolean(AUSBLENDEN_SCHLUESSEL, true),
@@ -124,14 +139,19 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun generateNewPuzzle() {
+    fun generateNewPuzzle(groessenWunsch: Int? = null) {
         if (_state.value.isGenerating) return
         viewModelScope.launch {
             _state.update { it.copy(isGenerating = true, errorMessage = null) }
             val result = runCatching {
                 val pool = withContext(Dispatchers.IO) { wordPool }
-                val bevorzugt = _state.value.rasterGroesse
-                generator.generate(pool, size = if (bevorzugt in RASTER_GROESSEN) bevorzugt else RASTER_GROESSEN.random())
+                val groesse = when {
+                    groessenWunsch != null && groessenWunsch in RASTER_GROESSEN -> groessenWunsch
+                    groessenWunsch == 0 -> RASTER_GROESSEN.random()
+                    _state.value.rasterGroesse in RASTER_GROESSEN -> _state.value.rasterGroesse
+                    else -> RASTER_GROESSEN.random()
+                }
+                generator.generate(pool, size = groesse)
             }
             result.fold(
                 onSuccess = { puzzle ->
@@ -288,6 +308,67 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update { it.copy(bestaetigtesWort = null) }
     }
 
+    fun clearNeuerErfolg() {
+        _state.update { it.copy(neuerErfolg = null) }
+    }
+
+    /** Fordert die Android-Tastatur erneut an (z. B. nach einem Tipp auf eine Zelle). */
+    private fun fordereTastaturAn() {
+        _state.update { it.copy(tastaturAnfrage = it.tastaturAnfrage + 1) }
+    }
+
+    /** Punkte und Statistik für ein bestätigtes Wort. */
+    private fun notiereBestaetigtesWort() {
+        val statistik = _state.value.erfolgStatistik
+        val neu = statistik.copy(bestaetigteWoerter = statistik.bestaetigteWoerter + 1)
+        einstellungen.edit()
+            .putInt(WOERTER_SCHLUESSEL, neu.bestaetigteWoerter)
+            .putInt(PUNKTE_SCHLUESSEL, _state.value.punkte + 10)
+            .apply()
+        _state.update { it.copy(punkte = it.punkte + 10, erfolgStatistik = neu) }
+        pruefeErfolge()
+    }
+
+    /** Punkte und Statistik für ein gerade gelöstes Rätsel. */
+    private fun notiereGeloestesRaetsel(puzzle: CrosswordPuzzle) {
+        val statistik = _state.value.erfolgStatistik
+        val ohneHilfe = puzzle.hintsUsed == 0
+        val neu = statistik.copy(
+            geloesteRaetsel = statistik.geloesteRaetsel + 1,
+            groesstesRaster = maxOf(statistik.groesstesRaster, puzzle.size),
+            raetselOhneHinweise = statistik.raetselOhneHinweise + if (ohneHilfe) 1 else 0,
+        )
+        val bonus = 50 + if (ohneHilfe) 25 else 0
+        einstellungen.edit()
+            .putInt(GELOESTE_SCHLUESSEL, neu.geloesteRaetsel)
+            .putInt(GROESSTES_RASTER_SCHLUESSEL, neu.groesstesRaster)
+            .putInt(OHNE_HILFE_SCHLUESSEL, neu.raetselOhneHinweise)
+            .putInt(PUNKTE_SCHLUESSEL, _state.value.punkte + bonus)
+            .apply()
+        _state.update { it.copy(punkte = it.punkte + bonus, erfolgStatistik = neu) }
+        pruefeErfolge()
+    }
+
+    /** Schaltet alle neu erreichten Erfolge frei und zeigt die Belohnung. */
+    private fun pruefeErfolge() {
+        val naechster = ERFOLGE.firstOrNull {
+            it.id !in _state.value.freigeschalteteErfolge && it.erreicht(_state.value.erfolgStatistik)
+        } ?: return
+        val gesamt = _state.value.freigeschalteteErfolge + naechster.id
+        einstellungen.edit()
+            .putStringSet(ERFOLGE_SCHLUESSEL, gesamt)
+            .putInt(PUNKTE_SCHLUESSEL, _state.value.punkte + naechster.punkte)
+            .apply()
+        _state.update {
+            it.copy(
+                freigeschalteteErfolge = gesamt,
+                punkte = it.punkte + naechster.punkte,
+                neuerErfolg = it.neuerErfolg ?: naechster,
+            )
+        }
+        pruefeErfolge()
+    }
+
     /** Bestätigt das aktive Wort (Enter-Taste) und blendet es aus der Übersicht aus. */
     fun confirmWord() {
         val current = _state.value
@@ -335,6 +416,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             )
         }
         saveChannel.trySend(aktualisiert)
+        notiereBestaetigtesWort()
     }
 
     private fun enterPuzzle(puzzle: CrosswordPuzzle) {
@@ -386,6 +468,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
                 activeNumber = clue?.number ?: it.activeNumber,
             )
         }
+        fordereTastaturAn()
     }
 
     fun toggleDirection() {
@@ -396,6 +479,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update {
             it.copy(direction = other, clueTab = other, activeNumber = clue.number)
         }
+        fordereTastaturAn()
     }
 
     fun selectClue(clue: ClueItem) {
@@ -408,6 +492,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
                 activeNumber = clue.number,
             )
         }
+        fordereTastaturAn()
     }
 
     fun nextClue() = stepClue(1)
@@ -584,7 +669,19 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             )
         }
         saveChannel.trySend(result)
+        if (solved && !wasCompleted) notiereGeloestesRaetsel(result)
+        // Der letzte richtige Buchstabe bestätigt das Wort automatisch.
+        val geradeAktiv = activeClue(result, current)
+        if (geradeAktiv != null &&
+            geradeAktiv.key !in result.confirmedClues &&
+            istWortRichtig(result, geradeAktiv)
+        ) {
+            confirmWord()
+        }
     }
+
+    private fun istWortRichtig(puzzle: CrosswordPuzzle, clue: ClueItem): Boolean =
+        clue.cells().all { (row, col) -> isSolvedCell(puzzle.cell(row, col) ?: return false) }
 
     /** Erkennt ein komplett ausgefülltes Wort, das nicht der Lösung entspricht. */
     private fun pruefeFalschesWort(
@@ -667,6 +764,12 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         const val AUSBLENDEN_SCHLUESSEL = "bestaetigte_ausblenden"
         const val RASTER_SCHLUESSEL = "raster_groesse"
         const val FRAGELISTE_SCHLUESSEL = "frageliste_anzeigen"
-        val RASTER_GROESSEN = listOf(10, 12, 14, 16)
+        val RASTER_GROESSEN = listOf(10, 12, 14, 16, 20, 24, 28, 32)
+        const val PUNKTE_SCHLUESSEL = "punkte"
+        const val ERFOLGE_SCHLUESSEL = "erfolge"
+        const val GELOESTE_SCHLUESSEL = "geloeste_raetsel"
+        const val WOERTER_SCHLUESSEL = "bestaetigte_woerter"
+        const val GROESSTES_RASTER_SCHLUESSEL = "groesstes_raster"
+        const val OHNE_HILFE_SCHLUESSEL = "ohne_hilfe"
     }
 }

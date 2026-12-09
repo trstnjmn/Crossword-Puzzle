@@ -55,3 +55,25 @@ fun UpdateDialoge(state: CrosswordUiState, viewModel: CrosswordViewModel) {
         }
     }
 }
+
+/** Belohnung bei einem neu freigeschalteten Erfolg. */
+@Composable
+fun ErfolgDialog(state: CrosswordUiState, viewModel: CrosswordViewModel) {
+    state.neuerErfolg?.let { erfolg ->
+        AlertDialog(
+            onDismissRequest = { viewModel.clearNeuerErfolg() },
+            title = { Text("Erfolg freigeschaltet!", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(erfolg.titel, fontWeight = FontWeight.Bold)
+                    Text(erfolg.beschreibung)
+                    Text("Belohnung: +${erfolg.punkte} Punkte")
+                    Text("Gesamtpunkte: ${state.punkte}")
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { viewModel.clearNeuerErfolg() }) { Text("Super!") }
+            },
+        )
+    }
+}

@@ -124,6 +124,10 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             }
 
             Abschnitt("Spiel") {
+                Text(
+                    "Wörter werden beim letzten richtigen Buchstaben automatisch bestätigt.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
                 Schalter(
                     text = "Bestätigte Wörter in der Übersicht ausblenden",
                     an = state.bestaetigteAusblenden,
@@ -167,6 +171,26 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     text = "Immer 16x16",
                     gewaehlt = state.rasterGroesse == 16,
                     onClick = { viewModel.setRasterGroesse(16) },
+                )
+                Auswahl(
+                    text = "Immer 20x20",
+                    gewaehlt = state.rasterGroesse == 20,
+                    onClick = { viewModel.setRasterGroesse(20) },
+                )
+                Auswahl(
+                    text = "Immer 24x24",
+                    gewaehlt = state.rasterGroesse == 24,
+                    onClick = { viewModel.setRasterGroesse(24) },
+                )
+                Auswahl(
+                    text = "Immer 28x28",
+                    gewaehlt = state.rasterGroesse == 28,
+                    onClick = { viewModel.setRasterGroesse(28) },
+                )
+                Auswahl(
+                    text = "Immer 32x32",
+                    gewaehlt = state.rasterGroesse == 32,
+                    onClick = { viewModel.setRasterGroesse(32) },
                 )
                 Text(
                     "Mit zwei Fingern zoomen, mit einem Finger verschieben. " +

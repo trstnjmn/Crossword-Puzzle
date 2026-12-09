@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.4-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.4-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.5-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.5-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.4-release.apk
+adb install apk/Kreuzwortraetsel-1.5-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -27,7 +27,7 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 
 ## Funktionen
 
-- Dynamisch erzeugte Kreuzworträtsel (10x10, 12x12, 14x14 oder 16x16) aus `words.json` mit
+- Dynamisch erzeugte Kreuzworträtsel von 10x10 bis **32x32** aus `words.json` mit
   200 deutschen Wörtern (Länge 3–9, normalisierte Umlaute/ß: `AE`, `OE`, `UE`, `SS`).
   Der Generator läuft auf `Dispatchers.Default` mit Zeit- und Wiederholungsgrenzen und
   beachtet echte Kreuzungen, Freizellen vor/nach jedem Wort sowie das Verbot
@@ -36,6 +36,14 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
   `Waagerecht` und `Senkrecht`.
 - Atomare JSON-Speicherung unter `filesDir/puzzles/` (Temporärdatei + `renameTo`),
   inklusive Eingaben, aufgedeckter Hinweise, `hintsUsed` und `isCompleted`.
+- **Größenauswahl vor dem Rätsel**: Der Button `"Neues Rätsel generieren"` öffnet
+  zuerst den Dialog `"Neues Rätsel"` mit allen Rastergrößen (Zufällig bis 32x32);
+  die gewählte Größe gilt für dieses eine Rätsel, der Standard steht in den Einstellungen.
+- **Erfolgssystem**: Punkte für bestätigte Wörter (+10), gelöste Rätsel (+50) und
+  Rätsel ohne Hinweise (+25). Sechs deutsche Erfolge (z. B. `"Einsteiger"`,
+  `"Wortjäger"`, `"Ohne Hilfe"`, `"Großes Raster"`, `"Rätselfuchs"`, `"Wortmeister"`)
+  werden dauerhaft freigeschaltet; beim Freischalten erscheint der Dialog
+  `"Erfolg freigeschaltet!"`. Übersicht mit Punkten und Fortschritt auf dem Startbildschirm.
 - Startbildschirm mit Logo, `"Neues Rätsel generieren"`, `"Gespeicherte Rätsel"`,
   Fortschritt, Hinweisanzahl, Status `"Gelöst"`/`"Offen"`, `"Weiterspielen"`,
   `"Löschen"` mit Bestätigungsdialog.
@@ -56,19 +64,23 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
   aktives Wort, blau = ausgewählte Zelle, orange = aufgedeckter Hinweisbuchstabe,
   rot = falsches Wort. Eine Legende gibt es in den Einstellungen.
 - Wortbestätigung mit der **Enter-Taste** (Hardware-Tastatur, Android-Tastatur über
-  die Done/Absenden-Taste oder die ✓-Taste der eingebauten Tastatur). Ist das Wort
-  richtig, gibt es eine grüne Bestätigungsanimation mit ✓, es verschwindet aus der
-  Übersicht unterhalb des Rasters und die Ansicht zoomt auf das ganze Wort heraus;
-  bei einem falschen Wort erscheint die rote Wackel-Anzeige.
-- Tastatur wählbar in den Einstellungen: eingebaute deutsche QWERTZ-Tastatur
-  (mit Abstand zur Android-Navigationsleiste) oder die normale Android-Tastatur.
+  die Done/Absenden-Taste oder die ✓-Taste der eingebauten Tastatur) **oder automatisch
+  beim letzten richtigen Buchstaben**. Ist das Wort richtig, gibt es eine grüne
+  Bestätigungsanimation mit ✓, es verschwindet aus der Übersicht unterhalb des Rasters
+  und die Ansicht zoomt auf das ganze Wort heraus; bei einem falschen Wort erscheint
+  die rote Wackel-Anzeige.
+- Standardmäßig die **Android-Tastatur**; in den Einstellungen umschaltbar auf die
+  eingebaute deutsche QWERTZ-Tastatur (mit Abstand zur Android-Navigationsleiste).
+  Bei jedem Tipp auf eine Zelle oder einen Hinweis wird die Android-Tastatur erneut
+  angefordert, falls sie geschlossen war.
 - Ist ein Wort vollständig, aber falsch ausgefüllt, wird es kurz rot und wackelt;
   anschließend werden nur die falschen Buchstaben entfernt. Nach einem aufgedeckten
   Hinweis rückt die Auswahl automatisch zur nächsten freien Zelle weiter.
 - Einstellungsseite (`"Einstellungen"` über das Zahnrad): **einziger Ort für die
   Updateprüfung**, automatische Prüfung beim Start, Tastaturwahl, Frageliste unter dem
   Rätsel ein-/ausblenden, bestätigte Wörter ausblenden, falsche Wörter sofort
-  markieren, Rastergröße (Zufall/10x10/12x12/14x14/16x16) und Farblegende.
+  markieren, Rastergröße (Zufall/10x10/12x12/14x14/16x16/20x20/24x24/28x28/32x32)
+  und Farblegende.
   Alle Einstellungen werden dauerhaft gespeichert.
 - Automatische In-App-Updates über `update.json`.
 

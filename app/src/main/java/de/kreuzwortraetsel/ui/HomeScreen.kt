@@ -1,6 +1,7 @@
 package de.kreuzwortraetsel.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,10 +55,25 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+private val RASTER_AUSWAHL = listOf(
+    0 to "Zufällig (10x10 bis 32x32)",
+    10 to "10x10",
+    12 to "12x12",
+    14 to "14x14",
+    16 to "16x16",
+    20 to "20x20",
+    24 to "24x24",
+    28 to "28x28",
+    32 to "32x32",
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     var zuLoeschendesRaetsel by remember { mutableStateOf<CrosswordPuzzle?>(null) }
+    var groessenDialog by remember { mutableStateOf(false) }
+    var groessenWahl by remember { mutableStateOf(0) }
+    var erfolgeDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -102,7 +120,10 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Button(
-                onClick = { viewModel.generateNewPuzzle() },
+                onClick = {
+                    groessenWahl = state.rasterGroesse
+                    groessenDialog = true
+                },
                 enabled = !state.isGenerating && !state.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -152,6 +173,25 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                 }
             }
 
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Erfolge", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Punkte: ${state.punkte}", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        "${state.freigeschalteteErfolge.size} von ${ERFOLGE.size} Erfolgen freigeschaltet",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    LinearProgressIndicator(
+                        progress = { state.freigeschalteteErfolge.size / ERFOLGE.size.toFloat() },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    TextButton(onClick = { erfolgeDialog = true }) { Text("Erfolge ansehen") }
+                }
+            }
+
             Text(
                 text = "Gespeicherte Rätsel",
                 style = MaterialTheme.typography.headlineSmall,
@@ -191,6 +231,86 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             },
             dismissButton = {
                 TextButton(onClick = { zuLoeschendesRaetsel = null }) { Text("Abbrechen") }
+            },
+        )
+    }
+
+    // Auswahl vor dem Rätsel: Größe für dieses eine Rätsel festlegen.
+    if (groessenDialog) {
+        AlertDialog(
+            onDismissRequest = { groessenDialog = false },
+            title = { Text("Neues Rätsel") },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 340.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    Text("Wähle die Rastergröße für dieses Rätsel.")
+                    RASTER_AUSWAHL.forEach { (wert, beschriftung) ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { groessenWahl = wert },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(
+                                selected = groessenWahl == wert,
+                                onClick = { groessenWahl = wert },
+                            )
+                            Text(beschriftung)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    groessenDialog = false
+                    viewModel.generateNewPuzzle(groessenWahl)
+                }) { Text("Rätsel erstellen") }
+            },
+            dismissButton = {
+                TextButton(onClick = { groessenDialog = false }) { Text("Abbrechen") }
+            },
+        )
+    }
+
+    if (erfolgeDialog) {
+        AlertDialog(
+            onDismissRequest = { erfolgeDialog = false },
+            title = { Text("Erfolge") },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 380.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text("Punkte: ${state.punkte}", fontWeight = FontWeight.Bold)
+                    ERFOLGE.forEach { erfolg ->
+                        val frei = erfolg.id in state.freigeschalteteErfolge
+                        Row(verticalAlignment = Alignment.Top) {
+                            Text(
+                                text = if (frei) "✓" else "○",
+                                fontWeight = FontWeight.Bold,
+                                color = if (frei) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.width(28.dp),
+                            )
+                            Column {
+                                Text(erfolg.titel, fontWeight = FontWeight.Bold)
+                                Text(erfolg.beschreibung, style = MaterialTheme.typography.bodySmall)
+                                Text("+${erfolg.punkte} Punkte", style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { erfolgeDialog = false }) { Text("Schließen") }
             },
         )
     }
