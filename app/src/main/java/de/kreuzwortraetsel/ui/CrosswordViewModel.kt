@@ -49,10 +49,18 @@ data class CrosswordUiState(
     val automatischeUpdatePruefung: Boolean = true,
     val falscheWoerterMarkieren: Boolean = true,
     val bestaetigteAusblenden: Boolean = true,
+    val fragelisteAnzeigen: Boolean = true,
     val rasterGroesse: Int = 0,
+    val bestaetigtesWort: BestaetigungsEreignis? = null,
 ) {
     enum class Screen { HOME, GAME, SETTINGS }
 }
+
+/** Ein gerade als richtig bestätigtes Wort für Animation und Herauszoomen. */
+data class BestaetigungsEreignis(
+    val id: Long,
+    val zellen: Set<Pair<Int, Int>>,
+)
 
 /** Ein vollständig ausgefülltes, aber falsches Wort für die kurze Fehler-Animation. */
 data class FalschesWortEreignis(
@@ -77,6 +85,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             automatischeUpdatePruefung = einstellungen.getBoolean(AUTO_UPDATE_SCHLUESSEL, true),
             falscheWoerterMarkieren = einstellungen.getBoolean(FALSCHE_WOERTER_SCHLUESSEL, true),
             bestaetigteAusblenden = einstellungen.getBoolean(AUSBLENDEN_SCHLUESSEL, true),
+            fragelisteAnzeigen = einstellungen.getBoolean(FRAGELISTE_SCHLUESSEL, true),
             rasterGroesse = einstellungen.getInt(RASTER_SCHLUESSEL, 0),
         ),
     )
@@ -85,6 +94,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     /** Serieller Speicherauftrag: verhindert, dass sich Schreibvorgänge überholen. */
     private val saveChannel = Channel<CrosswordPuzzle>(Channel.UNLIMITED)
     private var falschZaehler = 0L
+    private var bestaetigungsZaehler = 0L
 
     init {
         refreshSavedPuzzles()
@@ -121,7 +131,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             val result = runCatching {
                 val pool = withContext(Dispatchers.IO) { wordPool }
                 val bevorzugt = _state.value.rasterGroesse
-                generator.generate(pool, size = if (bevorzugt in listOf(10, 12)) bevorzugt else listOf(10, 12).random())
+                generator.generate(pool, size = if (bevorzugt in RASTER_GROESSEN) bevorzugt else RASTER_GROESSEN.random())
             }
             result.fold(
                 onSuccess = { puzzle ->
@@ -263,10 +273,19 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update { it.copy(bestaetigteAusblenden = an) }
     }
 
+    fun setFragelisteAnzeigen(an: Boolean) {
+        einstellungen.edit().putBoolean(FRAGELISTE_SCHLUESSEL, an).apply()
+        _state.update { it.copy(fragelisteAnzeigen = an) }
+    }
+
     fun setRasterGroesse(groesse: Int) {
-        val wert = if (groesse in listOf(10, 12)) groesse else 0
+        val wert = if (groesse in RASTER_GROESSEN) groesse else 0
         einstellungen.edit().putInt(RASTER_SCHLUESSEL, wert).apply()
         _state.update { it.copy(rasterGroesse = wert) }
+    }
+
+    fun clearBestaetigung() {
+        _state.update { it.copy(bestaetigtesWort = null) }
     }
 
     /** Bestätigt das aktive Wort (Enter-Taste) und blendet es aus der Übersicht aus. */
@@ -304,6 +323,10 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             it.copy(
                 puzzle = aktualisiert,
                 meldung = "Wort bestätigt.",
+                bestaetigtesWort = BestaetigungsEreignis(
+                    id = ++bestaetigungsZaehler,
+                    zellen = zellen.toSet(),
+                ),
                 direction = naechste?.direction ?: it.direction,
                 clueTab = naechste?.direction ?: it.clueTab,
                 activeNumber = naechste?.number ?: it.activeNumber,
@@ -643,5 +666,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         const val FALSCHE_WOERTER_SCHLUESSEL = "falsche_woerter_markieren"
         const val AUSBLENDEN_SCHLUESSEL = "bestaetigte_ausblenden"
         const val RASTER_SCHLUESSEL = "raster_groesse"
+        const val FRAGELISTE_SCHLUESSEL = "frageliste_anzeigen"
+        val RASTER_GROESSEN = listOf(10, 12, 14, 16)
     }
 }

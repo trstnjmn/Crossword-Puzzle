@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.3-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.3-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.4-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.4-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.3-release.apk
+adb install apk/Kreuzwortraetsel-1.4-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -27,7 +27,7 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 
 ## Funktionen
 
-- Dynamisch erzeugte Kreuzworträtsel (10x10 oder 12x12) aus `words.json` mit
+- Dynamisch erzeugte Kreuzworträtsel (10x10, 12x12, 14x14 oder 16x16) aus `words.json` mit
   200 deutschen Wörtern (Länge 3–9, normalisierte Umlaute/ß: `AE`, `OE`, `UE`, `SS`).
   Der Generator läuft auf `Dispatchers.Default` mit Zeit- und Wiederholungsgrenzen und
   beachtet echte Kreuzungen, Freizellen vor/nach jedem Wort sowie das Verbot
@@ -39,28 +39,36 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
 - Startbildschirm mit Logo, `"Neues Rätsel generieren"`, `"Gespeicherte Rätsel"`,
   Fortschritt, Hinweisanzahl, Status `"Gelöst"`/`"Offen"`, `"Weiterspielen"`,
   `"Löschen"` mit Bestätigungsdialog.
-- Spielbildschirm ohne Kopfzeile (Zurück über die Android-Navigation): Hinweistexte
+- Spielbildschirm ohne Titelleiste (Zurück über die Android-Navigation): Hinweistexte
   stehen wie beim klassischen Kreuzworträtsel direkt in der Zelle vor dem Wort, mit
   Pfeil `▶` (waagerecht) bzw. `▼` (senkrecht); ein Tipp auf die Hinweiszelle springt
-  zum Wort. Kompakte Fragenleiste mit Vor/Zurück und Richtungswechsel, Reiter
+  zum Wort. Die kompakte Fragenleiste mit Vor/Zurück und Richtungswechsel bleibt beim
+  Scrollen oben stehen (wie ein Header). Dazu wahlweise die Reiter
   `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"` und Dialog
-  `"Glückwunsch! Rätsel gelöst!"`.
+  `"Glückwunsch! Rätsel gelöst!"`. Alle Schriftgrößen im Raster (Hinweistext, Pfeile,
+  Ziffern, Buchstaben) werden aus der tatsächlichen Kachelgröße berechnet.
+- **Zoomen und Wischen** im Raster: mit zwei Fingern zoomen, mit einem Finger
+  verschieben. Ist vergrößert, läuft das Bild beim Tippen/Eingeben so mit, dass der
+  aktuelle Buchstabe in der Mitte steht. Wird ein Wort bestätigt, zoomt die Ansicht
+  so weit heraus, dass das ganze Wort sichtbar ist.
 - Klare Farbcodierung, damit Wortgrenzen sofort erkennbar sind: helle Zellen =
-  beschreibbar, blaugrau = Hinweistext, dunkelblau = nicht beschreibbar, grün =
+  beschreibbar, gelb = Hinweistext, dunkelblau = nicht beschreibbar, grün =
   aktives Wort, blau = ausgewählte Zelle, orange = aufgedeckter Hinweisbuchstabe,
   rot = falsches Wort. Eine Legende gibt es in den Einstellungen.
 - Wortbestätigung mit der **Enter-Taste** (Hardware-Tastatur, Android-Tastatur über
   die Done/Absenden-Taste oder die ✓-Taste der eingebauten Tastatur). Ist das Wort
-  richtig, verschwindet es aus der Übersicht unterhalb des Rasters; bei einem
-  falschen Wort erscheint die rote Wackel-Anzeige.
+  richtig, gibt es eine grüne Bestätigungsanimation mit ✓, es verschwindet aus der
+  Übersicht unterhalb des Rasters und die Ansicht zoomt auf das ganze Wort heraus;
+  bei einem falschen Wort erscheint die rote Wackel-Anzeige.
 - Tastatur wählbar in den Einstellungen: eingebaute deutsche QWERTZ-Tastatur
   (mit Abstand zur Android-Navigationsleiste) oder die normale Android-Tastatur.
 - Ist ein Wort vollständig, aber falsch ausgefüllt, wird es kurz rot und wackelt;
   anschließend werden nur die falschen Buchstaben entfernt. Nach einem aufgedeckten
   Hinweis rückt die Auswahl automatisch zur nächsten freien Zelle weiter.
-- Einstellungsseite (`"Einstellungen"` über das Zahnrad): manuelle Updateprüfung,
-  automatische Prüfung beim Start, Tastaturwahl, bestätigte Wörter ausblenden,
-  falsche Wörter sofort markieren, Rastergröße (Zufall/10x10/12x12) und Farblegende.
+- Einstellungsseite (`"Einstellungen"` über das Zahnrad): **einziger Ort für die
+  Updateprüfung**, automatische Prüfung beim Start, Tastaturwahl, Frageliste unter dem
+  Rätsel ein-/ausblenden, bestätigte Wörter ausblenden, falsche Wörter sofort
+  markieren, Rastergröße (Zufall/10x10/12x12/14x14/16x16) und Farblegende.
   Alle Einstellungen werden dauerhaft gespeichert.
 - Automatische In-App-Updates über `update.json`.
 
@@ -72,8 +80,8 @@ vergleicht `versionCode` mit der installierten Version. Ist eine neuere Version
 vorhanden, erscheint der Dialog **„Update verfügbar"** mit **„Herunterladen &
 installieren"**. Die APK wird heruntergeladen (Fortschrittsanzeige) und anschließend
 der Android-Installationsdialog geöffnet – eine stille Installation ist auf Android
-nicht erlaubt. Über das Update-Symbol in der Titelleiste oder die Schaltfläche
-**„Jetzt nach Updates suchen"** in den Einstellungen kann jederzeit manuell geprüft werden.
+nicht erlaubt. Über die Schaltfläche **„Jetzt nach Updates suchen"** in den
+Einstellungen kann jederzeit manuell geprüft werden.
 
 Ein neues Update veröffentlichen:
 

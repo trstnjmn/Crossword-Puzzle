@@ -134,6 +134,11 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     an = state.falscheWoerterMarkieren,
                     onChanged = { viewModel.setFalscheWoerterMarkieren(it) },
                 )
+                Schalter(
+                    text = "Frageliste unter dem Rätsel anzeigen",
+                    an = state.fragelisteAnzeigen,
+                    onChanged = { viewModel.setFragelisteAnzeigen(it) },
+                )
             }
 
             Abschnitt("Neue Rätsel") {
@@ -153,11 +158,26 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                     gewaehlt = state.rasterGroesse == 12,
                     onClick = { viewModel.setRasterGroesse(12) },
                 )
+                Auswahl(
+                    text = "Immer 14x14",
+                    gewaehlt = state.rasterGroesse == 14,
+                    onClick = { viewModel.setRasterGroesse(14) },
+                )
+                Auswahl(
+                    text = "Immer 16x16",
+                    gewaehlt = state.rasterGroesse == 16,
+                    onClick = { viewModel.setRasterGroesse(16) },
+                )
+                Text(
+                    "Mit zwei Fingern zoomen, mit einem Finger verschieben. " +
+                        "Bei Vergrößerung folgt das Raster dem aktuellen Buchstaben.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
 
             Abschnitt("Farben im Raster") {
                 FarbLegende(Eingabefarbe, "Hell: hier darfst du Buchstaben eingeben")
-                FarbLegende(Hinweiszellenfarbe, "Blaugrau: Hinweistext mit Pfeil")
+                FarbLegende(Hinweiszellenfarbe, "Gelb: Hinweistext mit Pfeil")
                 FarbLegende(Blockfarbe, "Dunkelblau: Zelle wird nicht beschrieben")
                 FarbLegende(Aktivfarbe, "Grün: aktives Wort")
                 FarbLegende(Auswahlfarbe, "Blau: ausgewählte Zelle")

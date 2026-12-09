@@ -27,7 +27,7 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
         size: Int = if (random.nextBoolean()) 10 else 12,
         maxDurationMs: Long = DEFAULT_MAX_DURATION_MS,
     ): CrosswordPuzzle = withContext(Dispatchers.Default) {
-        require(size == 10 || size == 12) { "Nur Raster der Größe 10 oder 12 sind erlaubt." }
+        require(size in erlaubteGroessen) { "Nur Raster der Größe 10, 12, 14 oder 16 sind erlaubt." }
         val entries = wordPool
             .asSequence()
             .map { WordEntry(it.word.trim().uppercase(), it.clue.trim()) }
@@ -249,7 +249,12 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
         Direction.DOWN -> Direction.ACROSS
     }
 
-    private fun targetWordCount(size: Int): Int = if (size == 10) 10 else 12
+    private fun targetWordCount(size: Int): Int = when {
+        size <= 10 -> 10
+        size <= 12 -> 12
+        size <= 14 -> 14
+        else -> 16
+    }
 
     /** Internes Arbeitsraster: Buchstaben und Richtungszugehörigkeit pro Zelle. */
     private class Grid(val size: Int) {
@@ -338,5 +343,6 @@ class CrosswordGenerator(private val random: Random = Random.Default) {
         const val ATTEMPT_MS = 140L
         const val DEFAULT_MAX_DURATION_MS = 900L
         const val MAX_CROSSINGS = 3
+        val erlaubteGroessen = listOf(10, 12, 14, 16)
     }
 }

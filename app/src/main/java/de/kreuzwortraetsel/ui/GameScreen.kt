@@ -6,6 +6,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -55,10 +57,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -67,6 +71,8 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -74,9 +80,12 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import de.kreuzwortraetsel.domain.model.ClueItem
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
@@ -134,33 +143,46 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             if (puzzle == null) {
                 Text("Rätsel wird geladen …", modifier = Modifier.align(Alignment.Center))
             } else {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Statuszeile(state = state, viewModel = viewModel)
-                    state.meldung?.let { text ->
-                        Text(
-                            text = text,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    AktiveFrage(state = state, puzzle = puzzle, viewModel = viewModel)
-                    Raster(state = state, puzzle = puzzle, viewModel = viewModel)
-                    Button(
-                        onClick = { viewModel.revealLetterHint() },
-                        modifier = Modifier.fillMaxWidth(),
+                // Der obere Bereich bleibt stehen und verhält sich wie ein Header:
+                // Status und aktiver Hinweis verschwinden beim Scrollen nicht.
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Icon(Icons.Filled.Lightbulb, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text("Hinweis: Buchstabe aufdecken")
+                        Statuszeile(state = state, viewModel = viewModel)
+                        state.meldung?.let { text ->
+                            Text(
+                                text = text,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        AktiveFrage(state = state, puzzle = puzzle, viewModel = viewModel)
                     }
-                    Fragenlisten(state = state, puzzle = puzzle, viewModel = viewModel)
-                    Spacer(Modifier.height(4.dp))
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Raster(state = state, puzzle = puzzle, viewModel = viewModel)
+                        Button(
+                            onClick = { viewModel.revealLetterHint() },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(Icons.Filled.Lightbulb, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Hinweis: Buchstabe aufdecken")
+                        }
+                        if (state.fragelisteAnzeigen) {
+                            Fragenlisten(state = state, puzzle = puzzle, viewModel = viewModel)
+                        }
+                        Spacer(Modifier.height(4.dp))
+                    }
                 }
             }
         }
@@ -344,23 +366,134 @@ private fun Raster(
 
     val falschesWort = state.falschesWort
     val falscheZellen = remember(falschesWort) { falschesWort?.zellen ?: emptySet() }
+    val bestaetigung = state.bestaetigtesWort
+    val bestaetigteZellen = remember(bestaetigung) { bestaetigung?.zellen ?: emptySet() }
+
     val wackeln = remember { Animatable(0f) }
-    LaunchedEffect(falschesWort?.id) {
-        if (falschesWort == null) return@LaunchedEffect
-        for (wert in listOf(-7f, 7f, -6f, 6f, -3f, 3f, 0f)) {
-            wackeln.animateTo(wert, tween(durationMillis = 55))
-        }
-        delay(220)
-        viewModel.clearFalschesWort()
-    }
+    val puls = remember { Animatable(0f) }
+    val massstab = remember { Animatable(1f) }
+    val versatzX = remember { Animatable(0f) }
+    val versatzY = remember { Animatable(0f) }
+    var gezoomt by remember { mutableStateOf(false) }
+    val animationsScope = rememberCoroutineScope()
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .background(MaterialTheme.colorScheme.outline),
+            .background(MaterialTheme.colorScheme.outline)
+            .clipToBounds(),
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        val rasterPx = with(LocalDensity.current) { maxWidth.toPx() }
+        val zellenPx = rasterPx / puzzle.size
+        // Alle Schriftgrößen richten sich nach der tatsächlichen Kachelgröße:
+        // auf kleinen Displays und bei großen Rastern bleibt alles lesbar.
+        val zellenDpWert = maxWidth.value / puzzle.size
+        val schriftHinweis = (zellenDpWert * 0.19f).sp
+        val zeilenHoehe = schriftHinweis * 1.12f
+        val schriftPfeil = (zellenDpWert * 0.25f).sp
+        val schriftBuchstabe = (zellenDpWert * 0.58f).sp
+        val schriftNummer = (zellenDpWert * 0.25f).sp
+
+        // Kamerafahrt: bei Vergrößerung wandert der aktuelle Buchstabe in die Mitte.
+        LaunchedEffect(state.selectedRow, state.selectedCol, gezoomt) {
+            if (!gezoomt || state.bestaetigtesWort != null) return@LaunchedEffect
+            val s = massstab.value
+            val grenze = (s - 1f) * rasterPx / 2f
+            val zielX = -((state.selectedCol + 0.5f) * zellenPx - rasterPx / 2f) * s
+            val zielY = -((state.selectedRow + 0.5f) * zellenPx - rasterPx / 2f) * s
+            coroutineScope {
+                launch { versatzX.animateTo(zielX.coerceIn(-grenze, grenze), tween(220)) }
+                launch { versatzY.animateTo(zielY.coerceIn(-grenze, grenze), tween(220)) }
+            }
+        }
+
+        LaunchedEffect(falschesWort?.id) {
+            if (falschesWort == null) return@LaunchedEffect
+            for (wert in listOf(-7f, 7f, -6f, 6f, -3f, 3f, 0f)) {
+                wackeln.animateTo(wert, tween(durationMillis = 55))
+            }
+            delay(220)
+            viewModel.clearFalschesWort()
+        }
+
+        // Bestätigungsanimation und Herauszoomen, bis das ganze Wort sichtbar ist.
+        LaunchedEffect(bestaetigung?.id) {
+            val ereignis = bestaetigung ?: return@LaunchedEffect
+            launch {
+                puls.animateTo(1f, tween(180))
+                puls.animateTo(0f, tween(420))
+            }
+            val zellen = ereignis.zellen
+            val minR = zellen.minOf { it.first }
+            val maxR = zellen.maxOf { it.first }
+            val minC = zellen.minOf { it.second }
+            val maxC = zellen.maxOf { it.second }
+            val breite = (maxC - minC + 1) * zellenPx
+            val hoehe = (maxR - minR + 1) * zellenPx
+            val passt = (rasterPx * 0.88f / maxOf(breite, hoehe)).coerceIn(1f, 4f)
+            val neu = minOf(massstab.value, passt).coerceAtLeast(1f)
+            massstab.animateTo(neu, tween(380))
+            val grenze = (neu - 1f) * rasterPx / 2f
+            val mitteX = ((minC + maxC + 1) / 2f) * zellenPx - rasterPx / 2f
+            val mitteY = ((minR + maxR + 1) / 2f) * zellenPx - rasterPx / 2f
+            coroutineScope {
+                launch { versatzX.animateTo((-mitteX * neu).coerceIn(-grenze, grenze), tween(300)) }
+                launch { versatzY.animateTo((-mitteY * neu).coerceIn(-grenze, grenze), tween(300)) }
+            }
+            gezoomt = neu > 1.01f
+            delay(160)
+            viewModel.clearBestaetigung()
+        }
+
+        val gesten = Modifier
+            .pointerInput(rasterPx) {
+                // Zwei Finger zoomen, ein Finger verschiebt das Raster.
+                detectTransformGestures(panZoomLock = false) { _, pan, zoom, _ ->
+                    val neu = (massstab.value * zoom).coerceIn(1f, 4f)
+                    val grenze = (neu - 1f) * rasterPx / 2f
+                    animationsScope.launch {
+                        massstab.snapTo(neu)
+                        versatzX.snapTo((versatzX.value + pan.x * neu).coerceIn(-grenze, grenze))
+                        versatzY.snapTo((versatzY.value + pan.y * neu).coerceIn(-grenze, grenze))
+                    }
+                    gezoomt = neu > 1.01f
+                }
+            }
+            .pointerInput(rasterPx, state.direction, puzzle, hinweisZellen) {
+                // Tipps werden unter Berücksichtigung von Zoom und Verschiebung
+                // auf die richtige Zelle umgerechnet.
+                detectTapGestures { position ->
+                    val s = massstab.value
+                    val lokalX = (position.x - rasterPx / 2f - versatzX.value) / s + rasterPx / 2f
+                    val lokalY = (position.y - rasterPx / 2f - versatzY.value) / s + rasterPx / 2f
+                    val spalte = (lokalX / zellenPx).toInt()
+                    val zeile = (lokalY / zellenPx).toInt()
+                    if (zeile !in 0 until puzzle.size || spalte !in 0 until puzzle.size) {
+                        return@detectTapGestures
+                    }
+                    val hinweise = hinweisZellen[zeile to spalte] ?: emptyList()
+                    if (hinweise.isNotEmpty()) {
+                        val ziel = hinweise.firstOrNull { it.direction != state.direction }
+                            ?: hinweise.first()
+                        viewModel.selectClue(ziel)
+                    } else {
+                        viewModel.selectCell(zeile, spalte)
+                    }
+                }
+            }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(gesten)
+                .graphicsLayer {
+                    scaleX = massstab.value
+                    scaleY = massstab.value
+                    translationX = versatzX.value
+                    translationY = versatzY.value
+                },
+        ) {
             for (zeile in 0 until puzzle.size) {
                 Row(modifier = Modifier.weight(1f)) {
                     for (spalte in 0 until puzzle.size) {
@@ -372,19 +505,16 @@ private fun Raster(
                             ausgewaehlt = state.selectedRow == zeile && state.selectedCol == spalte,
                             imAktivenWort = (zeile to spalte) in aktiveZellen,
                             istFalsch = (zeile to spalte) in falscheZellen,
+                            bestaetigt = (zeile to spalte) in bestaetigteZellen,
+                            puls = { puls.value },
                             wackelVersatz = { wackeln.value },
+                            schriftHinweis = schriftHinweis,
+                            zeilenHoehe = zeilenHoehe,
+                            schriftPfeil = schriftPfeil,
+                            schriftBuchstabe = schriftBuchstabe,
+                            schriftNummer = schriftNummer,
                             aktiverHinweis = hinweise.any {
                                 it.number == state.activeNumber && it.direction == state.direction
-                            },
-                            onClick = {
-                                if (hinweise.isNotEmpty()) {
-                                    val ziel = hinweise.firstOrNull {
-                                        it.direction != state.direction
-                                    } ?: hinweise.first()
-                                    viewModel.selectClue(ziel)
-                                } else {
-                                    viewModel.selectCell(zeile, spalte)
-                                }
                             },
                         )
                     }
@@ -401,9 +531,15 @@ private fun RowScope.Zelle(
     ausgewaehlt: Boolean,
     imAktivenWort: Boolean,
     istFalsch: Boolean,
+    bestaetigt: Boolean,
+    puls: () -> Float,
     wackelVersatz: () -> Float,
     aktiverHinweis: Boolean,
-    onClick: () -> Unit,
+    schriftHinweis: TextUnit,
+    zeilenHoehe: TextUnit,
+    schriftPfeil: TextUnit,
+    schriftBuchstabe: TextUnit,
+    schriftNummer: TextUnit,
 ) {
     val istHinweisZelle = zelle.isBlocked && hinweise.isNotEmpty()
     val hintergrund = when {
@@ -427,8 +563,7 @@ private fun RowScope.Zelle(
             .padding(1.dp)
             .graphicsLayer { translationX = if (istFalsch) wackelVersatz() else 0f }
             .background(hintergrund)
-            .then(rahmen)
-            .clickable(onClick = onClick),
+            .then(rahmen),
         contentAlignment = Alignment.Center,
     ) {
         if (istHinweisZelle) {
@@ -441,8 +576,8 @@ private fun RowScope.Zelle(
                 hinweise.take(2).forEach { hinweis ->
                     Text(
                         text = hinweis.text,
-                        fontSize = 5.5.sp,
-                        lineHeight = 6.2.sp,
+                        fontSize = schriftHinweis,
+                        lineHeight = zeilenHoehe,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
                         color = Zellentextfarbe,
@@ -454,8 +589,8 @@ private fun RowScope.Zelle(
             hinweise.take(2).forEach { hinweis ->
                 Text(
                     text = if (hinweis.direction == Direction.ACROSS) "▶" else "▼",
-                    fontSize = 8.sp,
-                    lineHeight = 8.sp,
+                    fontSize = schriftPfeil,
+                    lineHeight = schriftPfeil,
                     color = Zellentextfarbe,
                     modifier = Modifier.align(
                         if (hinweis.direction == Direction.ACROSS) {
@@ -470,8 +605,8 @@ private fun RowScope.Zelle(
             zelle.number?.let { nummer ->
                 Text(
                     text = nummer.toString(),
-                    fontSize = 9.sp,
-                    lineHeight = 9.sp,
+                    fontSize = schriftNummer,
+                    lineHeight = schriftNummer,
                     color = Zellentextfarbe,
                     modifier = Modifier
                         .align(Alignment.TopStart)
@@ -481,7 +616,7 @@ private fun RowScope.Zelle(
             zelle.userChar?.let { buchstabe ->
                 Text(
                     text = buchstabe.toString(),
-                    fontSize = 20.sp,
+                    fontSize = schriftBuchstabe,
                     fontWeight = FontWeight.Bold,
                     color = when {
                         istFalsch -> Color.White
@@ -489,6 +624,22 @@ private fun RowScope.Zelle(
                         else -> Zellentextfarbe
                     },
                     textAlign = TextAlign.Center,
+                )
+            }
+        }
+        if (bestaetigt) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = puls() }
+                    .background(Color(0xFFA5D6A7)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "✓",
+                    fontSize = schriftBuchstabe,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF1B5E20),
                 )
             }
         }

@@ -52,7 +52,7 @@ class CrosswordGeneratorTest {
         val generator = CrosswordGenerator(Random(2026))
         val ids = mutableSetOf<String>()
         repeat(15) { durchlauf ->
-            val groesse = if (durchlauf % 2 == 0) 10 else 12
+            val groesse = listOf(10, 12, 14, 16)[durchlauf % 4]
             val raetsel = runBlocking { generator.generate(pool, size = groesse) }
             assertTrue("Rätsel-IDs müssen eindeutig sein", ids.add(raetsel.id))
             pruefeRegeln(raetsel, pool)
@@ -62,7 +62,7 @@ class CrosswordGeneratorTest {
     private fun pruefeRegeln(raetsel: CrosswordPuzzle, pool: List<WordEntry>) {
         val groesse = raetsel.size
         val woerter = pool.associateBy { it.word }
-        assertTrue("Nur 10x10 oder 12x12", groesse == 10 || groesse == 12)
+        assertTrue("Nur 10x10, 12x12, 14x14 oder 16x16", groesse in listOf(10, 12, 14, 16))
         assertEquals(groesse * groesse, raetsel.cells.size)
         assertEquals(0, raetsel.hintsUsed)
         assertFalse(raetsel.isCompleted)

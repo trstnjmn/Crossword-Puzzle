@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -82,12 +81,6 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Spacer(Modifier.width(12.dp))
-                    }
-                    IconButton(
-                        onClick = { viewModel.checkForUpdates() },
-                        enabled = !state.isCheckingUpdate && !state.isDownloadingUpdate,
-                    ) {
-                        Icon(Icons.Filled.SystemUpdate, contentDescription = "Nach Updates suchen")
                     }
                     IconButton(onClick = { viewModel.openSettings() }) {
                         Icon(Icons.Filled.Settings, contentDescription = "Einstellungen")
