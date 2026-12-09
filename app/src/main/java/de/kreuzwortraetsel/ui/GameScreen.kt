@@ -1,6 +1,5 @@
 package de.kreuzwortraetsel.ui
 
-import android.view.KeyEvent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,15 +28,10 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SwapHoriz
@@ -63,25 +56,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
@@ -94,16 +77,24 @@ import de.kreuzwortraetsel.domain.model.ClueItem
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Direction
+import de.kreuzwortraetsel.domain.model.Spielmodus
 
-// Klare Farbcodierung: helle Zellen = beschreibbar, blaugrau = Hinweistext,
-// dunkles Schieferblau = nicht beschreibbare Zellen, Grün = aktives Wort,
-// Blau = ausgewählte Zelle, Rot = falsches Wort, Orange = aufgedeckter Hinweis.
-private val Tastaturzeilen = listOf("QWERTZUIOP", "ASDFGHJKL", "YXCVBNM")
 // Ab dieser Kachelgröße bleiben Buchstaben auf dem Handy gut lesbar.
 private const val MIN_ZELLEN_DP = 22f
 
 @Composable
 fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
+    when (state.puzzle?.mode) {
+        Spielmodus.ZAHLENRAETSEL -> {
+            CodewortScreen(state = state, viewModel = viewModel)
+            return
+        }
+        Spielmodus.BUCHSTABENSALAT -> {
+            BuchstabensalatScreen(state = state, viewModel = viewModel)
+            return
+        }
+        else -> Unit
+    }
     val puzzle = state.puzzle
     val tastaturSteuerung = LocalSoftwareKeyboardController.current
     LaunchedEffect(state.systemTastatur) {
@@ -125,25 +116,7 @@ fun GameScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                 .padding(innereAbstaende)
                 .fillMaxSize()
                 .imePadding()
-                .onPreviewKeyEvent { ereignis ->
-                    if (ereignis.type != KeyEventType.KeyUp) return@onPreviewKeyEvent false
-                    val code = ereignis.key.keyCode.toInt()
-                    when {
-                        code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z -> {
-                            viewModel.onLetter(('A'.code + code - KeyEvent.KEYCODE_A).toChar())
-                            true
-                        }
-                        code == KeyEvent.KEYCODE_DEL -> {
-                            viewModel.onBackspace()
-                            true
-                        }
-                        code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                            viewModel.confirmWord()
-                            true
-                        }
-                        else -> false
-                    }
-                },
+                .spielTastenEingabe(viewModel),
         ) {
             if (state.systemTastatur) {
                 SystemtastaturEingabe(viewModel = viewModel, anfrage = state.tastaturAnfrage)
@@ -304,54 +277,6 @@ private fun AktiveFrage(
         }
     }
 }
-
-/** Unsichtbares Textfeld, das die Android-Standardtastatur (IME) öffnet. */
-@Composable
-private fun SystemtastaturEingabe(viewModel: CrosswordViewModel, anfrage: Long) {
-    val fokus = remember { FocusRequester() }
-    val tastaturSteuerung = LocalSoftwareKeyboardController.current
-    var feld by remember {
-        mutableStateOf(TextFieldValue(ANKER, androidx.compose.ui.text.TextRange(ANKER.length)))
-    }
-
-    // Beim Start und bei jedem Tipp auf eine Zelle/Hinweis wird Fokus und
-    // Tastatur neu angefordert, falls die IME zwischendurch geschlossen wurde.
-    LaunchedEffect(anfrage) {
-        fokus.requestFocus()
-        tastaturSteuerung?.show()
-    }
-    LaunchedEffect(feld) {
-        val text = feld.text
-        if (text != ANKER) {
-            if (text.contains('\n')) {
-                viewModel.confirmWord()
-            } else if (text.length < ANKER.length) {
-                viewModel.onBackspace()
-            } else {
-                text.removePrefix(ANKER).forEach { zeichen ->
-                    if (zeichen.isLetter()) viewModel.onLetter(zeichen)
-                }
-            }
-            feld = TextFieldValue(ANKER, androidx.compose.ui.text.TextRange(ANKER.length))
-        }
-    }
-    BasicTextField(
-        value = feld,
-        onValueChange = { feld = it },
-        modifier = Modifier
-            .size(1.dp)
-            .alpha(0f)
-            .focusRequester(fokus),
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.Characters,
-            imeAction = ImeAction.Done,
-        ),
-        keyboardActions = KeyboardActions(onDone = { viewModel.confirmWord() }),
-        singleLine = true,
-    )
-}
-
-private const val ANKER = " "
 
 @Composable
 private fun Raster(
@@ -785,82 +710,5 @@ private fun Fragezeile(frage: ClueItem, aktiv: Boolean, onClick: () -> Unit) {
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-/** Eingebaute deutsche Bildschirmtastatur (QWERTZ, A–Z und Rücktaste). */
-@Composable
-private fun Tastatur(viewModel: CrosswordViewModel) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(horizontal = 3.dp, vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
-    ) {
-        Tastaturzeilen.forEachIndexed { index, zeile ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                zeile.forEach { buchstabe ->
-                    Taste(
-                        modifier = Modifier.weight(1f),
-                        inhalt = { Text(buchstabe.toString(), fontWeight = FontWeight.Bold) },
-                        beschreibung = "Buchstabe $buchstabe",
-                        onClick = { viewModel.onLetter(buchstabe) },
-                    )
-                }
-                if (index == Tastaturzeilen.lastIndex) {
-                    Taste(
-                        modifier = Modifier.weight(1.5f),
-                        inhalt = {
-                            Icon(
-                                Icons.AutoMirrored.Filled.Backspace,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        },
-                        beschreibung = "Buchstabe löschen",
-                        onClick = { viewModel.onBackspace() },
-                    )
-                    Taste(
-                        modifier = Modifier.weight(1.5f),
-                        inhalt = {
-                            Icon(
-                                Icons.Filled.Check,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        },
-                        beschreibung = "Wort bestätigen",
-                        onClick = { viewModel.confirmWord() },
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun RowScope.Taste(
-    modifier: Modifier,
-    inhalt: @Composable () -> Unit,
-    beschreibung: String,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier = modifier
-            .height(38.dp)
-            .background(
-                color = MaterialTheme.colorScheme.surface,
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(5.dp),
-            )
-            .clickable(onClickLabel = beschreibung, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        inhalt()
     }
 }

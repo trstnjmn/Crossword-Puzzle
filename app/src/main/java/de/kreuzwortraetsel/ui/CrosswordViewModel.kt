@@ -6,13 +6,19 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.kreuzwortraetsel.data.repository.PuzzleRepository
 import de.kreuzwortraetsel.data.update.UpdateRepository
+import de.kreuzwortraetsel.domain.generator.BuchstabensalatGenerator
+import de.kreuzwortraetsel.domain.generator.CodewortGenerator
 import de.kreuzwortraetsel.domain.generator.CrosswordGenerator
 import de.kreuzwortraetsel.domain.model.ClueItem
 import de.kreuzwortraetsel.domain.model.CrosswordCell
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
 import de.kreuzwortraetsel.domain.model.Direction
+import de.kreuzwortraetsel.domain.model.Spielmodus
 import de.kreuzwortraetsel.domain.model.UpdateInfo
 import de.kreuzwortraetsel.domain.model.WordEntry
+import de.kreuzwortraetsel.domain.model.codeBelegung
+import de.kreuzwortraetsel.domain.model.codeZahlen
+import de.kreuzwortraetsel.domain.model.gegebeneCodes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -57,8 +63,8 @@ data class CrosswordUiState(
     val falscheWoerterMarkieren: Boolean = true,
     val bestaetigteAusblenden: Boolean = true,
     val fragelisteAnzeigen: Boolean = true,
-    val rasterGroesse: Int = 0,
     val bestaetigtesWort: BestaetigungsEreignis? = null,
+    val aktiverCode: Int? = null,
 ) {
     enum class Screen { HOME, GAME, SETTINGS }
 }
@@ -82,6 +88,8 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     private val repository = PuzzleRepository(application)
     private val updateRepository = UpdateRepository(application)
     private val generator = CrosswordGenerator()
+    private val codewortGenerator = CodewortGenerator()
+    private val salatGenerator = BuchstabensalatGenerator()
     private val poolJson = Json { ignoreUnknownKeys = true }
     private val wordPool: List<WordEntry> by lazy { loadWordPool() }
 
@@ -98,12 +106,13 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
                 bestaetigteWoerter = einstellungen.getInt(WOERTER_SCHLUESSEL, 0),
                 groesstesRaster = einstellungen.getInt(GROESSTES_RASTER_SCHLUESSEL, 0),
                 raetselOhneHinweise = einstellungen.getInt(OHNE_HILFE_SCHLUESSEL, 0),
+                geloesteZahlenraetsel = einstellungen.getInt(ZAHLEN_GELOEST_SCHLUESSEL, 0),
+                gefundeneSalatwoerter = einstellungen.getInt(SALAT_WOERTER_SCHLUESSEL, 0),
             ),
             automatischeUpdatePruefung = einstellungen.getBoolean(AUTO_UPDATE_SCHLUESSEL, true),
             falscheWoerterMarkieren = einstellungen.getBoolean(FALSCHE_WOERTER_SCHLUESSEL, true),
             bestaetigteAusblenden = einstellungen.getBoolean(AUSBLENDEN_SCHLUESSEL, true),
             fragelisteAnzeigen = einstellungen.getBoolean(FRAGELISTE_SCHLUESSEL, true),
-            rasterGroesse = einstellungen.getInt(RASTER_SCHLUESSEL, 0),
             dunkelModus = einstellungen.getInt(DUNKEL_SCHLUESSEL, 0),
         ),
     )
@@ -142,19 +151,25 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun generateNewPuzzle(groessenWunsch: Int? = null) {
+    fun generateNewPuzzle(groessenWunsch: Int? = null, modus: Spielmodus = Spielmodus.KLASSISCH) {
         if (_state.value.isGenerating) return
         viewModelScope.launch {
             _state.update { it.copy(isGenerating = true, errorMessage = null) }
             val result = runCatching {
                 val pool = withContext(Dispatchers.IO) { wordPool }
-                val groesse = when {
-                    groessenWunsch != null && groessenWunsch in RASTER_GROESSEN -> groessenWunsch
-                    groessenWunsch == 0 -> ZUFAELLIGE_GROESSEN.random()
-                    _state.value.rasterGroesse in RASTER_GROESSEN -> _state.value.rasterGroesse
-                    else -> ZUFAELLIGE_GROESSEN.random()
+                val groesse = if (groessenWunsch != null && groessenWunsch in RASTER_GROESSEN) {
+                    groessenWunsch
+                } else {
+                    ZUFAELLIGE_GROESSEN.random()
                 }
-                generator.generate(pool, size = groesse)
+                when (modus) {
+                    Spielmodus.KLASSISCH -> generator.generate(pool, size = groesse)
+                    // Große Zahlenraster wären auf dem Handy unlesbar.
+                    Spielmodus.ZAHLENRAETSEL -> codewortGenerator.generate(pool, size = groesse.coerceAtMost(16))
+                    Spielmodus.BUCHSTABENSALAT -> withContext(Dispatchers.Default) {
+                        salatGenerator.generate(pool)
+                    }
+                }
             }
             result.fold(
                 onSuccess = { puzzle ->
@@ -301,12 +316,6 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update { it.copy(fragelisteAnzeigen = an) }
     }
 
-    fun setRasterGroesse(groesse: Int) {
-        val wert = if (groesse in RASTER_GROESSEN) groesse else 0
-        einstellungen.edit().putInt(RASTER_SCHLUESSEL, wert).apply()
-        _state.update { it.copy(rasterGroesse = wert) }
-    }
-
     fun clearBestaetigung() {
         _state.update { it.copy(bestaetigtesWort = null) }
     }
@@ -344,6 +353,18 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         pruefeErfolge()
     }
 
+    /** Punkte und Statistik für ein im Buchstabensalat gefundenes Wort. */
+    private fun notiereGefundenesSalatwort() {
+        val statistik = _state.value.erfolgStatistik
+        val neu = statistik.copy(gefundeneSalatwoerter = statistik.gefundeneSalatwoerter + 1)
+        einstellungen.edit()
+            .putInt(SALAT_WOERTER_SCHLUESSEL, neu.gefundeneSalatwoerter)
+            .putInt(PUNKTE_SCHLUESSEL, _state.value.punkte + 10)
+            .apply()
+        _state.update { it.copy(punkte = it.punkte + 10, erfolgStatistik = neu) }
+        pruefeErfolge()
+    }
+
     /** Punkte und Statistik für ein gerade gelöstes Rätsel. */
     private fun notiereGeloestesRaetsel(puzzle: CrosswordPuzzle) {
         val statistik = _state.value.erfolgStatistik
@@ -352,12 +373,15 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             geloesteRaetsel = statistik.geloesteRaetsel + 1,
             groesstesRaster = maxOf(statistik.groesstesRaster, puzzle.size),
             raetselOhneHinweise = statistik.raetselOhneHinweise + if (ohneHilfe) 1 else 0,
+            geloesteZahlenraetsel = statistik.geloesteZahlenraetsel +
+                if (puzzle.mode == Spielmodus.ZAHLENRAETSEL) 1 else 0,
         )
         val bonus = 50 + if (ohneHilfe) 25 else 0
         einstellungen.edit()
             .putInt(GELOESTE_SCHLUESSEL, neu.geloesteRaetsel)
             .putInt(GROESSTES_RASTER_SCHLUESSEL, neu.groesstesRaster)
             .putInt(OHNE_HILFE_SCHLUESSEL, neu.raetselOhneHinweise)
+            .putInt(ZAHLEN_GELOEST_SCHLUESSEL, neu.geloesteZahlenraetsel)
             .putInt(PUNKTE_SCHLUESSEL, _state.value.punkte + bonus)
             .apply()
         _state.update { it.copy(punkte = it.punkte + bonus, erfolgStatistik = neu) }
@@ -435,19 +459,49 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private fun enterPuzzle(puzzle: CrosswordPuzzle) {
-        val first = puzzle.cluesFor(Direction.ACROSS).firstOrNull() ?: puzzle.clues.firstOrNull()
-        _state.update {
-            it.copy(
-                screen = CrosswordUiState.Screen.GAME,
-                puzzle = puzzle,
-                direction = first?.direction ?: Direction.ACROSS,
-                clueTab = first?.direction ?: Direction.ACROSS,
-                activeNumber = first?.number,
-                selectedRow = first?.startRow ?: 0,
-                selectedCol = first?.startCol ?: 0,
-                showCompletionDialog = false,
-                errorMessage = null,
-            )
+        when (puzzle.mode) {
+            Spielmodus.KLASSISCH -> {
+                val first = puzzle.cluesFor(Direction.ACROSS).firstOrNull() ?: puzzle.clues.firstOrNull()
+                _state.update {
+                    it.copy(
+                        screen = CrosswordUiState.Screen.GAME,
+                        puzzle = puzzle,
+                        direction = first?.direction ?: Direction.ACROSS,
+                        clueTab = first?.direction ?: Direction.ACROSS,
+                        activeNumber = first?.number,
+                        selectedRow = first?.startRow ?: 0,
+                        selectedCol = first?.startCol ?: 0,
+                        showCompletionDialog = false,
+                        errorMessage = null,
+                    )
+                }
+            }
+            Spielmodus.ZAHLENRAETSEL -> {
+                val erste = puzzle.cells.firstOrNull { !it.isBlocked && it.userChar == null }
+                    ?: puzzle.cells.firstOrNull { !it.isBlocked }
+                _state.update {
+                    it.copy(
+                        screen = CrosswordUiState.Screen.GAME,
+                        puzzle = puzzle,
+                        selectedRow = erste?.row ?: 0,
+                        selectedCol = erste?.col ?: 0,
+                        aktiverCode = erste?.number,
+                        showCompletionDialog = false,
+                        errorMessage = null,
+                    )
+                }
+            }
+            Spielmodus.BUCHSTABENSALAT -> {
+                _state.update {
+                    it.copy(
+                        screen = CrosswordUiState.Screen.GAME,
+                        puzzle = puzzle,
+                        aktiverCode = null,
+                        showCompletionDialog = false,
+                        errorMessage = null,
+                    )
+                }
+            }
         }
     }
 
@@ -527,6 +581,11 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
     fun onLetter(letter: Char) {
         val ch = letter.uppercaseChar()
         if (ch !in 'A'..'Z' || _state.value.falschesWort != null) return
+        if (_state.value.puzzle?.mode == Spielmodus.ZAHLENRAETSEL) {
+            weiseCodeZu(ch)
+            return
+        }
+        if (_state.value.puzzle?.mode == Spielmodus.BUCHSTABENSALAT) return
         val current = _state.value
         val puzzle = current.puzzle ?: return
         val clue = activeClue(puzzle, current) ?: return
@@ -560,6 +619,11 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun onBackspace() {
         if (_state.value.falschesWort != null) return
+        if (_state.value.puzzle?.mode == Spielmodus.ZAHLENRAETSEL) {
+            entferneCodeZuordnung()
+            return
+        }
+        if (_state.value.puzzle?.mode == Spielmodus.BUCHSTABENSALAT) return
         val current = _state.value
         val puzzle = current.puzzle ?: return
         val clue = activeClue(puzzle, current) ?: return
@@ -594,6 +658,17 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
      */
     fun revealLetterHint() {
         if (_state.value.falschesWort != null) return
+        when (_state.value.puzzle?.mode) {
+            Spielmodus.ZAHLENRAETSEL -> {
+                codeHinweis()
+                return
+            }
+            Spielmodus.BUCHSTABENSALAT -> {
+                salatHinweis()
+                return
+            }
+            else -> Unit
+        }
         val current = _state.value
         val puzzle = current.puzzle ?: return
         val clue = activeClue(puzzle, current)
@@ -641,6 +716,182 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
             advanceTo = targetIndex + 1,
             activeClue = targetClue,
         )
+    }
+
+    // ---------- Zahlenkreuzworträtsel (Codeword) ----------
+
+    /** Wählt eine Buchstabenzelle und damit ihre Codezahl aus. */
+    fun selectCodeCell(row: Int, col: Int) {
+        val puzzle = _state.value.puzzle ?: return
+        if (puzzle.mode != Spielmodus.ZAHLENRAETSEL) return
+        val zelle = puzzle.cell(row, col) ?: return
+        if (zelle.isBlocked) return
+        _state.update { it.copy(selectedRow = row, selectedCol = col, aktiverCode = zelle.number) }
+        fordereTastaturAn()
+    }
+
+    fun selectCode(code: Int) {
+        val puzzle = _state.value.puzzle ?: return
+        if (puzzle.mode != Spielmodus.ZAHLENRAETSEL) return
+        val zelle = puzzle.cells.firstOrNull { !it.isBlocked && it.number == code } ?: return
+        selectCodeCell(zelle.row, zelle.col)
+    }
+
+    /** Ordnet der aktiven Zahl einen Buchstaben zu; alle ihre Zellen füllen sich mit. */
+    fun weiseCodeZu(buchstabe: Char) {
+        val ch = buchstabe.uppercaseChar()
+        if (ch !in 'A'..'Z') return
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        if (puzzle.mode != Spielmodus.ZAHLENRAETSEL) return
+        val code = current.aktiverCode ?: return
+        if (code in puzzle.gegebeneCodes()) {
+            _state.update { it.copy(meldung = "Zahl $code ist vorgegeben.") }
+            return
+        }
+        if (puzzle.codeBelegung().any { (andere, letter) -> andere != code && letter == ch }) {
+            _state.update { it.copy(meldung = "$ch ist schon einer anderen Zahl zugeordnet.") }
+            return
+        }
+        val index = current.selectedRow * puzzle.size + current.selectedCol
+        val aktualisiert = setzeCodeBuchstabe(puzzle, code, ch)
+        uebernehmeRaetsel(aktualisiert, "Zahl $code = $ch")
+        springeZurNaechstenFreienZelle(aktualisiert, index)
+    }
+
+    /** Löscht die Zuordnung der aktiven Zahl (Rücktaste oder Schaltfläche). */
+    fun entferneCodeZuordnung() {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        if (puzzle.mode != Spielmodus.ZAHLENRAETSEL) return
+        val code = current.aktiverCode ?: return
+        if (code in puzzle.gegebeneCodes()) {
+            _state.update { it.copy(meldung = "Zahl $code ist vorgegeben.") }
+            return
+        }
+        if (code !in puzzle.codeBelegung()) {
+            _state.update { it.copy(meldung = "Für Zahl $code ist nichts eingetragen.") }
+            return
+        }
+        uebernehmeRaetsel(setzeCodeBuchstabe(puzzle, code, null), "Zuordnung von Zahl $code gelöscht.")
+    }
+
+    /** Deckt die Zuordnung einer noch nicht richtig gelösten Zahl auf. */
+    fun codeHinweis() {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        if (puzzle.mode != Spielmodus.ZAHLENRAETSEL) return
+        val gegeben = puzzle.gegebeneCodes()
+        val belegung = puzzle.codeBelegung()
+        val richtigerBuchstabe = { code: Int ->
+            puzzle.cells.firstOrNull { !it.isBlocked && it.number == code }?.solutionChar
+        }
+        val kandidat = listOfNotNull(current.aktiverCode).plus(puzzle.codeZahlen())
+            .firstOrNull { code ->
+                code !in gegeben && belegung[code] != richtigerBuchstabe(code)
+            } ?: return
+        val buchstabe = richtigerBuchstabe(kandidat) ?: return
+        var aktualisiert = puzzle
+        // Falsche Zuordnungen mit demselben Buchstaben werden entfernt.
+        for ((andere, letter) in belegung) {
+            if (andere != kandidat && andere !in gegeben && letter == buchstabe) {
+                aktualisiert = setzeCodeBuchstabe(aktualisiert, andere, null)
+            }
+        }
+        aktualisiert = setzeCodeBuchstabe(aktualisiert, kandidat, buchstabe)
+        aktualisiert = aktualisiert.copy(
+            cells = aktualisiert.cells.map { zelle ->
+                if (!zelle.isBlocked && zelle.number == kandidat) zelle.copy(isHintRevealed = true) else zelle
+            },
+            hintsUsed = puzzle.hintsUsed + 1,
+        )
+        uebernehmeRaetsel(aktualisiert, "Zahl $kandidat steht für $buchstabe.")
+        springeZurNaechstenFreienZelle(
+            aktualisiert,
+            current.selectedRow * puzzle.size + current.selectedCol,
+        )
+    }
+
+    private fun setzeCodeBuchstabe(
+        puzzle: CrosswordPuzzle,
+        code: Int,
+        buchstabe: Char?,
+    ): CrosswordPuzzle {
+        var aktuell = puzzle
+        for (zelle in puzzle.cells) {
+            if (!zelle.isBlocked && zelle.number == code) {
+                aktuell = aktuell.withCell(zelle.row, zelle.col) { it.copy(userChar = buchstabe) }
+            }
+        }
+        return aktuell
+    }
+
+    private fun springeZurNaechstenFreienZelle(puzzle: CrosswordPuzzle, vonIndex: Int) {
+        val zellen = puzzle.cells
+        if (zellen.isEmpty()) return
+        for (offset in 1..zellen.size) {
+            val zelle = zellen[(vonIndex + offset) % zellen.size]
+            if (!zelle.isBlocked && zelle.userChar == null) {
+                _state.update {
+                    it.copy(selectedRow = zelle.row, selectedCol = zelle.col, aktiverCode = zelle.number)
+                }
+                return
+            }
+        }
+    }
+
+    // ---------- Buchstabensalat ----------
+
+    /** Prüft die mit dem Finger verbundene Buchstabenfolge gegen die gesuchten Wörter. */
+    fun pruefeWortverbindung(buchstaben: String) {
+        val current = _state.value
+        val puzzle = current.puzzle ?: return
+        if (puzzle.mode != Spielmodus.BUCHSTABENSALAT || buchstaben.length < 3) return
+        val text = buchstaben.uppercase()
+        val treffer = puzzle.suchwoerter.firstOrNull {
+            it.wort == text || it.wort == text.reversed()
+        }
+        if (treffer == null) {
+            _state.update { it.copy(meldung = "$text ist nicht gesucht.") }
+            return
+        }
+        if (treffer.wort in puzzle.gefundeneWoerter) {
+            _state.update { it.copy(meldung = "${treffer.wort} ist schon gefunden.") }
+            return
+        }
+        val aktualisiert = puzzle.copy(gefundeneWoerter = puzzle.gefundeneWoerter + treffer.wort)
+        uebernehmeRaetsel(aktualisiert, "${treffer.wort} gefunden!")
+        notiereGefundenesSalatwort()
+    }
+
+    /** Verrät ein noch nicht gefundenes Wort dauerhaft in der Wortliste. */
+    fun salatHinweis() {
+        val puzzle = _state.value.puzzle ?: return
+        if (puzzle.mode != Spielmodus.BUCHSTABENSALAT) return
+        val naechstes = puzzle.suchwoerter.firstOrNull {
+            it.wort !in puzzle.gefundeneWoerter && it.wort !in puzzle.enthuellteWoerter
+        } ?: return
+        val aktualisiert = puzzle.copy(
+            hintsUsed = puzzle.hintsUsed + 1,
+            enthuellteWoerter = puzzle.enthuellteWoerter + naechstes.wort,
+        )
+        uebernehmeRaetsel(aktualisiert, "Gesucht wird: ${naechstes.wort}")
+    }
+
+    /** Gemeinsames Speichern, Fortschritt und Lösen für die neuen Spielmodi. */
+    private fun uebernehmeRaetsel(aktualisiert: CrosswordPuzzle, meldung: String? = null) {
+        val warGeloest = _state.value.puzzle?.isCompleted == true
+        val geloest = aktualisiert.isSolved()
+        val ergebnis = aktualisiert.copy(isCompleted = geloest)
+        _state.update {
+            it.copy(
+                puzzle = ergebnis,
+                showCompletionDialog = geloest && !warGeloest,
+                meldung = meldung,
+            )
+        }
+        saveChannel.trySend(ergebnis)
+        if (geloest && !warGeloest) notiereGeloestesRaetsel(ergebnis)
     }
 
     private fun commit(
@@ -777,7 +1028,6 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         const val AUTO_UPDATE_SCHLUESSEL = "auto_update"
         const val FALSCHE_WOERTER_SCHLUESSEL = "falsche_woerter_markieren"
         const val AUSBLENDEN_SCHLUESSEL = "bestaetigte_ausblenden"
-        const val RASTER_SCHLUESSEL = "raster_groesse"
         const val FRAGELISTE_SCHLUESSEL = "frageliste_anzeigen"
         val RASTER_GROESSEN = listOf(10, 12, 14, 16, 20, 24, 28, 32)
         // Zufällig meist handliche Raster; sehr große nur auf ausdrücklichen Wunsch.
@@ -790,5 +1040,7 @@ class CrosswordViewModel(application: Application) : AndroidViewModel(applicatio
         const val GROESSTES_RASTER_SCHLUESSEL = "groesstes_raster"
         const val OHNE_HILFE_SCHLUESSEL = "ohne_hilfe"
         const val DUNKEL_SCHLUESSEL = "dunkel_modus"
+        const val ZAHLEN_GELOEST_SCHLUESSEL = "zahlen_raetsel_geloest"
+        const val SALAT_WOERTER_SCHLUESSEL = "salat_woerter_gefunden"
     }
 }

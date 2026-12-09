@@ -10,14 +10,14 @@ markierten Kreuzungszelle, weißen Buchstabenzellen und dunklen Blockzellen.
 
 ## Download
 
-**[APK herunterladen (Kreuzwortraetsel-1.10-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.10-release.apk)**
+**[APK herunterladen (Kreuzwortraetsel-1.11-release.apk)](https://github.com/trstnjmn/Crossword-Puzzle/raw/main/apk/Kreuzwortraetsel-1.11-release.apk)**
 
 Die Datei liegt im Ordner [`apk/`](apk/) und ist direkt ohne GitHub-Konto herunterladbar.
 Zum Installieren auf dem Smartphone: APK herunterladen, öffnen und die Installation
 aus unbekannten Quellen erlauben. Alternativ per ADB:
 
 ```bash
-adb install apk/Kreuzwortraetsel-1.10-release.apk
+adb install apk/Kreuzwortraetsel-1.11-release.apk
 ```
 
 Es handelt sich um die Release-Variante (zum Sideloading mit dem Debug-Schlüssel
@@ -37,26 +37,38 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
   `Waagerecht` und `Senkrecht`.
 - Atomare JSON-Speicherung unter `filesDir/puzzles/` (Temporärdatei + `renameTo`),
   inklusive Eingaben, aufgedeckter Hinweise, `hintsUsed` und `isCompleted`.
-- **Größenauswahl vor dem Rätsel**: Der Button `"Neues Rätsel generieren"` öffnet
-  zuerst den Dialog `"Neues Rätsel"` mit allen Rastergrößen (Zufällig bis 32x32);
-  die gewählte Größe gilt für dieses eine Rätsel, der Standard steht in den Einstellungen.
-- **Erfolgssystem**: Punkte für bestätigte Wörter (+10), gelöste Rätsel (+50) und
-  Rätsel ohne Hinweise (+25). Sechs deutsche Erfolge (z. B. `"Einsteiger"`,
-  `"Wortjäger"`, `"Ohne Hilfe"`, `"Großes Raster"`, `"Rätselfuchs"`, `"Wortmeister"`)
+- **Drei Spielmodi**: klassisches Kreuzworträtsel, **Zahlenkreuzworträtsel
+  (Codeword)** und **Buchstabensalat**. Der Button `"Neues Rätsel generieren"`
+  öffnet den Dialog `"Neues Rätsel"` mit Modus- und Rastergrößenwahl
+  (Zufällig bis 32x32, Zahlenrätsel bis 16x16, Buchstabensalat fest 10x10).
+  Die Wahl gilt für dieses eine Rätsel; gespeicherte Rätsel zeigen ihren Modus an.
+- **Zahlenkreuzworträtsel**: Jede Zahl steht für genau einen Buchstaben. Drei
+  Zahlen sind als Starthilfe orange vorgegeben. Ein Tipp auf eine Zelle oder die
+  Zahlenleiste wählt die Zahl, ein Buchstabe (Tastatur oder A–Z-Leiste) füllt alle
+  ihre Zellen; `"Hinweis: Zahl auflösen"` deckt eine weitere Zuordnung auf.
+- **Buchstabensalat**: Wörter aus dem Wortpool liegen waagerecht, senkrecht oder
+  diagonal in einem 10x10-Raster. Mit dem Finger werden die Buchstaben vom ersten
+  bis zum letzten in einer geraden Linie verbunden (auch rückwärts); gefundene
+  Wörter werden farbig markiert und in der Liste abgehakt. Die Fragen dienen als
+  Suchhilfe, `"Hinweis: Wort verraten"` zeigt ein gesuchtes Wort dauerhaft an.
+- **Erfolgssystem**: Punkte für bestätigte bzw. gefundene Wörter (+10), gelöste
+  Rätsel (+50) und Rätsel ohne Hinweise (+25). Acht deutsche Erfolge (z. B.
+  `"Einsteiger"`, `"Wortjäger"`, `"Ohne Hilfe"`, `"Großes Raster"`,
+  `"Rätselfuchs"`, `"Wortmeister"`, `"Codeknacker"`, `"Salatmeister"`)
   werden dauerhaft freigeschaltet; beim Freischalten erscheint der Dialog
   `"Erfolg freigeschaltet!"`. Übersicht mit Punkten und Fortschritt auf dem Startbildschirm.
 - Startbildschirm mit Logo, `"Neues Rätsel generieren"`, `"Gespeicherte Rätsel"`,
   Fortschritt, Hinweisanzahl, Status `"Gelöst"`/`"Offen"`, `"Weiterspielen"`,
   `"Löschen"` mit Bestätigungsdialog.
-- Spielbildschirm ohne Titelleiste (Zurück über die Android-Navigation): Hinweistexte
-  stehen wie beim klassischen Kreuzworträtsel direkt in der Zelle vor dem Wort, mit
+- Spielbildschirm des klassischen Modus ohne Titelleiste (Zurück über die
+  Android-Navigation): Hinweistexte stehen direkt in der Zelle vor dem Wort, mit
   Pfeil `▶` (waagerecht) bzw. `▼` (senkrecht); ein Tipp auf die Hinweiszelle springt
   zum Wort. Die kompakte Fragenleiste mit Vor/Zurück und Richtungswechsel bleibt beim
   Scrollen oben stehen (wie ein Header). Dazu wahlweise die Reiter
   `"Waagerecht"`/`"Senkrecht"`, `"Hinweis: Buchstabe aufdecken"` und Dialog
   `"Glückwunsch! Rätsel gelöst!"`. Alle Schriftgrößen im Raster (Hinweistext, Pfeile,
   Ziffern, Buchstaben) werden aus der tatsächlichen Kachelgröße berechnet.
-- **Zoomen und Wischen** im Raster: mit zwei Fingern zoomen, mit einem Finger
+- **Zoomen und Wischen** im klassischen Raster: mit zwei Fingern zoomen, mit einem Finger
   verschieben. Ist vergrößert, läuft das Bild beim Tippen/Eingeben so mit, dass der
   aktuelle Buchstabe in der Mitte steht. Wird ein Wort bestätigt, zoomt die Ansicht
   so weit heraus, dass das ganze Wort sichtbar ist; mit `"Übersicht"` in der festen
@@ -86,8 +98,8 @@ man sie auf dem Gerät sofort erkennt. Eine aktuelle APK entsteht mit
   Updateprüfung**, automatische Prüfung beim Start, Tastaturwahl, **Darstellung
   (System/Hell/Dunkel)**, Frageliste unter dem
   Rätsel ein-/ausblenden, bestätigte Wörter ausblenden, falsche Wörter sofort
-  markieren, Rastergröße (Zufall/10x10/12x12/14x14/16x16/20x20/24x24/28x28/32x32)
-  und Farblegende.
+  markieren und Farblegende. Modus und Rastergröße werden nicht hier, sondern
+  beim Erstellen eines neuen Rätsels gewählt.
   Alle Einstellungen werden dauerhaft gespeichert.
 - Automatische In-App-Updates über `update.json`.
 
@@ -123,7 +135,8 @@ Ein neues Update veröffentlichen:
 
 Voraussetzungen: JDK 17+, Android SDK 36 (Pfad in `local.properties`) und Gradle
 8.11.1 (Wrapper liegt bei). Die Unit-Tests prüfen alle 2000 Worteinträge, 15
-aufeinanderfolgende Rätsel auf sämtliche Layoutregeln und `update.json`.
+aufeinanderfolgende Rätsel auf sämtliche Layoutregeln, die Code-Verschlüsselung,
+alle Wörter im Buchstabensalat, die Serialisierung und `update.json`.
 
 Die APK liegt nach dem Bauen unter `app/build/outputs/apk/release/`; die im
 Download-Link verlinkte Kopie unter `apk/` wird bei Bedarf von dort erneuert.

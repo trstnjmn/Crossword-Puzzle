@@ -6,6 +6,8 @@ data class ErfolgStatistik(
     val bestaetigteWoerter: Int = 0,
     val groesstesRaster: Int = 0,
     val raetselOhneHinweise: Int = 0,
+    val geloesteZahlenraetsel: Int = 0,
+    val gefundeneSalatwoerter: Int = 0,
 )
 
 /** Ein Erfolg mit deutscher Bezeichnung, Bedingung und Punktbelohnung. */
@@ -59,5 +61,19 @@ val ERFOLGE: List<Erfolg> = listOf(
         beschreibung = "Bestätige 50 Wörter.",
         punkte = 150,
         erreicht = { it.bestaetigteWoerter >= 50 },
+    ),
+    Erfolg(
+        id = "codeknacker",
+        titel = "Codeknacker",
+        beschreibung = "Löse dein erstes Zahlenkreuzworträtsel.",
+        punkte = 100,
+        erreicht = { it.geloesteZahlenraetsel >= 1 },
+    ),
+    Erfolg(
+        id = "salatmeister",
+        titel = "Salatmeister",
+        beschreibung = "Finde 25 Wörter im Buchstabensalat.",
+        punkte = 100,
+        erreicht = { it.gefundeneSalatwoerter >= 25 },
     ),
 )

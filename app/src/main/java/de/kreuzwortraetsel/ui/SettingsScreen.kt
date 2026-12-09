@@ -167,60 +167,6 @@ fun SettingsScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
                 )
             }
 
-            Abschnitt("Neue Rätsel") {
-                Text("Rastergröße", style = MaterialTheme.typography.bodyLarge)
-                Auswahl(
-                    text = "Zufällig (10x10 oder 12x12)",
-                    gewaehlt = state.rasterGroesse == 0,
-                    onClick = { viewModel.setRasterGroesse(0) },
-                )
-                Auswahl(
-                    text = "Immer 10x10",
-                    gewaehlt = state.rasterGroesse == 10,
-                    onClick = { viewModel.setRasterGroesse(10) },
-                )
-                Auswahl(
-                    text = "Immer 12x12",
-                    gewaehlt = state.rasterGroesse == 12,
-                    onClick = { viewModel.setRasterGroesse(12) },
-                )
-                Auswahl(
-                    text = "Immer 14x14",
-                    gewaehlt = state.rasterGroesse == 14,
-                    onClick = { viewModel.setRasterGroesse(14) },
-                )
-                Auswahl(
-                    text = "Immer 16x16",
-                    gewaehlt = state.rasterGroesse == 16,
-                    onClick = { viewModel.setRasterGroesse(16) },
-                )
-                Auswahl(
-                    text = "Immer 20x20",
-                    gewaehlt = state.rasterGroesse == 20,
-                    onClick = { viewModel.setRasterGroesse(20) },
-                )
-                Auswahl(
-                    text = "Immer 24x24",
-                    gewaehlt = state.rasterGroesse == 24,
-                    onClick = { viewModel.setRasterGroesse(24) },
-                )
-                Auswahl(
-                    text = "Immer 28x28",
-                    gewaehlt = state.rasterGroesse == 28,
-                    onClick = { viewModel.setRasterGroesse(28) },
-                )
-                Auswahl(
-                    text = "Immer 32x32",
-                    gewaehlt = state.rasterGroesse == 32,
-                    onClick = { viewModel.setRasterGroesse(32) },
-                )
-                Text(
-                    "Mit zwei Fingern zoomen, mit einem Finger verschieben. " +
-                        "Bei Vergrößerung folgt das Raster dem aktuellen Buchstaben.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
             Abschnitt("Farben im Raster") {
                 FarbLegende(Eingabefarbe, "Hell: hier darfst du Buchstaben eingeben")
                 FarbLegende(Hinweiszellenfarbe, "Gelb: Hinweistext mit Pfeil")

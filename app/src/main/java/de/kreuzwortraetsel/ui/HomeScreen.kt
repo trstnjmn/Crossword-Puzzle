@@ -50,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.kreuzwortraetsel.R
 import de.kreuzwortraetsel.domain.model.CrosswordPuzzle
+import de.kreuzwortraetsel.domain.model.Spielmodus
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -73,6 +74,7 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
     var zuLoeschendesRaetsel by remember { mutableStateOf<CrosswordPuzzle?>(null) }
     var groessenDialog by remember { mutableStateOf(false) }
     var groessenWahl by remember { mutableStateOf(0) }
+    var modusWahl by remember { mutableStateOf(Spielmodus.KLASSISCH) }
     var erfolgeDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -121,7 +123,8 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
         ) {
             Button(
                 onClick = {
-                    groessenWahl = state.rasterGroesse
+                    groessenWahl = 0
+                    modusWahl = Spielmodus.KLASSISCH
                     groessenDialog = true
                 },
                 enabled = !state.isGenerating && !state.isLoading,
@@ -235,7 +238,7 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
         )
     }
 
-    // Auswahl vor dem Rätsel: Größe für dieses eine Rätsel festlegen.
+    // Auswahl vor dem Rätsel: Spielmodus und Größe für dieses eine Rätsel.
     if (groessenDialog) {
         AlertDialog(
             onDismissRequest = { groessenDialog = false },
@@ -243,30 +246,62 @@ fun HomeScreen(state: CrosswordUiState, viewModel: CrosswordViewModel) {
             text = {
                 Column(
                     modifier = Modifier
-                        .heightIn(max = 340.dp)
+                        .heightIn(max = 420.dp)
                         .verticalScroll(rememberScrollState()),
                 ) {
-                    Text("Wähle die Rastergröße für dieses Rätsel.")
-                    RASTER_AUSWAHL.forEach { (wert, beschriftung) ->
+                    Text("Spielmodus", fontWeight = FontWeight.Bold)
+                    Spielmodus.entries.forEach { modus ->
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { groessenWahl = wert },
+                                .clickable { modusWahl = modus; groessenWahl = 0 },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(
-                                selected = groessenWahl == wert,
-                                onClick = { groessenWahl = wert },
+                                selected = modusWahl == modus,
+                                onClick = { modusWahl = modus; groessenWahl = 0 },
                             )
-                            Text(beschriftung)
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                Text(modus.titel, fontWeight = FontWeight.Bold)
+                                Text(modus.beschreibung, style = MaterialTheme.typography.bodySmall)
+                            }
                         }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    if (modusWahl == Spielmodus.BUCHSTABENSALAT) {
+                        Text("Rastergröße", fontWeight = FontWeight.Bold)
+                        Text("Buchstabensalat nutzt immer ein 10x10-Raster.")
+                    } else {
+                        Text("Rastergröße", fontWeight = FontWeight.Bold)
+                        RASTER_AUSWAHL
+                            .filter { (wert, _) -> modusWahl != Spielmodus.ZAHLENRAETSEL || wert <= 16 }
+                            .forEach { (wert, beschriftung) ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { groessenWahl = wert },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    RadioButton(
+                                        selected = groessenWahl == wert,
+                                        onClick = { groessenWahl = wert },
+                                    )
+                                    Text(
+                                        if (wert == 0 && modusWahl == Spielmodus.ZAHLENRAETSEL) {
+                                            "Zufällig (10x10 bis 16x16)"
+                                        } else {
+                                            beschriftung
+                                        },
+                                    )
+                                }
+                            }
                     }
                 }
             },
             confirmButton = {
                 TextButton(onClick = {
                     groessenDialog = false
-                    viewModel.generateNewPuzzle(groessenWahl)
+                    viewModel.generateNewPuzzle(groessenWahl, modusWahl)
                 }) { Text("Rätsel erstellen") }
             },
             dismissButton = {
@@ -322,7 +357,7 @@ private fun GespeichertesRaetsel(
     onWeiterspielen: () -> Unit,
     onLoeschen: () -> Unit,
 ) {
-    val prozent = raetsel.completionPercent()
+    val prozent = raetsel.fortschrittProzent()
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -333,11 +368,18 @@ private fun GespeichertesRaetsel(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = erstellungsdatum(raetsel.createdAt),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
+                Column {
+                    Text(
+                        text = erstellungsdatum(raetsel.createdAt),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = raetsel.mode.titel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Card(
                     colors = CardDefaults.cardColors(
                         containerColor = if (raetsel.isCompleted) {
